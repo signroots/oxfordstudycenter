@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
+import { resetScrollPosition } from '../utils/scroll';
 
 /** New pages start at the top; section navigation stays smooth and accessible. */
 export default function ScrollToTop() {
@@ -17,8 +18,8 @@ export default function ScrollToTop() {
     let target = null;
     try { target = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null; }
     catch { /* A malformed fragment should not prevent normal page navigation. */ }
-    if (target) target.scrollIntoView({ behavior: 'instant', block: 'start' });
-    else window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    if (target) resetScrollPosition(window.scrollY + target.getBoundingClientRect().top - (parseFloat(getComputedStyle(target).scrollMarginTop) || 0));
+    else resetScrollPosition();
 
     const frame = requestAnimationFrame(() => {
       const heading = document.querySelector('h1') || document.querySelector('main');

@@ -21,7 +21,7 @@ export default function ContentDetail({ kind }) {
   useEffect(() => setSelected(0), [id]);
   const date = displayDate(item?.start_date || item?.start_date_time || item?.date || item?.published_at || item?.createdAt || item?.created_at);
   const location = textValue(item?.location || item?.venue);
-  return <PageFrame title={title || backLabel} description={content.replace(/<[^>]*>/g, '').slice(0, 160)}>
+  return <PageFrame title={title || backLabel} description={content} image={photos[0]?.image} noindex={resource.missing}>
     <PageHero eyebrow={kind === 'gallery' ? 'A MOMENT AT OWEOC' : kind === 'event' ? 'COME BE PART OF IT' : 'FROM THE OWEOC COMMUNITY'} title={title || backLabel} breadcrumbs={[{ label: backLabel, to: back }, ...(title ? [{ label: title }] : [])]} icon={kind === 'gallery' ? 'scissors' : 'book'}>
       {(date || location || item?.author) && <div className="ow-article-meta">{date && <span><Icon name="clock" size={17} />{date}</span>}{location && <span><Icon name="pin" size={17} />{location}</span>}{typeof item?.author === 'string' && item.author && <span>{item.author}</span>}</div>}
     </PageHero>

@@ -1,11 +1,12 @@
 import React, { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
+import SiteSeo from '../components/site/SiteSeo';
 import { useAcademyData } from '../context/AcademyContext';
 import { getPrimaryDisplayContact } from '../utils/academyUtils';
 import { categoryHref, categoryName, imageSource, itemsFrom, normalizeCourses, normalizeGallery, textValue } from '../utils/landingData.mjs';
 import { DemoDialog, FashionSketch, Icon, LandingFooter, LandingHeader, Media, SectionHeading } from '../components/landing/LandingUI';
 import LandingStories from '../components/landing/LandingStories';
+import AcademyStats from '../components/landing/AcademyStats';
 import CourseTile from '../components/site/CourseTile';
 import '../styles/academy-landing.css';
 
@@ -64,18 +65,7 @@ export default function AcademyHome() {
   }, [categories, selectedCategory]);
 
   return <div className="oweoc-home">
-    <Helmet>
-      <title>OWEOC | Turn Your Passion into a Profession</title>
-      <meta name="description" content="Explore fashion design, beauty, computer applications, and commerce programmes at Oxford Women Empowerment Online & Offline Center, Kerala. Find your next step with OWEOC." />
-      <link rel="canonical" href="https://oxfordstudycenter.com/academy" />
-      <meta property="og:title" content="OWEOC — Learn. Create. Inspire." />
-      <meta property="og:description" content="Your passion is a beginning. Discover creative and career-focused programmes at OWEOC, Kerala." />
-      <meta property="og:url" content="https://oxfordstudycenter.com/academy" />
-      <meta property="og:type" content="website" />
-      <link rel="preconnect" href="https://fonts.googleapis.com" />
-      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-      <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    </Helmet>
+    <SiteSeo />
     <a className="ow-skip-link" href="#ow-main">Skip to content</a>
     <LandingHeader />
     <main id="ow-main">
@@ -84,7 +74,7 @@ export default function AcademyHome() {
           <div className="ow-hero-copy">
             <p className="ow-eyebrow"><span className="ow-eyebrow-line" />A LITTLE PASSION. A NEW POSSIBILITY.</p>
             <h1 id="ow-hero-title">Turn your<br />passion into<br /><span>a profession.</span><svg viewBox="0 0 450 16" aria-hidden="true"><path d="M4 11Q210-5 445 7" /></svg></h1>
-            <p className="ow-hero-description">For the ideas you can’t stop imagining.<br className="ow-desktop-break" /> Discover fashion, beauty, and career-focused programmes that help you take your next step.</p>
+            <p className="ow-hero-description">Empowering women through creative learning in Wandoor, Kerala. Explore fashion designing, beauty, and career-focused programmes that help you take your next step.</p>
             <div className="ow-actions"><a className="ow-button" href="#courses">Explore Our Courses <Icon size={19} /></a><Link className="ow-button ow-button-outline" to="/academy/contact">Enquire Now <Icon name="diagonal" size={18} /></Link></div>
             <div className="ow-hero-footnote"><span className="ow-mini-icon"><Icon name="sparkle" size={20} /></span><p>Learn. Create. Inspire.<span>Your next chapter starts with you.</span></p></div>
           </div>
@@ -107,6 +97,8 @@ export default function AcademyHome() {
           <div><Icon name="people" /><span>A community of learners<strong>Grow with OWEOC</strong></span></div>
         </div></div>
       </section>
+
+      <AcademyStats />
 
       <section className="ow-section ow-schools" id="schools" aria-labelledby="ow-schools-title">
         <div className="ow-container">

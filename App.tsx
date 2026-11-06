@@ -19,6 +19,7 @@ import EventDetail from './pages/EventDetail';
 import ScrollToTop from './components/ScrollToTop';
 import WhatsAppFloat from './components/WhatsAppFloat';
 import useSiteMotion from './hooks/useSiteMotion';
+import useSmoothScrolling from './hooks/useSmoothScrolling';
 import './styles/academy/enrollment-modal.css';
 import './styles/academy-landing.css';
 import './styles/academy-site.css';
@@ -28,6 +29,7 @@ import NotFound from './pages/NotFound';
 
 function App() {
     const siteRef = useRef<HTMLDivElement>(null);
+    useSmoothScrolling();
     useSiteMotion(siteRef);
     useEffect(() => {
         document.body.classList.add('oweoc-site-active');

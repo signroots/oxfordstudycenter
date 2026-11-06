@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
+import SiteSeo from './SiteSeo';
 import { useAcademyData } from '../../context/AcademyContext';
 import { getPrimaryDisplayContact } from '../../utils/academyUtils';
 import { categoryName, itemsFrom } from '../../utils/landingData.mjs';
@@ -14,10 +14,9 @@ export function SiteFooter() {
   return <><LandingFooter allData={allData} schools={schoolsFor(itemsFrom(categories).map(categoryName))} phone={phone} email={email} />
     {pathname !== '/academy/contact' && <div className="ow-mobile-enquiry"><span>Your next chapter<br /><strong>Let’s make it happen.</strong></span><Link className="ow-button" to="/academy/contact">Enquire Now <Icon name="diagonal" size={17} /></Link></div>}</>;
 }
-export function PageFrame({ title, description, children }) {
-  const { pathname } = useLocation();
+export function PageFrame({ title, description, image, noindex, course, organization, children }) {
   return <>
-    <Helmet><title>{title} | OWEOC</title><meta name="description" content={description || 'Discover creative and career-focused learning with OWEOC, Kerala.'} /><link rel="canonical" href={'https://oxfordstudycenter.com' + pathname} /><meta property="og:title" content={title + ' | OWEOC'} /><meta property="og:description" content={description || 'Learn. Create. Inspire.'} /><meta property="og:url" content={'https://oxfordstudycenter.com' + pathname} /></Helmet>
+    <SiteSeo title={title} description={description} image={image} noindex={noindex} course={course} organization={organization} />
     <a className="ow-skip-link" href="#ow-main">Skip to content</a><LandingHeader />
     <main id="ow-main" tabIndex={-1} className="ow-page-main">{children}</main>
     <SiteFooter />

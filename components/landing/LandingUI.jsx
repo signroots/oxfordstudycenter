@@ -111,7 +111,7 @@ export function LandingFooter({ allData, schools, phone, email }) {
   return <footer className="ow-footer">
     <div className="ow-container">
       <div className="ow-footer-grid">
-        <div className="ow-footer-about"><Brand footer /><p>A space to learn, create, and grow. Explore professional and creative learning with OWEOC in Kerala.</p>{socials.length > 0 && <div className="ow-socials">{socials.map(([name, href]) => <a key={name} href={href} target="_blank" rel="noopener noreferrer">{name}<Icon name="diagonal" size={14} /></a>)}</div>}</div>
+        <div className="ow-footer-about"><Brand footer /><p>Empowering women through fashion designing and career-focused learning in Wandoor, Kerala. Learn, create, and grow with OWEOC.</p>{socials.length > 0 && <div className="ow-socials">{socials.map(([name, href]) => <a key={name} href={href} target="_blank" rel="noopener noreferrer">{name}<Icon name="diagonal" size={14} /></a>)}</div>}</div>
         <div><h3>Our schools</h3>{schools.map(school => <Link key={school.key} to={categoryHref(school.category)}>{school.shortTitle}</Link>)}</div>
         <div><h3>Explore OWEOC</h3><Link to="/academy/about">About us</Link><Link to="/academy/courses">All courses</Link><Link to="/academy/events-gallery">Gallery & events</Link><Link to="/academy/news">News & stories</Link><Link to="/academy/verification">Verification</Link></div>
         <div><h3>Let’s connect</h3>{phone && <a href={'tel:' + phone.replace(/\s/g, '')}><Icon name="phone" size={17} />{phone}</a>}{email && <a href={'mailto:' + email}><Icon name="mail" size={17} />{email}</a>}<Link to="/academy/contact">Contact & enquiries <Icon name="diagonal" size={17} /></Link><span className="ow-footer-location">Kerala, India</span></div>

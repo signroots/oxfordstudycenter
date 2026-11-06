@@ -73,13 +73,13 @@
 }
 
 .academy-modal--enquiry .academy-form-label {
-  font-size: 11px;
+  font-size: 14px;
 }
 
 .academy-modal--enquiry .academy-form-input,
 .academy-modal--enquiry .academy-form-textarea {
   padding: 10px 14px;
-  font-size: 14px;
+  font-size: 17px;
 }
 
 .academy-modal--enquiry .academy-form-textarea {
@@ -89,7 +89,7 @@
 
 .academy-modal--enquiry .academy-contact-submit-btn {
   padding: 12px 24px;
-  font-size: 14px;
+  font-size: 17px;
   margin-top: 2px;
 }
 
@@ -141,7 +141,7 @@
 }
 
 .academy-modal__subtitle {
-  font-size: 14px;
+  font-size: 17px;
   color: var(--academy-text-light);
   margin: 0 0 28px;
   line-height: 1.6;
@@ -164,7 +164,7 @@
 }
 
 .academy-modal__label {
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--academy-text-medium);
   text-transform: uppercase;
@@ -175,7 +175,7 @@
   padding: 12px 16px;
   border: 1px solid var(--academy-border-bright);
   border-radius: var(--academy-radius-sm);
-  font-size: 15px;
+  font-size: 17px;
   font-family: 'Outfit', sans-serif;
   background: var(--academy-surface-2);
   color: var(--academy-text-dark);
@@ -198,7 +198,7 @@
   padding: 14px;
   border: none;
   border-radius: var(--academy-radius-pill);
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 700;
   font-family: 'Outfit', sans-serif;
   cursor: pointer;
@@ -231,7 +231,7 @@
   color: #ff7b65;
   padding: 12px 16px;
   border-radius: var(--academy-radius-sm);
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 500;
   border: 1px solid rgba(var(--academy-primary-rgb), 0.2);
 }
@@ -262,7 +262,7 @@
 }
 
 .academy-enrolled-details h3 {
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 700;
   margin: 0 0 14px;
   color: var(--academy-text-light);
@@ -283,12 +283,12 @@
 }
 
 .academy-enrolled-details__item .label {
-  font-size: 13px;
+  font-size: 16px;
   color: var(--academy-text-light);
 }
 
 .academy-enrolled-details__item .value {
-  font-size: 13px;
+  font-size: 16px;
   color: var(--academy-text-dark);
   font-weight: 600;
 }
@@ -316,7 +316,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 14px;
+  font-size: 17px;
   font-weight: 600;
   color: var(--academy-text-dark);
   font-family: 'Outfit', sans-serif;
@@ -376,7 +376,7 @@
   border-bottom: 1px solid var(--academy-border);
   transition: background 0.15s ease;
   color: var(--academy-text-medium);
-  font-size: 13px;
+  font-size: 16px;
 }
 
 .academy-custom-option:last-child {
@@ -400,7 +400,7 @@
 }
 
 .academy-option-country {
-  font-size: 12px;
+  font-size: 15px;
   color: var(--academy-text-light);
 }
 

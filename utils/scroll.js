@@ -1,6 +1,24 @@
-/** Keep section navigation native and respect the reader’s motion preference. */
-export function scrollToSection(element) {
+let scrollController = null;
+
+export function setScrollController(controller) {
+  scrollController = controller;
+}
+
+/** Keep header clearance consistent for links, filtering and pagination. */
+export function scrollToSection(element, { onComplete } = {}) {
   if (!element) return;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  element.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+  if (scrollController && !reduceMotion) {
+    // Lenis reads the element's CSS scroll-margin and the root's scroll-padding.
+    scrollController.scrollTo(element, { onComplete });
+  } else {
+    element.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    if (reduceMotion) onComplete?.();
+  }
+}
+
+/** Cancel any old-page momentum before restoring a route's position. */
+export function resetScrollPosition(top = 0) {
+  if (scrollController) scrollController.scrollTo(top, { immediate: true, force: true });
+  else window.scrollTo({ top, left: 0, behavior: 'instant' });
 }

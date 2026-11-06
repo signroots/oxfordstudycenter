@@ -13,7 +13,7 @@ export default function CourseDetail() {
   const course = useMemo(() => normalizeCourses(data ? [data] : [])[0], [data]);
   const [open, setOpen] = useState(false);
   const close = useCallback(() => setOpen(false), []);
-  return <PageFrame title={course?.title || 'Course details'} description={course?.description?.slice(0, 160) || 'Discover your next programme at OWEOC.'}>
+  return <PageFrame title={course ? course.title + ' in Kerala' : 'Course details'} description={course?.description || (course ? 'Explore ' + course.title + ' at OWEOC in Wandoor, Kerala. Contact our team for programme details and admissions.' : undefined)} image={course?.image} course={course} noindex={missing}>
     {course ? <>
       <section className="ow-course-detail-hero"><div className="ow-container"><Breadcrumbs items={[{ label: 'Courses', to: '/academy/courses' }, { label: course.title }]} /><div className="ow-course-detail-grid">
         <div className="ow-course-detail-copy"><Link className="ow-eyebrow" to={categoryHref(course.category)}>{course.category || 'AN OWEOC PROGRAMME'}</Link><h1>{course.title}</h1><p>Explore your next chapter with OWEOC. Review the programme details and connect with our team to learn more.</p><div className="ow-course-facts">{course.duration && <div><Icon name="clock" /><span>Duration<strong>{course.duration}</strong></span></div>}{course.studyMode && <div><Icon name="laptop" /><span>Learning mode<strong>{course.studyMode}</strong></span></div>}</div><div className="ow-actions"><button className="ow-button" onClick={() => setOpen(true)}>Enroll Now <Icon size={19} /></button><Link className="ow-button ow-button-outline" to="/academy/contact">Ask about this course <Icon name="diagonal" size={18} /></Link></div></div>
