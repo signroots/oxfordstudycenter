@@ -23,7 +23,7 @@ export default function SiteSeo({
   organization = false,
 }) {
   const { pathname, search } = useLocation();
-  const home = pathname.replace(/\/+$/, "") === "/academy";
+  const home = pathname === "/";
   const pageTitle = home
     ? HOME_TITLE
     : (title || "Fashion Design & Women Empowerment in Kerala") + " | OWEOC";
@@ -43,18 +43,18 @@ export default function SiteSeo({
       name: pageTitle,
       description: summary,
       inLanguage: "en-IN",
-      about: { "@id": SITE_ORIGIN + "/academy#institution" },
+      about: { "@id": SITE_ORIGIN + "/#institution" },
     },
   ];
   if (home || organization) graph.push(institutionSchema());
   if (home)
     graph.push({
       "@type": "WebSite",
-      "@id": SITE_ORIGIN + "/academy#website",
-      url: SITE_ORIGIN + "/academy",
+      "@id": SITE_ORIGIN + "/#website",
+      url: SITE_ORIGIN + "/",
       name: "OWEOC",
       inLanguage: "en-IN",
-      publisher: { "@id": SITE_ORIGIN + "/academy#institution" },
+      publisher: { "@id": SITE_ORIGIN + "/#institution" },
     });
   const programme = courseSchema(course, canonical);
   if (programme) graph.push(programme);

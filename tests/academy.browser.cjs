@@ -63,11 +63,11 @@ let browser;
   page.on('pageerror', error => pageErrors.push(error.message));
   const results = [];
   const routes = [
-    ['home', '/academy'], ['courses', '/academy/courses'], ['category', '/academy/courses/category/' + encodeURIComponent(categories[0])],
-    ['course', '/academy/course/course-0'], ['about', '/academy/about'], ['contact', '/academy/contact'], ['review', '/academy/contact?type=review'],
-    ['news', '/academy/news'], ['blog', '/academy/news?tab=blog'], ['news-detail', '/academy/news/news-0'], ['blog-detail', '/academy/blog/blog-0'],
-    ['events', '/academy/events-gallery'], ['gallery', '/academy/events-gallery?tab=gallery'], ['event-detail', '/academy/event/event-0'], ['gallery-detail', '/academy/gallery/gallery-0'],
-    ['verification', '/academy/verification'], ['privacy', '/academy/privacy-and-policy'], ['terms', '/academy/terms-service'], ['trust', '/academy/trust-safety'], ['not-found', '/academy/no-such-page'],
+    ['home', '/'], ['courses', '/courses'], ['category', '/courses/category/' + encodeURIComponent(categories[0])],
+    ['course', '/course/course-0'], ['about', '/about'], ['contact', '/contact'], ['review', '/contact?type=review'],
+    ['news', '/news'], ['blog', '/news?tab=blog'], ['news-detail', '/news/news-0'], ['blog-detail', '/blog/blog-0'],
+    ['events', '/events-gallery'], ['gallery', '/events-gallery?tab=gallery'], ['event-detail', '/event/event-0'], ['gallery-detail', '/gallery/gallery-0'],
+    ['verification', '/verification'], ['privacy', '/privacy-and-policy'], ['terms', '/terms-service'], ['trust', '/trust-safety'], ['not-found', '/no-such-page'],
   ];
   for (const [name, route] of process.env.INTERACTIONS_ONLY ? [] : routes) {
     await page.goto(base + route);
@@ -110,7 +110,7 @@ let browser;
   }
   const violations = results.filter(result => result.accessibility?.length);
   assert.deepEqual(violations, [], JSON.stringify(violations));
-  await page.goto(base + '/academy/courses');
+  await page.goto(base + '/courses');
   await page.locator('.ow-course-card').first().waitFor();
   assert.equal(await page.locator('.ow-course-card').count(), 9);
   await page.getByRole('button', { name: 'Next page' }).click();
@@ -123,7 +123,7 @@ let browser;
   await page.waitForFunction(() => !document.querySelector('.ow-loading-dot'));
   assert.equal(await page.locator('.ow-course-card').count(), 9);
 
-  await page.goto(base + '/academy/course/course-0');
+  await page.goto(base + '/course/course-0');
   await page.getByRole('button', { name: 'Enroll Now' }).click();
   await page.getByRole('dialog').waitFor();
   await page.getByLabel('Full Name').fill('Test Enrollee');
@@ -138,7 +138,7 @@ let browser;
   assert.equal(await page.getByRole('dialog').count(), 0);
   assert.equal(await page.evaluate(() => document.activeElement.textContent.trim()), 'Enroll Now');
 
-  await page.goto(base + '/academy/contact?type=review');
+  await page.goto(base + '/contact?type=review');
   assert.equal(await page.getByLabel('Message type').inputValue(), 'review');
   await page.getByLabel('First name').fill('Test');
   await page.getByLabel('Last name').fill('Reviewer');
@@ -152,7 +152,7 @@ let browser;
   await page.getByLabel('Your rating').selectOption('4');
   postMode = 'error';
   await page.getByRole('button', { name: 'Send Message', exact: true }).click();
-  await page.getByRole('alert').waitFor();
+  await page.locator('.ow-form-error').waitFor();
   postMode = 'success';
   await page.getByRole('button', { name: 'Send Message', exact: true }).click();
   await page.getByRole('heading', { name: 'Message sent.' }).waitFor();
@@ -161,32 +161,32 @@ let browser;
   assert.equal(posts.at(-1).payload.telephone, '');
   assert.equal(posts.at(-1).endpoint, 'contact-management/submit');
 
-  await page.goto(base + '/academy/gallery/gallery-0');
+  await page.goto(base + '/gallery/gallery-0');
   await page.getByRole('button', { name: 'View image 2' }).click();
   assert.equal(await page.getByRole('button', { name: 'View image 2' }).getAttribute('aria-pressed'), 'true');
-  await page.goto(base + '/academy/verification');
+  await page.goto(base + '/verification');
   assert.equal(await page.getByRole('link', { name: 'Open Verification Portal' }).getAttribute('href'), 'https://verify.oxfordstudycenter.com');
-  await page.goto(base + '/academy/blog');
-  await page.waitForURL('**/academy/news?tab=blog');
+  await page.goto(base + '/blog');
+  await page.waitForURL('**/news?tab=blog');
   await page.getByRole('button', { name: 'Blog & stories' }).waitFor();
 
   mode = 'partial';
-  await page.goto(base + '/academy/courses');
+  await page.goto(base + '/courses');
   await page.locator('.ow-course-card').first().waitFor();
   assert.equal(await page.locator('.ow-course-card').count(), 9);
   mode = 'empty';
-  for (const route of ['/academy/courses', '/academy/news', '/academy/events-gallery?tab=gallery']) {
+  for (const route of ['/courses', '/news', '/events-gallery?tab=gallery']) {
     await page.goto(base + route);
     await page.locator('.ow-page-status h2').waitFor();
     assert.equal(await page.locator('.ow-course-card,.ow-editorial-card,.ow-gallery-card').count(), 0);
   }
   mode = 'failure';
-  await page.goto(base + '/academy/courses');
+  await page.goto(base + '/courses');
   await page.getByRole('button', { name: 'Try again' }).waitFor();
   mode = 'populated';
   await page.getByRole('button', { name: 'Try again' }).click();
   await page.locator('.ow-course-card').first().waitFor();
-  await page.goto(base + '/academy/course/missing-course');
+  await page.goto(base + '/course/missing-course');
   await page.getByRole('heading', { name: 'This course isn’t available.' }).waitFor();
   assert.deepEqual(pageErrors, []);
   results.push({ interactions: 'passed', formPayloads: posts.map(post => ({ endpoint: post.endpoint, type: post.payload.submission_type || 'application' })), emptyAndFailureStates: 'passed', partialApiFailure: 'passed', missingDetails: 'passed', pageErrors });

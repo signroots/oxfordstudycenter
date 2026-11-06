@@ -10,7 +10,8 @@
         "test": "node --test tests/landing-data.test.mjs tests/seo.test.mjs",
         "test:browser": "node tests/academy.browser.cjs",
         "test:motion": "node tests/motion.browser.cjs",
-        "test:seo": "node tests/seo.browser.cjs"
+        "test:seo": "node tests/seo.browser.cjs",
+        "test:routing": "node tests/routing.browser.cjs"
     },
     "dependencies": {
         "aos": "^2.3.4",

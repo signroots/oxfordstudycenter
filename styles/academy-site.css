@@ -399,3 +399,7 @@ html.ow-smooth-scroll.lenis { scroll-behavior: auto !important; }
 .ow-site .ow-contact-toast--error { border-color: #ecc4c4; border-left-color: #922626; }
 .ow-site .ow-contact-toast--error .ow-toast-symbol { background: #fff0f0; color: #922626; }
 @media (max-width: 540px) { .ow-site .ow-contact-toast { top: 92px; right: 16px; width: calc(100% - 32px); padding-left: 14px; gap: 9px; } }
+
+/* Footer social controls remain large enough for touch and keyboard users. */
+.ow-site .ow-socials a { min-height: 44px; padding: 8px 12px; gap: 8px; border: 1px solid #ffffff38; border-radius: 10px; color: #e5f2ff; background: #ffffff08; font-size: 14px; text-transform: none; transition: background .2s, border-color .2s; }
+.ow-site .ow-socials a:hover { color: #fff; background: #ffffff14; border-color: #8aceff; }

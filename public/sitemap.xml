@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://oxfordstudycenter.com/academy</loc></url>
-  <url><loc>https://oxfordstudycenter.com/academy/courses</loc></url>
-  <url><loc>https://oxfordstudycenter.com/academy/about</loc></url>
-  <url><loc>https://oxfordstudycenter.com/academy/contact</loc></url>
-  <url><loc>https://oxfordstudycenter.com/academy/news</loc></url>
-  <url><loc>https://oxfordstudycenter.com/academy/news?tab=blog</loc></url>
-  <url><loc>https://oxfordstudycenter.com/academy/events-gallery</loc></url>
-  <url><loc>https://oxfordstudycenter.com/academy/events-gallery?tab=gallery</loc></url>
+  <url><loc>https://oxfordstudycenter.com/</loc></url>
+  <url><loc>https://oxfordstudycenter.com/courses</loc></url>
+  <url><loc>https://oxfordstudycenter.com/about</loc></url>
+  <url><loc>https://oxfordstudycenter.com/contact</loc></url>
+  <url><loc>https://oxfordstudycenter.com/news</loc></url>
+  <url><loc>https://oxfordstudycenter.com/news?tab=blog</loc></url>
+  <url><loc>https://oxfordstudycenter.com/events-gallery</loc></url>
+  <url><loc>https://oxfordstudycenter.com/events-gallery?tab=gallery</loc></url>
 </urlset>

@@ -38,7 +38,7 @@ let browser;
   const results = [];
   for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto(base + '/academy');
+    await page.goto(base + '/');
     await page.waitForFunction(() => window.__motionStarts.some(name => name.includes('ow-hero-copy')));
     await page.waitForFunction(() => !document.querySelector('.ow-motion-revealing'));
     assert.equal(await page.evaluate(() => document.documentElement.classList.contains('lenis')), true);
@@ -72,7 +72,7 @@ let browser;
     assert.equal(await course.evaluate(element => element.style.opacity), '');
     assert.equal(await course.evaluate(element => element.style.transform), '');
     await course.getByRole('link', { name: 'View course: Test Beauty Programme', exact: true }).click();
-    await page.waitForURL('**/academy/course/motion-beauty');
+    await page.waitForURL('**/course/motion-beauty');
     await page.getByRole('heading', { name: 'Test Beauty Programme', exact: true }).waitFor();
     assert.equal(await page.evaluate(() => scrollY), 0);
     assert.equal(await page.locator('[data-ow-motion]').count(), 0);

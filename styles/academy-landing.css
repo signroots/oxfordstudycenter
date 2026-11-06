@@ -1,508 +1,2909 @@
 /* OWEOC landing page only. All component rules are scoped to .oweoc-home. */
-body.oweoc-home-active { margin: 0; background: #fff; }
+body.oweoc-home-active {
+  margin: 0;
+  background: #fff;
+}
+
 body.oweoc-home-active .academy-whatsapp-float,
-body.oweoc-home-active .academy-back-to-top { display: none; }
+body.oweoc-home-active .academy-back-to-top {
+  display: none;
+}
+
 .oweoc-home {
-  --ow-blue: #0752ac; --ow-sky: #52b7f7; --ow-navy: #10243b; --ow-muted: #526174; --ow-pale: #f2f8ff; --ow-border: #dce6f0;
-  color: var(--ow-navy); background: #fff; font: 400 17px/1.7 'Manrope', 'Outfit', sans-serif; overflow: clip;
+  --ow-blue: #0752ac;
+  --ow-sky: #52b7f7;
+  --ow-navy: #10243b;
+  --ow-muted: #526174;
+  --ow-pale: #f2f8ff;
+  --ow-border: #dce6f0;
+  color: var(--ow-navy);
+  background: #fff;
+  font: 400 17px/1.7 'Manrope', 'Outfit', sans-serif;
+  overflow: clip;
   -webkit-font-smoothing: antialiased;
 }
-.oweoc-home *, .oweoc-home *::before, .oweoc-home *::after { box-sizing: border-box; }
-.oweoc-home h1, .oweoc-home h2, .oweoc-home h3, .oweoc-home h4, .oweoc-home p, .oweoc-home blockquote, .oweoc-home figure { margin: 0; }
-.oweoc-home h1, .oweoc-home h2, .oweoc-home h3, .oweoc-home h4 { font-family: inherit; color: inherit; }
-.oweoc-home a { color: inherit; text-decoration: none; }
-.oweoc-home button, .oweoc-home input, .oweoc-home select, .oweoc-home textarea { font: inherit; }
-.oweoc-home button { cursor: pointer; }
-.oweoc-home img { display: block; max-width: 100%; }
-.oweoc-home svg { flex-shrink: 0; }
-.oweoc-home :is(a, button, input, select, textarea, [tabindex="0"]):focus-visible { outline: 3px solid #319de9; outline-offset: 5px; }
-.oweoc-home [id] { scroll-margin-top: 112px; }
-.oweoc-home .ow-container { width: min(1280px, calc(100% - 112px)); margin: 0 auto; }
-.oweoc-home .ow-section { padding: 104px 0; }
-.oweoc-home .ow-eyebrow { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 800; letter-spacing: 1.8px; line-height: 1.7; color: var(--ow-blue); }
-.oweoc-home .ow-eyebrow-line { width: 24px; height: 2px; background: var(--ow-blue); }
-.oweoc-home .ow-blue { color: var(--ow-blue); }
-.oweoc-home .ow-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
-.oweoc-home .ow-button { min-height: 52px; border: 1px solid var(--ow-blue); background: var(--ow-blue); color: #fff; padding: 13px 23px; border-radius: 9px; display: inline-flex; justify-content: center; align-items: center; gap: 18px; font-size: 16px; font-weight: 800; line-height: 1.5; transition: background .2s, transform .2s, box-shadow .2s; }
-.oweoc-home .ow-button:hover { background: #063f85; transform: translateY(-2px); box-shadow: 0 8px 20px #0752ac18; }
-.oweoc-home .ow-button-outline { background: transparent; color: var(--ow-blue); border-color: #b4cce5; }
-.oweoc-home .ow-button-outline:hover { background: #e8f3ff; }
-.oweoc-home .ow-text-link { display: inline-flex; align-items: center; gap: 12px; padding: 8px 0; font-weight: 800; font-size: 16px; color: var(--ow-blue); background: transparent; border: 0; white-space: nowrap; }
-.oweoc-home .ow-text-link svg, .oweoc-home .ow-school-link svg, .oweoc-home .ow-course-bottom a svg { transition: transform .2s; }
-.oweoc-home .ow-text-link:hover svg, .oweoc-home .ow-school-card:hover .ow-school-link svg, .oweoc-home .ow-course-bottom a:hover svg { transform: translate(3px, -2px); }
-.oweoc-home .ow-skip-link { position: fixed; top: 8px; left: 8px; z-index: 10001; padding: 10px 20px; border-radius: 8px; background: var(--ow-blue); color: #fff; transform: translateY(-160%); }
-.oweoc-home .ow-skip-link:focus { transform: translateY(0); }
-.oweoc-home .ow-header { position: sticky; top: 0; z-index: 100; background: #ffffffed; backdrop-filter: blur(16px); border-bottom: 1px solid #e4ecf5; box-shadow: 0 4px 22px #10243b04; }
-.oweoc-home .ow-header-inner { height: 94px; display: flex; align-items: center; justify-content: space-between; gap: 22px; }
-.oweoc-home .ow-brand { display: flex; gap: 10px; align-items: center; flex-shrink: 0; }
-.oweoc-home .ow-brand-mark { position: relative; width: 194px; height: 54px; overflow: hidden; border-radius: 8px; flex-shrink: 0; background: white; }
+
+.oweoc-home *,
+.oweoc-home *::before,
+.oweoc-home *::after {
+  box-sizing: border-box;
+}
+
+.oweoc-home h1,
+.oweoc-home h2,
+.oweoc-home h3,
+.oweoc-home h4,
+.oweoc-home p,
+.oweoc-home blockquote,
+.oweoc-home figure {
+  margin: 0;
+}
+
+.oweoc-home h1,
+.oweoc-home h2,
+.oweoc-home h3,
+.oweoc-home h4 {
+  font-family: inherit;
+  color: inherit;
+}
+
+.oweoc-home a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.oweoc-home button,
+.oweoc-home input,
+.oweoc-home select,
+.oweoc-home textarea {
+  font: inherit;
+}
+
+.oweoc-home button {
+  cursor: pointer;
+}
+
+.oweoc-home img {
+  display: block;
+  max-width: 100%;
+}
+
+.oweoc-home svg {
+  flex-shrink: 0;
+}
+
+.oweoc-home :is(a, button, input, select, textarea, [tabindex="0"]):focus-visible {
+  outline: 3px solid #319de9;
+  outline-offset: 5px;
+}
+
+.oweoc-home [id] {
+  scroll-margin-top: 112px;
+}
+
+.oweoc-home .ow-container {
+  width: min(1280px, calc(100% - 112px));
+  margin: 0 auto;
+}
+
+.oweoc-home .ow-section {
+  padding: 104px 0;
+}
+
+.oweoc-home .ow-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  line-height: 1.7;
+  color: var(--ow-blue);
+}
+
+.oweoc-home .ow-eyebrow-line {
+  width: 24px;
+  height: 2px;
+  background: var(--ow-blue);
+}
+
+.oweoc-home .ow-blue {
+  color: var(--ow-blue);
+}
+
+.oweoc-home .ow-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.oweoc-home .ow-button {
+  min-height: 52px;
+  border: 1px solid var(--ow-blue);
+  background: var(--ow-blue);
+  color: #fff;
+  padding: 13px 23px;
+  border-radius: 9px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.5;
+  transition: background .2s, transform .2s, box-shadow .2s;
+}
+
+.oweoc-home .ow-button:hover {
+  background: #063f85;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px #0752ac18;
+}
+
+.oweoc-home .ow-button-outline {
+  background: transparent;
+  color: var(--ow-blue);
+  border-color: #b4cce5;
+}
+
+.oweoc-home .ow-button-outline:hover {
+  background: #e8f3ff;
+}
+
+.oweoc-home .ow-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  font-weight: 800;
+  font-size: 16px;
+  color: var(--ow-blue);
+  background: transparent;
+  border: 0;
+  white-space: nowrap;
+}
+
+.oweoc-home .ow-text-link svg,
+.oweoc-home .ow-school-link svg,
+.oweoc-home .ow-course-bottom a svg {
+  transition: transform .2s;
+}
+
+.oweoc-home .ow-text-link:hover svg,
+.oweoc-home .ow-school-card:hover .ow-school-link svg,
+.oweoc-home .ow-course-bottom a:hover svg {
+  transform: translate(3px, -2px);
+}
+
+.oweoc-home .ow-skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 10001;
+  padding: 10px 20px;
+  border-radius: 8px;
+  background: var(--ow-blue);
+  color: #fff;
+  transform: translateY(-160%);
+}
+
+.oweoc-home .ow-skip-link:focus {
+  transform: translateY(0);
+}
+
+.oweoc-home .ow-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #ffffffed;
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid #e4ecf5;
+  box-shadow: 0 4px 22px #10243b04;
+}
+
+.oweoc-home .ow-header-inner {
+  height: 94px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+}
+
+.oweoc-home .ow-brand {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.oweoc-home .ow-brand-mark {
+  position: relative;
+  width: 194px;
+  height: 54px;
+  overflow: hidden;
+  border-radius: 8px;
+  flex-shrink: 0;
+  background: white;
+}
+
 /* Frame the supplied PNG’s blank margins while preserving the complete artwork. */
-.oweoc-home .ow-brand-mark img { position: absolute; width: 132.4507%; max-width: none; height: auto; left: -16.1994%; top: 50%; transform: translateY(-50%); }
-.oweoc-home .ow-brand-name { max-width: 181px; font-weight: 800; font-size: 15px; line-height: 1.55; color: var(--ow-blue); }
-.oweoc-home .ow-brand-name > span { display: block; font-size: 13px; font-weight: 500; color: var(--ow-muted); }
-.oweoc-home .ow-nav { display: flex; align-items: center; gap: 24px; }
-.oweoc-home .ow-nav a { font-size: 15px; font-weight: 700; padding: 12px 0; position: relative; white-space: nowrap; }
-.oweoc-home .ow-nav a:hover, .oweoc-home .ow-nav a.is-active { color: var(--ow-blue); }
-.oweoc-home .ow-nav a.is-active::after { content: ''; position: absolute; left: 0; bottom: 5px; height: 2px; width: 16px; background: var(--ow-blue); }
-.oweoc-home .ow-header-cta { min-height: 44px; padding: 10px 17px; gap: 12px; font-size: 15px; }
-.oweoc-home .ow-menu-button { display: none; width: 44px; height: 44px; border: 1px solid var(--ow-border); border-radius: 8px; color: var(--ow-blue); background: white; align-items: center; justify-content: center; }
+.oweoc-home .ow-brand-mark img {
+  position: absolute;
+  width: 132.4507%;
+  max-width: none;
+  height: auto;
+  left: -16.1994%;
+  top: 50%;
+  transform: translateY(-50%);
+}
 
-.oweoc-home .ow-hero { padding-top: 56px; background: radial-gradient(ellipse at 82% 34%, #dfedff 0%, #f8fbff 32%, #fff 65%); }
-.oweoc-home .ow-hero-grid { display: grid; grid-template-columns: 1.02fr 1fr; align-items: center; gap: 32px; min-height: 590px; }
-.oweoc-home .ow-hero-grid > * { min-width: 0; }
-.oweoc-home .ow-hero-copy { padding: 18px 0 28px; position: relative; z-index: 1; }
-.oweoc-home .ow-hero h1 { font-size: clamp(56px, 5.3vw, 76px); font-weight: 800; letter-spacing: -3.8px; line-height: 1.09; margin: 25px 0 28px; position: relative; width: fit-content; }
-.oweoc-home .ow-hero h1 > span { color: var(--ow-blue); }
-.oweoc-home .ow-hero h1 > svg { display: block; width: 95%; height: 13px; position: absolute; bottom: -13px; left: 0; stroke: var(--ow-sky); stroke-width: 5; fill: none; }
-.oweoc-home .ow-hero-description { max-width: 440px; font-size: 17px; color: var(--ow-muted); line-height: 1.9; margin-bottom: 27px; }
-.oweoc-home .ow-hero-footnote { display: flex; align-items: center; gap: 12px; margin-top: 32px; }
-.oweoc-home .ow-mini-icon { width: 38px; height: 38px; background: #eaf3ff; display: grid; place-items: center; border-radius: 50%; color: var(--ow-blue); }
-.oweoc-home .ow-hero-footnote p { font-weight: 800; font-size: 16px; line-height: 1.6; }
-.oweoc-home .ow-hero-footnote p span { display: block; font-weight: 400; color: var(--ow-muted); font-size: 14px; }
-.oweoc-home .ow-hero-visual { position: relative; height: 560px; width: 100%; max-width: 580px; justify-self: end; }
-.oweoc-home .ow-hero-orbit { position: absolute; width: 90%; height: 86%; border: 1px solid #9ccdf0; border-radius: 45% 48% 44% 42%; transform: rotate(-18deg); left: 5%; top: 5%; }
-.oweoc-home .ow-hero-photo { position: absolute; left: 10%; top: 7%; width: 78%; height: 85%; border-radius: 150px 150px 24px 24px; overflow: hidden; background: #b9dcff; transform: rotate(3deg); }
-.oweoc-home .ow-hero-photo > img { width: 100%; height: 100%; object-fit: cover; }
-.oweoc-home .ow-hero-photo > .ow-media-fallback { height: 100%; background: linear-gradient(140deg, #d9eeff, #eaf6ff 65%, #b2d8ff); color: var(--ow-blue); display: flex; flex-direction: column; align-items: center; justify-content: center; }
-.oweoc-home .ow-fashion-sketch { width: 90%; max-height: 100%; color: var(--ow-blue); }
-.oweoc-home .ow-sketch-caption { position: absolute; bottom: 18px; font-size: 11px; letter-spacing: 1.8px; font-weight: 800; }
-.oweoc-home .ow-photo-caption { position: absolute; inset: auto 0 0; padding: 70px 30px 28px; background: linear-gradient(transparent, #10243bc9); color: white; }
-.oweoc-home .ow-photo-caption span { font-size: 12px; letter-spacing: 2px; }
-.oweoc-home .ow-photo-caption strong { display: block; font-size: 24px; line-height: 1.25; margin-top: 8px; }
-.oweoc-home .ow-hero-sticker { position: absolute; z-index: 2; top: 13%; left: -3%; display: flex; align-items: center; gap: 11px; padding: 16px 19px; background: white; box-shadow: 0 12px 35px #153f7021; border: 1px solid #e6eff9; border-radius: 13px; transform: rotate(-7deg); font-size: 15px; line-height: 1.6; }
-.oweoc-home .ow-hero-sticker svg { color: var(--ow-blue); }
-.oweoc-home .ow-hero-detail { position: absolute; right: -1%; bottom: 5%; width: 32%; height: 38%; border: 7px solid white; border-radius: 85px 85px 18px 18px; box-shadow: 0 15px 35px #153f701a; overflow: hidden; transform: rotate(-8deg); background: var(--ow-blue); }
-.oweoc-home .ow-hero-detail img { width: 100%; height: 100%; object-fit: cover; }
-.oweoc-home .ow-detail-art { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: linear-gradient(145deg, #0864c9, #063e85); color: white; font-size: 16px; line-height: 1.5; text-align: center; }
-.oweoc-home .ow-detail-art svg { color: #9bd8ff; }
-.oweoc-home .ow-hero-label { position: absolute; bottom: 5%; left: 3%; display: flex; gap: 9px; align-items: center; padding: 12px 17px; border-radius: 6px; background: white; box-shadow: 0 8px 30px #10243b12; font-size: 11px; letter-spacing: 1.2px; font-weight: 800; }
-.oweoc-home .ow-label-dot { width: 7px; height: 7px; background: var(--ow-blue); border-radius: 50%; }
-.oweoc-home .ow-hero-spark { position: absolute; right: 1%; top: 3%; font-size: 75px; color: var(--ow-sky); line-height: 1; }
-.oweoc-home .ow-trust-strip { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 44px; padding: 31px 0; border-top: 1px solid var(--ow-border); border-bottom: 1px solid var(--ow-border); }
-.oweoc-home .ow-trust-strip > div { display: flex; gap: 14px; align-items: center; justify-content: center; border-right: 1px solid var(--ow-border); padding: 0 12px; }
-.oweoc-home .ow-trust-strip > div:first-child { justify-content: flex-start; padding-left: 0; }
-.oweoc-home .ow-trust-strip > div:last-child { border: 0; }
-.oweoc-home .ow-trust-strip svg { color: var(--ow-blue); width: 27px; height: 27px; }
-.oweoc-home .ow-trust-strip span { font-size: 14px; color: var(--ow-muted); line-height: 1.8; }
-.oweoc-home .ow-trust-strip strong { display: block; font-size: 15px; color: var(--ow-navy); font-weight: 800; }
+.oweoc-home .ow-brand-name {
+  max-width: 181px;
+  font-weight: 800;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ow-blue);
+}
 
-.oweoc-home .ow-section-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; margin-bottom: 36px; }
-.oweoc-home .ow-section-heading h2 { font-size: clamp(34px, 3.3vw, 46px); font-weight: 800; letter-spacing: -1.9px; line-height: 1.2; margin-top: 13px; }
-.oweoc-home .ow-section-description { font-size: 17px; color: var(--ow-muted); max-width: 540px; margin-top: 16px; line-height: 1.85; }
-.oweoc-home .ow-mobile-break { display: none; }
-.oweoc-home .ow-school-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; }
-.oweoc-home .ow-school-card { border: 1px solid var(--ow-border); border-radius: 18px; padding: 28px; background: #fff; position: relative; overflow: hidden; transition: box-shadow .25s, border-color .25s, transform .25s; }
-.oweoc-home .ow-school-card:hover { border-color: #97bce8; box-shadow: 0 12px 32px #0752ac0c; transform: translateY(-3px); }
-.oweoc-home .ow-school-number { position: absolute; top: 22px; right: 24px; color: #526174; font-size: 14px; font-weight: 700; }
-.oweoc-home .ow-school-content { position: relative; z-index: 1; display: grid; grid-template-columns: 48px 1fr; column-gap: 18px; }
-.oweoc-home .ow-school-icon { display: grid; place-items: center; width: 48px; height: 48px; background: #edf5ff; border-radius: 12px; color: var(--ow-blue); grid-row: span 3; }
-.oweoc-home .ow-school-content h3 { font-size: 18px; letter-spacing: -.5px; max-width: 320px; line-height: 1.4; padding-right: 10px; }
-.oweoc-home .ow-school-content p { margin-top: 7px; max-width: 330px; font-size: 16px; line-height: 1.8; color: var(--ow-muted); }
-.oweoc-home .ow-school-link { color: var(--ow-blue); font-weight: 800; font-size: 14px; margin-top: 15px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.oweoc-home .ow-school-flagship { grid-row: span 3; min-height: 580px; background: var(--ow-blue); color: white; display: flex; align-items: flex-end; border: 0; padding: 36px; }
-.oweoc-home .ow-school-photo { position: absolute; inset: 0; }
-.oweoc-home .ow-school-photo > img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
-.oweoc-home .ow-school-card:hover .ow-school-photo > img { transform: scale(1.04); }
-.oweoc-home .ow-school-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, #0752ac08 5%, #052f6660 35%, #052c61f2 95%); }
-.oweoc-home .ow-school-photo .ow-media-fallback { height: 100%; background: linear-gradient(135deg, #e2f4ff, #69b3f7); display: flex; align-items: flex-start; justify-content: flex-end; }
-.oweoc-home .ow-school-photo .ow-fashion-sketch { width: 75%; margin-top: -15px; opacity: .9; }
-.oweoc-home .ow-school-flagship .ow-school-content { display: block; }
-.oweoc-home .ow-school-flagship .ow-school-icon { background: #ffffff1c; color: white; border: 1px solid #ffffff40; margin-bottom: 20px; }
-.oweoc-home .ow-small-label { font-size: 12px; font-weight: 700; letter-spacing: 1.4px; color: #b7e1ff; display: block; margin-bottom: 10px; }
-.oweoc-home .ow-school-flagship h3 { font-size: 34px; line-height: 1.2; max-width: 310px; }
-.oweoc-home .ow-school-flagship p { color: #d5e7fa; font-size: 16px; margin-top: 12px; max-width: 350px; }
-.oweoc-home .ow-school-flagship .ow-school-link { color: white; margin-top: 23px; font-size: 15px; }
-.oweoc-home .ow-school-flagship .ow-school-number { color: white; z-index: 1; }
+.oweoc-home .ow-brand-name>span {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ow-muted);
+}
 
-.oweoc-home .ow-courses { background: var(--ow-pale); }
-.oweoc-home .ow-course-filters { display: flex; gap: 9px; overflow-x: auto; padding: 4px 3px 13px; margin-bottom: 20px; scrollbar-width: thin; }
-.oweoc-home .ow-course-filters button { flex-shrink: 0; background: white; border: 1px solid #d9e4f0; border-radius: 7px; padding: 10px 16px; font-size: 14px; font-weight: 700; color: var(--ow-muted); max-width: 400px; }
-.oweoc-home .ow-course-filters button:hover { border-color: var(--ow-blue); color: var(--ow-blue); }
-.oweoc-home .ow-course-filters button.is-selected { color: white; background: var(--ow-blue); border-color: var(--ow-blue); }
-.oweoc-home .ow-course-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 23px; }
-.oweoc-home .ow-course-card { border: 1px solid var(--ow-border); border-radius: 16px; overflow: hidden; background: white; display: flex; flex-direction: column; transition: transform .25s, box-shadow .25s; }
-.oweoc-home .ow-course-card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px #16375e0e; }
-.oweoc-home .ow-course-image-link { position: relative; overflow: hidden; aspect-ratio: 1.65; display: block; }
-.oweoc-home .ow-course-image { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
-.oweoc-home .ow-course-card:hover img { transform: scale(1.04); }
-.oweoc-home .ow-course-image.ow-media-fallback { display: flex; flex-direction: column; gap: 15px; align-items: center; justify-content: center; background: linear-gradient(140deg, #d8eaff, #eff8ff); color: #3975b9; font-size: 15px; padding: 20px; text-align: center; }
-.oweoc-home .ow-mode { position: absolute; left: 14px; bottom: 14px; display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 800; line-height: 1.4; padding: 6px 10px; border-radius: 5px; background: #fffffff5; color: var(--ow-blue); max-width: calc(100% - 28px); }
-.oweoc-home .ow-mode > span { width: 5px; height: 5px; background: var(--ow-blue); border-radius: 50%; flex-shrink: 0; }
-.oweoc-home .ow-course-body { padding: 22px; display: flex; flex: 1; flex-direction: column; }
-.oweoc-home .ow-course-category { text-transform: uppercase; color: var(--ow-blue); font-size: 12px; font-weight: 800; letter-spacing: 1px; margin-bottom: 10px; }
-.oweoc-home .ow-course-body h3 { font-size: 19px; font-weight: 800; letter-spacing: -.5px; line-height: 1.5; }
-.oweoc-home .ow-course-body h3 a:hover { color: var(--ow-blue); }
-.oweoc-home .ow-course-description { color: var(--ow-muted); font-size: 16px; margin-top: 10px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-.oweoc-home .ow-course-bottom { border-top: 1px solid #e7edf5; padding-top: 16px; margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-.oweoc-home .ow-course-description + .ow-course-bottom, .oweoc-home h3 + .ow-course-bottom { margin-top: 22px; }
-.oweoc-home .ow-course-bottom span, .oweoc-home .ow-course-bottom a { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ow-muted); }
-.oweoc-home .ow-course-bottom a { color: var(--ow-blue); font-weight: 800; }
-.oweoc-home .ow-course-help { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px 20px; margin-top: 32px; font-size: 15px; color: var(--ow-muted); }
-.oweoc-home .ow-course-help a, .oweoc-home .ow-course-help button { color: var(--ow-blue); display: inline-flex; gap: 8px; align-items: center; background: none; border: 0; padding: 5px 0; font-size: 15px; font-weight: 800; }
-.oweoc-home .ow-status { padding: 44px 24px; border: 1px solid var(--ow-border); border-radius: 16px; background: #ffffff9c; text-align: center; color: var(--ow-muted); font-size: 17px; }
-.oweoc-home .ow-status h3 { color: var(--ow-navy); font-size: 22px; margin: 10px 0; }
-.oweoc-home .ow-status p { max-width: 540px; margin: 0 auto 16px; }
-.oweoc-home .ow-status .ow-actions { justify-content: center; }
-.oweoc-home .ow-status > svg { color: var(--ow-blue); }
-.oweoc-home .ow-skeleton-card { padding-bottom: 25px; border: 1px solid var(--ow-border); border-radius: 16px; background: white; overflow: hidden; }
-.oweoc-home .ow-skeleton-card div { aspect-ratio: 1.65; background: #dfeaf6; }
-.oweoc-home .ow-skeleton-card span { display: block; height: 14px; margin: 22px 24px 0; width: 65%; background: #e5edf6; border-radius: 4px; }
-.oweoc-home .ow-skeleton-card span:last-child { width: 45%; }
+.oweoc-home .ow-nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
 
-.oweoc-home .ow-why-grid { display: grid; grid-template-columns: .95fr 1fr; gap: 80px; align-items: center; }
-.oweoc-home .ow-why-art { position: relative; min-height: 590px; height: 100%; border-radius: 24px 140px 24px 24px; background: #e3f0ff; overflow: hidden; }
-.oweoc-home .ow-why-art > img { height: 100%; width: 100%; object-fit: cover; position: absolute; }
-.oweoc-home .ow-why-typography { padding: 54px 44px 100px; background: radial-gradient(ellipse at 100% 0, #9dd2fc, transparent 75%); min-height: 100%; }
-.oweoc-home .ow-why-typography > span { font-size: 12px; letter-spacing: 2px; color: var(--ow-blue); font-weight: 800; }
-.oweoc-home .ow-why-typography strong { display: block; font-size: clamp(60px, 5vw, 78px); font-weight: 800; letter-spacing: -4px; line-height: 1.1; margin-top: 38px; color: var(--ow-blue); }
-.oweoc-home .ow-why-typography em { font-style: normal; -webkit-text-stroke: 1.5px var(--ow-blue); color: transparent; }
-.oweoc-home .ow-why-typography svg { position: absolute; right: 35px; bottom: 130px; color: #419cea; transform: rotate(15deg); }
-.oweoc-home .ow-why-caption { position: absolute; bottom: 24px; left: 24px; right: 24px; padding: 22px; border-radius: 12px; background: #fffffff2; backdrop-filter: blur(10px); display: flex; align-items: center; gap: 16px; }
-.oweoc-home .ow-why-caption svg { color: var(--ow-blue); }
-.oweoc-home .ow-why-caption p { font-size: 16px; color: var(--ow-muted); }
-.oweoc-home .ow-why-caption strong { display: block; color: var(--ow-navy); }
-.oweoc-home .ow-why .ow-section-heading { margin-bottom: 25px; }
-.oweoc-home .ow-benefits { display: grid; gap: 22px; margin-bottom: 25px; }
-.oweoc-home .ow-benefit { display: flex; gap: 17px; }
-.oweoc-home .ow-benefit > span { width: 43px; height: 43px; border: 1px solid var(--ow-border); border-radius: 11px; display: grid; place-items: center; color: var(--ow-blue); flex-shrink: 0; }
-.oweoc-home .ow-benefit h3 { font-size: 17px; font-weight: 800; margin-bottom: 4px; }
-.oweoc-home .ow-benefit p { font-size: 16px; line-height: 1.9; color: var(--ow-muted); }
-.oweoc-home .ow-showcase { background: #f8fbff; border-top: 1px solid #e9f0f8; }
-.oweoc-home .ow-showcase-grid { display: grid; grid-template-columns: 1.15fr 1fr 1fr; grid-auto-rows: 240px; gap: 17px; }
-.oweoc-home .ow-showcase-item { border-radius: 16px; overflow: hidden; position: relative; background: #dcecff; }
-.oweoc-home .ow-showcase-item-0 { grid-row: span 2; }
-.oweoc-home .ow-showcase-item img, .oweoc-home .ow-showcase-item .ow-media-fallback { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
-.oweoc-home .ow-showcase-item .ow-media-fallback { display: grid; place-items: center; color: var(--ow-blue); }
-.oweoc-home .ow-showcase-item:hover img { transform: scale(1.045); }
-.oweoc-home .ow-showcase-item > span { position: absolute; bottom: 0; left: 0; right: 0; padding: 48px 22px 20px; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; color: white; background: linear-gradient(transparent, #0b203bd9); }
-.oweoc-home .ow-showcase-item small { font-size: 11px; font-weight: 600; letter-spacing: 1.5px; display: block; margin-bottom: 5px; color: #c1e5ff; }
-.oweoc-home .ow-showcase-item strong { font-size: 16px; font-weight: 700; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.oweoc-home .ow-showcase-item-0 strong { font-size: 23px; }
-.oweoc-home .ow-gallery-empty { display: flex; align-items: center; gap: 60px; padding: 45px 65px; border: 1px solid #d4e6f9; border-radius: 22px; background: linear-gradient(110deg, #e2f1ff, #fff); }
-.oweoc-home .ow-gallery-outline { flex-shrink: 0; width: 180px; height: 210px; border: 1px dashed #6aa3d8; border-radius: 100px 100px 15px 15px; display: grid; place-items: center; color: var(--ow-blue); transform: rotate(-7deg); box-shadow: 16px 10px 0 #d5e9fc; }
-.oweoc-home .ow-gallery-empty h3 { font-size: 30px; line-height: 1.25; letter-spacing: -1px; margin: 10px 0; }
-.oweoc-home .ow-gallery-empty p:not(.ow-eyebrow) { font-size: 16px; max-width: 430px; color: var(--ow-muted); }
+.oweoc-home .ow-nav a {
+  font-size: 15px;
+  font-weight: 700;
+  padding: 12px 0;
+  position: relative;
+  white-space: nowrap;
+}
 
-.oweoc-home .ow-review-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-.oweoc-home .ow-review { position: relative; border: 1px solid var(--ow-border); border-radius: 18px; padding: 30px; display: flex; flex-direction: column; }
-.oweoc-home .ow-quote-mark { font-size: 90px; line-height: .9; font-family: Georgia, serif; color: #cae3fa; height: 56px; }
-.oweoc-home .ow-review-featured { color: white; background: var(--ow-blue); border-color: var(--ow-blue); }
-.oweoc-home .ow-stars { display: flex; gap: 4px; font-size: 17px; color: #758393; margin: 8px 0 12px; }
-.oweoc-home .ow-stars .is-filled { color: var(--ow-blue); }
-.oweoc-home .ow-review-featured .ow-stars .is-filled { color: #b6e1ff; }
-.oweoc-home .ow-review h3 { font-size: 17px; margin-bottom: 10px; line-height: 1.5; }
-.oweoc-home .ow-review blockquote { font-size: 16px; line-height: 1.9; overflow-wrap: anywhere; white-space: pre-line; max-height: 270px; overflow-y: auto; }
-.oweoc-home .ow-review-author { display: flex; align-items: center; gap: 12px; margin-top: auto; padding-top: 26px; }
-.oweoc-home .ow-review-author img, .oweoc-home .ow-initial, .oweoc-home .ow-review-author > .ow-media-fallback { width: 40px; height: 40px; object-fit: cover; border-radius: 50%; background: #e2f0ff; color: var(--ow-blue); display: grid; place-items: center; font-weight: 800; flex-shrink: 0; }
-.oweoc-home .ow-review-author strong { display: block; font-size: 15px; }
-.oweoc-home .ow-review-author div > span { font-size: 13px; color: var(--ow-muted); }
-.oweoc-home .ow-review-featured .ow-review-author div > span { color: #d2e7ff; }
-.oweoc-home .ow-review-controls { display: flex; justify-content: center; gap: 20px; align-items: center; margin-top: 26px; font-size: 15px; }
-.oweoc-home .ow-icon-button { width: 44px; height: 44px; display: grid; place-items: center; background: white; color: var(--ow-blue); border: 1px solid var(--ow-border); border-radius: 50%; }
-.oweoc-home .ow-icon-button:disabled { opacity: .35; cursor: default; }
-.oweoc-home .ow-stories-empty { display: flex; align-items: center; gap: 28px; background: var(--ow-pale); border-radius: 18px; padding: 36px; }
-.oweoc-home .ow-stories-empty > svg { color: var(--ow-blue); }
-.oweoc-home .ow-stories-empty h3 { font-size: 20px; margin-bottom: 8px; }
-.oweoc-home .ow-stories-empty p { font-size: 16px; color: var(--ow-muted); }
-.oweoc-home .ow-stories-empty .ow-button { margin-left: auto; flex-shrink: 0; }
+.oweoc-home .ow-nav a:hover,
+.oweoc-home .ow-nav a.is-active {
+  color: var(--ow-blue);
+}
 
-.oweoc-home .ow-journey { padding-top: 20px; }
-.oweoc-home .ow-journey .ow-section-heading { justify-content: center; text-align: center; }
-.oweoc-home .ow-journey .ow-eyebrow { justify-content: center; }
-.oweoc-home .ow-journey .ow-section-description { margin-left: auto; margin-right: auto; }
-.oweoc-home .ow-steps { list-style: none; padding: 18px 0 0; margin: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 27px; }
-.oweoc-home .ow-steps li { position: relative; }
-.oweoc-home .ow-steps li:not(:last-child)::after { content: ''; height: 1px; border-top: 1px dashed #b3cce8; position: absolute; top: 25px; left: 65px; width: calc(100% - 60px); }
-.oweoc-home .ow-step-number { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 14px; background: #eaf3ff; color: var(--ow-blue); font-size: 17px; font-weight: 800; margin-bottom: 20px; }
-.oweoc-home .ow-steps li:last-child .ow-step-number { background: var(--ow-blue); color: white; }
-.oweoc-home .ow-steps h3 { font-size: 16px; font-weight: 800; margin-bottom: 8px; line-height: 1.5; }
-.oweoc-home .ow-steps p { font-size: 14px; line-height: 1.8; color: var(--ow-muted); max-width: 170px; }
-.oweoc-home .ow-admissions { padding: 0 0 88px; }
-.oweoc-home .ow-admissions-inner { position: relative; isolation: isolate; border-radius: 24px; padding: 64px 68px; background: linear-gradient(115deg, #0752ac 40%, #1370d1); color: white; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 30px; }
-.oweoc-home .ow-admissions .ow-eyebrow { color: #c2e8ff; }
-.oweoc-home .ow-admissions h2 { font-size: 48px; font-weight: 800; letter-spacing: -2px; line-height: 1.2; margin: 17px 0 20px; }
-.oweoc-home .ow-admissions h2 + p { font-size: 16px; color: #dbecff; line-height: 1.9; margin-bottom: 28px; }
-.oweoc-home .ow-admissions-orbit { position: absolute; z-index: -1; width: 480px; height: 480px; right: -100px; top: -80px; border: 65px solid #ffffff08; border-radius: 45%; transform: rotate(35deg); box-shadow: 0 0 0 1px #ffffff15, 0 0 0 60px #ffffff05, 0 0 0 61px #ffffff12; }
-.oweoc-home .ow-button-white { background: white; color: var(--ow-blue); border-color: white; }
-.oweoc-home .ow-button-white:hover { background: #eaf5ff; }
-.oweoc-home .ow-button-glass { border-color: #ffffff60; background: transparent; color: white; }
-.oweoc-home .ow-button-glass:hover { background: #ffffff1a; }
-.oweoc-home .ow-admissions-note { padding-right: 15px; transform: rotate(-9deg); }
-.oweoc-home .ow-admissions-note > svg { margin-left: 100px; color: #85ccff; }
-.oweoc-home .ow-admissions-note span { display: block; font-size: 46px; line-height: 1.1; letter-spacing: -2px; font-weight: 800; color: #9cd4ff; }
+.oweoc-home .ow-nav a.is-active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 5px;
+  height: 2px;
+  width: 16px;
+  background: var(--ow-blue);
+}
 
-.oweoc-home .ow-footer { background: #10243b; color: #ced9e6; padding: 60px 0 0; }
-.oweoc-home .ow-footer-grid { display: grid; grid-template-columns: 1.4fr 1fr .8fr 1fr; gap: 42px; padding-bottom: 52px; }
-.oweoc-home .ow-footer .ow-brand-name { color: white; max-width: 200px; }
-.oweoc-home .ow-footer .ow-brand-name > span { color: #c5d5e7; }
-.oweoc-home .ow-brand-name small { display: block; color: #91caff; font-size: 12px; font-weight: 500; margin-top: 6px; letter-spacing: .4px; }
-.oweoc-home .ow-footer-about > p { font-size: 16px; margin-top: 22px; max-width: 280px; line-height: 1.9; color: #aabed4; }
-.oweoc-home .ow-footer-grid h3 { color: white; font-size: 15px; margin-bottom: 19px; font-weight: 800; }
-.oweoc-home .ow-footer-grid > div:not(:first-child) > a { display: flex; align-items: center; gap: 9px; font-size: 14px; margin-bottom: 13px; overflow-wrap: anywhere; }
-.oweoc-home .ow-footer a:hover { color: #8aceff; }
-.oweoc-home .ow-footer-location { font-size: 14px; color: #aabed4; }
-.oweoc-home .ow-socials { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; font-size: 14px; text-transform: capitalize; }
-.oweoc-home .ow-socials a { display: flex; align-items: center; gap: 4px; }
-.oweoc-home .ow-footer-bottom { border-top: 1px solid #ffffff18; padding: 23px 0; display: flex; justify-content: space-between; align-items: center; gap: 20px; color: #aabed4; font-size: 13px; }
-.oweoc-home .ow-footer-bottom > div { display: flex; gap: 24px; }
-.oweoc-home .ow-mobile-enquiry { display: none; }
-.oweoc-home .ow-demo-dialog .academy-modal-overlay { z-index: 1000; padding: 20px; }
-.oweoc-home .ow-demo-dialog .academy-modal { max-height: calc(100dvh - 40px); overflow-y: auto; background: white; color: var(--ow-navy); }
-.oweoc-home .ow-demo-loading { position: fixed; z-index: 1000; inset: 0; background: #10243be8; color: white; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; }
-.oweoc-home .ow-demo-loading button { color: white; }
+.oweoc-home .ow-header-cta {
+  min-height: 44px;
+  padding: 10px 17px;
+  gap: 12px;
+  font-size: 15px;
+}
+
+.oweoc-home .ow-menu-button {
+  display: none;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--ow-border);
+  border-radius: 8px;
+  color: var(--ow-blue);
+  background: white;
+  align-items: center;
+  justify-content: center;
+}
+
+.oweoc-home .ow-hero {
+  padding-top: 56px;
+  background: radial-gradient(ellipse at 82% 34%, #dfedff 0%, #f8fbff 32%, #fff 65%);
+}
+
+.oweoc-home .ow-hero-grid {
+  display: grid;
+  grid-template-columns: 1.02fr 1fr;
+  align-items: center;
+  gap: 32px;
+  min-height: 590px;
+}
+
+.oweoc-home .ow-hero-grid>* {
+  min-width: 0;
+}
+
+.oweoc-home .ow-hero-copy {
+  padding: 18px 0 28px;
+  position: relative;
+  z-index: 1;
+}
+
+.oweoc-home .ow-hero h1 {
+  font-size: clamp(56px, 5.3vw, 76px);
+  font-weight: 800;
+  letter-spacing: -3.8px;
+  line-height: 1.09;
+  margin: 25px 0 28px;
+  position: relative;
+  width: fit-content;
+}
+
+.oweoc-home .ow-hero h1>span {
+  color: var(--ow-blue);
+}
+
+.oweoc-home .ow-hero h1>svg {
+  display: block;
+  width: 95%;
+  height: 13px;
+  position: absolute;
+  bottom: -13px;
+  left: 0;
+  stroke: var(--ow-sky);
+  stroke-width: 5;
+  fill: none;
+}
+
+.oweoc-home .ow-hero-description {
+  max-width: 440px;
+  font-size: 17px;
+  color: var(--ow-muted);
+  line-height: 1.9;
+  margin-bottom: 27px;
+}
+
+.oweoc-home .ow-hero-footnote {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.oweoc-home .ow-mini-icon {
+  width: 38px;
+  height: 38px;
+  background: #eaf3ff;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--ow-blue);
+}
+
+.oweoc-home .ow-hero-footnote p {
+  font-weight: 800;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.oweoc-home .ow-hero-footnote p span {
+  display: block;
+  font-weight: 400;
+  color: var(--ow-muted);
+  font-size: 14px;
+}
+
+.oweoc-home .ow-hero-visual {
+  position: relative;
+  height: 560px;
+  width: 100%;
+  max-width: 580px;
+  justify-self: end;
+}
+
+.oweoc-home .ow-hero-orbit {
+  position: absolute;
+  width: 90%;
+  height: 86%;
+  border: 1px solid #9ccdf0;
+  border-radius: 45% 48% 44% 42%;
+  transform: rotate(-18deg);
+  left: 5%;
+  top: 5%;
+}
+
+.oweoc-home .ow-hero-photo {
+  position: absolute;
+  left: 10%;
+  top: 7%;
+  width: 78%;
+  height: 85%;
+  border-radius: 150px 150px 24px 24px;
+  overflow: hidden;
+  background: #b9dcff;
+  transform: rotate(3deg);
+}
+
+.oweoc-home .ow-hero-photo>img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.oweoc-home .ow-hero-photo>.ow-media-fallback {
+  height: 100%;
+  background: linear-gradient(140deg, #d9eeff, #eaf6ff 65%, #b2d8ff);
+  color: var(--ow-blue);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.oweoc-home .ow-fashion-sketch {
+  width: 90%;
+  max-height: 100%;
+  color: var(--ow-blue);
+}
+
+.oweoc-home .ow-sketch-caption {
+  position: absolute;
+  bottom: 18px;
+  font-size: 11px;
+  letter-spacing: 1.8px;
+  font-weight: 800;
+}
+
+.oweoc-home .ow-photo-caption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 70px 30px 28px;
+  background: linear-gradient(transparent, #10243bc9);
+  color: white;
+}
+
+.oweoc-home .ow-photo-caption span {
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.oweoc-home .ow-photo-caption strong {
+  display: block;
+  font-size: 24px;
+  line-height: 1.25;
+  margin-top: 8px;
+}
+
+.oweoc-home .ow-hero-sticker {
+  position: absolute;
+  z-index: 2;
+  top: 13%;
+  left: -3%;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 16px 19px;
+  background: white;
+  box-shadow: 0 12px 35px #153f7021;
+  border: 1px solid #e6eff9;
+  border-radius: 13px;
+  transform: rotate(-7deg);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.oweoc-home .ow-hero-sticker svg {
+  color: var(--ow-blue);
+}
+
+.oweoc-home .ow-hero-detail {
+  position: absolute;
+  right: -1%;
+  bottom: 5%;
+  width: 32%;
+  height: 38%;
+  border: 7px solid white;
+  border-radius: 85px 85px 18px 18px;
+  box-shadow: 0 15px 35px #153f701a;
+  overflow: hidden;
+  transform: rotate(-8deg);
+  background: var(--ow-blue);
+}
+
+.oweoc-home .ow-hero-detail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.oweoc-home .ow-detail-art {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: linear-gradient(145deg, #0864c9, #063e85);
+  color: white;
+  font-size: 16px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.oweoc-home .ow-detail-art svg {
+  color: #9bd8ff;
+}
+
+.oweoc-home .ow-hero-label {
+  position: absolute;
+  bottom: 5%;
+  left: 3%;
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  padding: 12px 17px;
+  border-radius: 6px;
+  background: white;
+  box-shadow: 0 8px 30px #10243b12;
+  font-size: 11px;
+  letter-spacing: 1.2px;
+  font-weight: 800;
+}
+
+.oweoc-home .ow-label-dot {
+  width: 7px;
+  height: 7px;
+  background: var(--ow-blue);
+  border-radius: 50%;
+}
+
+.oweoc-home .ow-hero-spark {
+  position: absolute;
+  right: 1%;
+  top: 3%;
+  font-size: 75px;
+  color: var(--ow-sky);
+  line-height: 1;
+}
+
+.oweoc-home .ow-trust-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 44px;
+  padding: 31px 0;
+  border-top: 1px solid var(--ow-border);
+  border-bottom: 1px solid var(--ow-border);
+}
+
+.oweoc-home .ow-trust-strip>div {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  justify-content: center;
+  border-right: 1px solid var(--ow-border);
+  padding: 0 12px;
+}
+
+.oweoc-home .ow-trust-strip>div:first-child {
+  justify-content: flex-start;
+  padding-left: 0;
+}
+
+.oweoc-home .ow-trust-strip>div:last-child {
+  border: 0;
+}
+
+.oweoc-home .ow-trust-strip svg {
+  color: var(--ow-blue);
+  width: 27px;
+  height: 27px;
+}
+
+.oweoc-home .ow-trust-strip span {
+  font-size: 14px;
+  color: var(--ow-muted);
+  line-height: 1.8;
+}
+
+.oweoc-home .ow-trust-strip strong {
+  display: block;
+  font-size: 15px;
+  color: var(--ow-navy);
+  font-weight: 800;
+}
+
+.oweoc-home .ow-section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  margin-bottom: 36px;
+}
+
+.oweoc-home .ow-section-heading h2 {
+  font-size: clamp(34px, 3.3vw, 46px);
+  font-weight: 800;
+  letter-spacing: -1.9px;
+  line-height: 1.2;
+  margin-top: 13px;
+}
+
+.oweoc-home .ow-section-description {
+  font-size: 17px;
+  color: var(--ow-muted);
+  max-width: 540px;
+  margin-top: 16px;
+  line-height: 1.85;
+}
+
+.oweoc-home .ow-mobile-break {
+  display: none;
+}
+
+.oweoc-home .ow-school-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 16px;
+}
+
+.oweoc-home .ow-school-card {
+  border: 1px solid var(--ow-border);
+  border-radius: 18px;
+  padding: 28px;
+  background: #fff;
+  position: relative;
+  overflow: hidden;
+  transition: box-shadow .25s, border-color .25s, transform .25s;
+}
+
+.oweoc-home .ow-school-card:hover {
+  border-color: #97bce8;
+  box-shadow: 0 12px 32px #0752ac0c;
+  transform: translateY(-3px);
+}
+
+.oweoc-home .ow-school-number {
+  position: absolute;
+  top: 22px;
+  right: 24px;
+  color: #526174;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.oweoc-home .ow-school-content {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  column-gap: 18px;
+}
+
+.oweoc-home .ow-school-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  background: #edf5ff;
+  border-radius: 12px;
+  color: var(--ow-blue);
+  grid-row: span 3;
+}
+
+.oweoc-home .ow-school-content h3 {
+  font-size: 18px;
+  letter-spacing: -.5px;
+  max-width: 320px;
+  line-height: 1.4;
+  padding-right: 10px;
+}
+
+.oweoc-home .ow-school-content p {
+  margin-top: 7px;
+  max-width: 330px;
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--ow-muted);
+}
+
+.oweoc-home .ow-school-link {
+  color: var(--ow-blue);
+  font-weight: 800;
+  font-size: 14px;
+  margin-top: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.oweoc-home .ow-school-flagship {
+  grid-row: span 3;
+  min-height: 580px;
+  background: var(--ow-blue);
+  color: white;
+  display: flex;
+  align-items: flex-end;
+  border: 0;
+  padding: 36px;
+}
+
+.oweoc-home .ow-school-photo {
+  position: absolute;
+  inset: 0;
+}
+
+.oweoc-home .ow-school-photo>img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .5s;
+}
+
+.oweoc-home .ow-school-card:hover .ow-school-photo>img {
+  transform: scale(1.04);
+}
+
+.oweoc-home .ow-school-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #0752ac08 5%, #052f6660 35%, #052c61f2 95%);
+}
+
+.oweoc-home .ow-school-photo .ow-media-fallback {
+  height: 100%;
+  background: linear-gradient(135deg, #e2f4ff, #69b3f7);
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+}
+
+.oweoc-home .ow-school-photo .ow-fashion-sketch {
+  width: 75%;
+  margin-top: -15px;
+  opacity: .9;
+}
+
+.oweoc-home .ow-school-flagship .ow-school-content {
+  display: block;
+}
+
+.oweoc-home .ow-school-flagship .ow-school-icon {
+  background: #ffffff1c;
+  color: white;
+  border: 1px solid #ffffff40;
+  margin-bottom: 20px;
+}
+
+.oweoc-home .ow-small-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  color: #b7e1ff;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.oweoc-home .ow-school-flagship h3 {
+  font-size: 34px;
+  line-height: 1.2;
+  max-width: 310px;
+}
+
+.oweoc-home .ow-school-flagship p {
+  color: #d5e7fa;
+  font-size: 16px;
+  margin-top: 12px;
+  max-width: 350px;
+}
+
+.oweoc-home .ow-school-flagship .ow-school-link {
+  color: white;
+  margin-top: 23px;
+  font-size: 15px;
+}
+
+.oweoc-home .ow-school-flagship .ow-school-number {
+  color: white;
+  z-index: 1;
+}
+
+.oweoc-home .ow-courses {
+  background: var(--ow-pale);
+}
+
+.oweoc-home .ow-course-filters {
+  display: flex;
+  gap: 9px;
+  overflow-x: auto;
+  padding: 4px 3px 13px;
+  margin-bottom: 20px;
+  scrollbar-width: thin;
+}
+
+.oweoc-home .ow-course-filters button {
+  flex-shrink: 0;
+  background: white;
+  border: 1px solid #d9e4f0;
+  border-radius: 7px;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ow-muted);
+  max-width: 400px;
+}
+
+.oweoc-home .ow-course-filters button:hover {
+  border-color: var(--ow-blue);
+  color: var(--ow-blue);
+}
+
+.oweoc-home .ow-course-filters button.is-selected {
+  color: white;
+  background: var(--ow-blue);
+  border-color: var(--ow-blue);
+}
+
+.oweoc-home .ow-course-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 23px;
+}
+
+.oweoc-home .ow-course-card {
+  border: 1px solid var(--ow-border);
+  border-radius: 16px;
+  overflow: hidden;
+  background: white;
+  display: flex;
+  flex-direction: column;
+  transition: transform .25s, box-shadow .25s;
+}
+
+.oweoc-home .ow-course-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px #16375e0e;
+}
+
+.oweoc-home .ow-course-image-link {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1.65;
+  display: block;
+}
+
+.oweoc-home .ow-course-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .4s;
+}
+
+.oweoc-home .ow-course-card:hover img {
+  transform: scale(1.04);
+}
+
+.oweoc-home .ow-course-image.ow-media-fallback {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(140deg, #d8eaff, #eff8ff);
+  color: #3975b9;
+  font-size: 15px;
+  padding: 20px;
+  text-align: center;
+}
+
+.oweoc-home .ow-mode {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.4;
+  padding: 6px 10px;
+  border-radius: 5px;
+  background: #fffffff5;
+  color: var(--ow-blue);
+  max-width: calc(100% - 28px);
+}
+
+.oweoc-home .ow-mode>span {
+  width: 5px;
+  height: 5px;
+  background: var(--ow-blue);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.oweoc-home .ow-course-body {
+  padding: 22px;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.oweoc-home .ow-course-category {
+  text-transform: uppercase;
+  color: var(--ow-blue);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.oweoc-home .ow-course-body h3 {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -.5px;
+  line-height: 1.5;
+}
+
+.oweoc-home .ow-course-body h3 a:hover {
+  color: var(--ow-blue);
+}
+
+.oweoc-home .ow-course-description {
+  color: var(--ow-muted);
+  font-size: 16px;
+  margin-top: 10px;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.oweoc-home .ow-course-bottom {
+  border-top: 1px solid #e7edf5;
+  padding-top: 16px;
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.oweoc-home .ow-course-description+.ow-course-bottom,
+.oweoc-home h3+.ow-course-bottom {
+  margin-top: 22px;
+}
+
+.oweoc-home .ow-course-bottom span,
+.oweoc-home .ow-course-bottom a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--ow-muted);
+}
+
+.oweoc-home .ow-course-bottom a {
+  color: var(--ow-blue);
+  font-weight: 800;
+}
+
+.oweoc-home .ow-course-help {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  margin-top: 32px;
+  font-size: 15px;
+  color: var(--ow-muted);
+}
+
+.oweoc-home .ow-course-help a,
+.oweoc-home .ow-course-help button {
+  color: var(--ow-blue);
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  background: none;
+  border: 0;
+  padding: 5px 0;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.oweoc-home .ow-status {
+  padding: 44px 24px;
+  border: 1px solid var(--ow-border);
+  border-radius: 16px;
+  background: #ffffff9c;
+  text-align: center;
+  color: var(--ow-muted);
+  font-size: 17px;
+}
+
+.oweoc-home .ow-status h3 {
+  color: var(--ow-navy);
+  font-size: 22px;
+  margin: 10px 0;
+}
+
+.oweoc-home .ow-status p {
+  max-width: 540px;
+  margin: 0 auto 16px;
+}
+
+.oweoc-home .ow-status .ow-actions {
+  justify-content: center;
+}
+
+.oweoc-home .ow-status>svg {
+  color: var(--ow-blue);
+}
+
+.oweoc-home .ow-skeleton-card {
+  padding-bottom: 25px;
+  border: 1px solid var(--ow-border);
+  border-radius: 16px;
+  background: white;
+  overflow: hidden;
+}
+
+.oweoc-home .ow-skeleton-card div {
+  aspect-ratio: 1.65;
+  background: #dfeaf6;
+}
+
+.oweoc-home .ow-skeleton-card span {
+  display: block;
+  height: 14px;
+  margin: 22px 24px 0;
+  width: 65%;
+  background: #e5edf6;
+  border-radius: 4px;
+}
+
+.oweoc-home .ow-skeleton-card span:last-child {
+  width: 45%;
+}
+
+.oweoc-home .ow-why-grid {
+  display: grid;
+  grid-template-columns: .95fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.oweoc-home .ow-why-art {
+  position: relative;
+  min-height: 590px;
+  height: 100%;
+  border-radius: 24px 140px 24px 24px;
+  background: #e3f0ff;
+  overflow: hidden;
+}
+
+.oweoc-home .ow-why-art>img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  position: absolute;
+}
+
+.oweoc-home .ow-why-typography {
+  padding: 54px 44px 100px;
+  background: radial-gradient(ellipse at 100% 0, #9dd2fc, transparent 75%);
+  min-height: 100%;
+}
+
+.oweoc-home .ow-why-typography>span {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: var(--ow-blue);
+  font-weight: 800;
+}
+
+.oweoc-home .ow-why-typography strong {
+  display: block;
+  font-size: clamp(60px, 5vw, 78px);
+  font-weight: 800;
+  letter-spacing: -4px;
+  line-height: 1.1;
+  margin-top: 38px;
+  color: var(--ow-blue);
+}
+
+.oweoc-home .ow-why-typography em {
+  font-style: normal;
+  -webkit-text-stroke: 1.5px var(--ow-blue);
+  color: transparent;
+}
+
+.oweoc-home .ow-why-typography svg {
+  position: absolute;
+  right: 35px;
+  bottom: 130px;
+  color: #419cea;
+  transform: rotate(15deg);
+}
+
+.oweoc-home .ow-why-caption {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  right: 24px;
+  padding: 22px;
+  border-radius: 12px;
+  background: #fffffff2;
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.oweoc-home .ow-why-caption svg {
+  color: var(--ow-blue);
+}
+
+.oweoc-home .ow-why-caption p {
+  font-size: 16px;
+  color: var(--ow-muted);
+}
+
+.oweoc-home .ow-why-caption strong {
+  display: block;
+  color: var(--ow-navy);
+}
+
+.oweoc-home .ow-why .ow-section-heading {
+  margin-bottom: 25px;
+}
+
+.oweoc-home .ow-benefits {
+  display: grid;
+  gap: 22px;
+  margin-bottom: 25px;
+}
+
+.oweoc-home .ow-benefit {
+  display: flex;
+  gap: 17px;
+}
+
+.oweoc-home .ow-benefit>span {
+  width: 43px;
+  height: 43px;
+  border: 1px solid var(--ow-border);
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  color: var(--ow-blue);
+  flex-shrink: 0;
+}
+
+.oweoc-home .ow-benefit h3 {
+  font-size: 17px;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.oweoc-home .ow-benefit p {
+  font-size: 16px;
+  line-height: 1.9;
+  color: var(--ow-muted);
+}
+
+.oweoc-home .ow-showcase {
+  background: #f8fbff;
+  border-top: 1px solid #e9f0f8;
+}
+
+.oweoc-home .ow-showcase-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr 1fr;
+  grid-auto-rows: 240px;
+  gap: 17px;
+}
+
+.oweoc-home .ow-showcase-item {
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+  background: #dcecff;
+}
+
+.oweoc-home .ow-showcase-item-0 {
+  grid-row: span 2;
+}
+
+.oweoc-home .ow-showcase-item img,
+.oweoc-home .ow-showcase-item .ow-media-fallback {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .5s;
+}
+
+.oweoc-home .ow-showcase-item .ow-media-fallback {
+  display: grid;
+  place-items: center;
+  color: var(--ow-blue);
+}
+
+.oweoc-home .ow-showcase-item:hover img {
+  transform: scale(1.045);
+}
+
+.oweoc-home .ow-showcase-item>span {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 48px 22px 20px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  color: white;
+  background: linear-gradient(transparent, #0b203bd9);
+}
+
+.oweoc-home .ow-showcase-item small {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  display: block;
+  margin-bottom: 5px;
+  color: #c1e5ff;
+}
+
+.oweoc-home .ow-showcase-item strong {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.oweoc-home .ow-showcase-item-0 strong {
+  font-size: 23px;
+}
+
+.oweoc-home .ow-gallery-empty {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+  padding: 45px 65px;
+  border: 1px solid #d4e6f9;
+  border-radius: 22px;
+  background: linear-gradient(110deg, #e2f1ff, #fff);
+}
+
+.oweoc-home .ow-gallery-outline {
+  flex-shrink: 0;
+  width: 180px;
+  height: 210px;
+  border: 1px dashed #6aa3d8;
+  border-radius: 100px 100px 15px 15px;
+  display: grid;
+  place-items: center;
+  color: var(--ow-blue);
+  transform: rotate(-7deg);
+  box-shadow: 16px 10px 0 #d5e9fc;
+}
+
+.oweoc-home .ow-gallery-empty h3 {
+  font-size: 30px;
+  line-height: 1.25;
+  letter-spacing: -1px;
+  margin: 10px 0;
+}
+
+.oweoc-home .ow-gallery-empty p:not(.ow-eyebrow) {
+  font-size: 16px;
+  max-width: 430px;
+  color: var(--ow-muted);
+}
+
+.oweoc-home .ow-review-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.oweoc-home .ow-review {
+  position: relative;
+  border: 1px solid var(--ow-border);
+  border-radius: 18px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+}
+
+.oweoc-home .ow-quote-mark {
+  font-size: 90px;
+  line-height: .9;
+  font-family: Georgia, serif;
+  color: #cae3fa;
+  height: 56px;
+}
+
+.oweoc-home .ow-review-featured {
+  color: white;
+  background: var(--ow-blue);
+  border-color: var(--ow-blue);
+}
+
+.oweoc-home .ow-stars {
+  display: flex;
+  gap: 4px;
+  font-size: 17px;
+  color: #758393;
+  margin: 8px 0 12px;
+}
+
+.oweoc-home .ow-stars .is-filled {
+  color: var(--ow-blue);
+}
+
+.oweoc-home .ow-review-featured .ow-stars .is-filled {
+  color: #b6e1ff;
+}
+
+.oweoc-home .ow-review h3 {
+  font-size: 17px;
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+
+.oweoc-home .ow-review blockquote {
+  font-size: 16px;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+  max-height: 270px;
+  overflow-y: auto;
+}
+
+.oweoc-home .ow-review-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 26px;
+}
+
+.oweoc-home .ow-review-author img,
+.oweoc-home .ow-initial,
+.oweoc-home .ow-review-author>.ow-media-fallback {
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 50%;
+  background: #e2f0ff;
+  color: var(--ow-blue);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.oweoc-home .ow-review-author strong {
+  display: block;
+  font-size: 15px;
+}
+
+.oweoc-home .ow-review-author div>span {
+  font-size: 13px;
+  color: var(--ow-muted);
+}
+
+.oweoc-home .ow-review-featured .ow-review-author div>span {
+  color: #d2e7ff;
+}
+
+.oweoc-home .ow-review-controls {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  align-items: center;
+  margin-top: 26px;
+  font-size: 15px;
+}
+
+.oweoc-home .ow-icon-button {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  background: white;
+  color: var(--ow-blue);
+  border: 1px solid var(--ow-border);
+  border-radius: 50%;
+}
+
+.oweoc-home .ow-icon-button:disabled {
+  opacity: .35;
+  cursor: default;
+}
+
+.oweoc-home .ow-stories-empty {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  background: var(--ow-pale);
+  border-radius: 18px;
+  padding: 36px;
+}
+
+.oweoc-home .ow-stories-empty>svg {
+  color: var(--ow-blue);
+}
+
+.oweoc-home .ow-stories-empty h3 {
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.oweoc-home .ow-stories-empty p {
+  font-size: 16px;
+  color: var(--ow-muted);
+}
+
+.oweoc-home .ow-stories-empty .ow-button {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.oweoc-home .ow-journey {
+  padding-top: 20px;
+}
+
+.oweoc-home .ow-journey .ow-section-heading {
+  justify-content: center;
+  text-align: center;
+}
+
+.oweoc-home .ow-journey .ow-eyebrow {
+  justify-content: center;
+}
+
+.oweoc-home .ow-journey .ow-section-description {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.oweoc-home .ow-steps {
+  list-style: none;
+  padding: 18px 0 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 27px;
+}
+
+.oweoc-home .ow-steps li {
+  position: relative;
+}
+
+.oweoc-home .ow-steps li:not(:last-child)::after {
+  content: '';
+  height: 1px;
+  border-top: 1px dashed #b3cce8;
+  position: absolute;
+  top: 25px;
+  left: 65px;
+  width: calc(100% - 60px);
+}
+
+.oweoc-home .ow-step-number {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  background: #eaf3ff;
+  color: var(--ow-blue);
+  font-size: 17px;
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+
+.oweoc-home .ow-steps li:last-child .ow-step-number {
+  background: var(--ow-blue);
+  color: white;
+}
+
+.oweoc-home .ow-steps h3 {
+  font-size: 16px;
+  font-weight: 800;
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+.oweoc-home .ow-steps p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--ow-muted);
+  max-width: 170px;
+}
+
+.oweoc-home .ow-admissions {
+  padding: 0 0 88px;
+}
+
+.oweoc-home .ow-admissions-inner {
+  position: relative;
+  isolation: isolate;
+  border-radius: 24px;
+  padding: 64px 68px;
+  background: linear-gradient(115deg, #0752ac 40%, #1370d1);
+  color: white;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.oweoc-home .ow-admissions .ow-eyebrow {
+  color: #c2e8ff;
+}
+
+.oweoc-home .ow-admissions h2 {
+  font-size: 48px;
+  font-weight: 800;
+  letter-spacing: -2px;
+  line-height: 1.2;
+  margin: 17px 0 20px;
+}
+
+.oweoc-home .ow-admissions h2+p {
+  font-size: 16px;
+  color: #dbecff;
+  line-height: 1.9;
+  margin-bottom: 28px;
+}
+
+.oweoc-home .ow-admissions-orbit {
+  position: absolute;
+  z-index: -1;
+  width: 480px;
+  height: 480px;
+  right: -100px;
+  top: -80px;
+  border: 65px solid #ffffff08;
+  border-radius: 45%;
+  transform: rotate(35deg);
+  box-shadow: 0 0 0 1px #ffffff15, 0 0 0 60px #ffffff05, 0 0 0 61px #ffffff12;
+}
+
+.oweoc-home .ow-button-white {
+  background: white;
+  color: var(--ow-blue);
+  border-color: white;
+}
+
+.oweoc-home .ow-button-white:hover {
+  background: #eaf5ff;
+}
+
+.oweoc-home .ow-button-glass {
+  border-color: #ffffff60;
+  background: transparent;
+  color: white;
+}
+
+.oweoc-home .ow-button-glass:hover {
+  background: #ffffff1a;
+}
+
+.oweoc-home .ow-admissions-note {
+  padding-right: 15px;
+  transform: rotate(-9deg);
+}
+
+.oweoc-home .ow-admissions-note>svg {
+  margin-left: 100px;
+  color: #85ccff;
+}
+
+.oweoc-home .ow-admissions-note span {
+  display: block;
+  font-size: 46px;
+  line-height: 1.1;
+  letter-spacing: -2px;
+  font-weight: 800;
+  color: #9cd4ff;
+}
+
+.oweoc-home .ow-footer {
+  background: #10243b;
+  color: #ced9e6;
+  padding: 60px 0 0;
+}
+
+.oweoc-home .ow-footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr .8fr 1fr;
+  gap: 42px;
+  padding-bottom: 52px;
+}
+
+.oweoc-home .ow-footer .ow-brand-name {
+  color: white;
+  max-width: 200px;
+}
+
+.oweoc-home .ow-footer .ow-brand-name>span {
+  color: #c5d5e7;
+}
+
+.oweoc-home .ow-brand-name small {
+  display: block;
+  color: #91caff;
+  font-size: 12px;
+  font-weight: 500;
+  margin-top: 6px;
+  letter-spacing: .4px;
+}
+
+.oweoc-home .ow-footer-about>p {
+  font-size: 16px;
+  margin-top: 22px;
+  max-width: 280px;
+  line-height: 1.9;
+  color: #aabed4;
+}
+
+.oweoc-home .ow-footer-grid h3 {
+  color: white;
+  font-size: 15px;
+  margin-bottom: 19px;
+  font-weight: 800;
+}
+
+.oweoc-home .ow-footer-grid>div:not(:first-child)>a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 14px;
+  margin-bottom: 13px;
+  overflow-wrap: anywhere;
+}
+
+.oweoc-home .ow-footer a:hover {
+  color: #8aceff;
+}
+
+.oweoc-home .ow-footer-location {
+  font-size: 14px;
+  color: #aabed4;
+}
+
+.oweoc-home .ow-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+  font-size: 14px;
+  text-transform: capitalize;
+}
+
+.oweoc-home .ow-socials a {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.oweoc-home .ow-footer-bottom {
+  border-top: 1px solid #ffffff18;
+  padding: 23px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  color: #aabed4;
+  font-size: 13px;
+}
+
+.oweoc-home .ow-footer-bottom>div {
+  display: flex;
+  gap: 24px;
+}
+
+.oweoc-home .ow-mobile-enquiry {
+  display: none;
+}
+
+.oweoc-home .ow-demo-dialog .academy-modal-overlay {
+  z-index: 1000;
+  padding: 20px;
+}
+
+.oweoc-home .ow-demo-dialog .academy-modal {
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+  background: white;
+  color: var(--ow-navy);
+}
+
+.oweoc-home .ow-demo-loading {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  background: #10243be8;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.oweoc-home .ow-demo-loading button {
+  color: white;
+}
 
 @media (min-width: 1600px) {
-  .oweoc-home .ow-hero-grid { min-height: 650px; }
-  .oweoc-home .ow-hero-visual { height: 610px; }
+  .oweoc-home .ow-hero-grid {
+    min-height: 650px;
+  }
+
+  .oweoc-home .ow-hero-visual {
+    height: 610px;
+  }
 }
+
 @media (max-width: 1190px) {
-  .oweoc-home .ow-container { width: calc(100% - 64px); }
-  .oweoc-home .ow-header-inner { gap: 15px; }
-  .oweoc-home .ow-nav { gap: 16px; }
-  .oweoc-home .ow-brand-name { max-width: 150px; font-size: 14px; }
-  .oweoc-home .ow-hero h1 { font-size: 60px; }
-  .oweoc-home .ow-hero-visual { height: 520px; }
-  .oweoc-home .ow-hero-grid { gap: 20px; }
-  .oweoc-home .ow-hero .ow-button { padding: 13px 16px; gap: 10px; font-size: 15px; }
-  .oweoc-home .ow-why-grid { gap: 45px; }
-  .oweoc-home .ow-footer-grid { gap: 25px; }
+  .oweoc-home .ow-container {
+    width: calc(100% - 64px);
+  }
+
+  .oweoc-home .ow-header-inner {
+    gap: 15px;
+  }
+
+  .oweoc-home .ow-nav {
+    gap: 16px;
+  }
+
+  .oweoc-home .ow-brand-name {
+    max-width: 150px;
+    font-size: 14px;
+  }
+
+  .oweoc-home .ow-hero h1 {
+    font-size: 60px;
+  }
+
+  .oweoc-home .ow-hero-visual {
+    height: 520px;
+  }
+
+  .oweoc-home .ow-hero-grid {
+    gap: 20px;
+  }
+
+  .oweoc-home .ow-hero .ow-button {
+    padding: 13px 16px;
+    gap: 10px;
+    font-size: 15px;
+  }
+
+  .oweoc-home .ow-why-grid {
+    gap: 45px;
+  }
+
+  .oweoc-home .ow-footer-grid {
+    gap: 25px;
+  }
 }
+
 @media (max-width: 1050px) {
-  .oweoc-home .ow-menu-button { display: flex; }
-  .oweoc-home .ow-header-cta { margin-left: auto; }
-  .oweoc-home .ow-nav { display: none; position: absolute; top: 100%; left: 0; width: 100%; padding: 16px 32px 24px; background: white; box-shadow: 0 20px 22px #10243b14; border-bottom: 1px solid var(--ow-border); max-height: calc(100dvh - 84px); overflow-y: auto; }
-  .oweoc-home .ow-nav.is-open { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
-  .oweoc-home .ow-nav a { font-size: 17px; padding: 14px 4px; border-bottom: 1px solid #eff3f8; }
-  .oweoc-home .ow-nav a.is-active::after { display: none; }
-  .oweoc-home .ow-header-inner { height: 82px; }
-  .oweoc-home .ow-hero h1 { font-size: 56px; letter-spacing: -2.8px; }
-  .oweoc-home .ow-hero-description { font-size: 17px; }
-  .oweoc-home .ow-hero-visual { height: 490px; }
-  .oweoc-home .ow-hero-sticker { padding: 12px; font-size: 13px; left: 0; }
-  .oweoc-home .ow-hero-label { font-size: 11px; padding: 10px; }
-  .oweoc-home .ow-trust-strip { grid-template-columns: repeat(2, 1fr); gap: 25px 0; padding: 25px 0; }
-  .oweoc-home .ow-trust-strip > div:nth-child(2) { border: 0; }
-  .oweoc-home .ow-trust-strip > div, .oweoc-home .ow-trust-strip > div:first-child { justify-content: flex-start; padding-left: 28px; }
-  .oweoc-home .ow-school-flagship { min-height: 620px; padding: 28px; }
-  .oweoc-home .ow-school-card:not(.ow-school-flagship) { padding: 24px; }
-  .oweoc-home .ow-school-content { grid-template-columns: 40px 1fr; gap: 13px; }
-  .oweoc-home .ow-school-icon { width: 40px; height: 40px; }
-  .oweoc-home .ow-course-grid { gap: 16px; }
-  .oweoc-home .ow-course-body { padding: 18px; }
-  .oweoc-home .ow-course-body h3 { font-size: 17px; }
-  .oweoc-home .ow-review { padding: 24px; }
-  .oweoc-home .ow-admissions-inner { padding: 50px; }
-  .oweoc-home .ow-footer-grid { grid-template-columns: 1.3fr 1fr; gap: 38px 60px; }
+  .oweoc-home .ow-menu-button {
+    display: flex;
+  }
+
+  .oweoc-home .ow-header-cta {
+    margin-left: auto;
+  }
+
+  .oweoc-home .ow-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    padding: 16px 32px 24px;
+    background: white;
+    box-shadow: 0 20px 22px #10243b14;
+    border-bottom: 1px solid var(--ow-border);
+    max-height: calc(100dvh - 84px);
+    overflow-y: auto;
+  }
+
+  .oweoc-home .ow-nav.is-open {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .oweoc-home .ow-nav a {
+    font-size: 17px;
+    padding: 14px 4px;
+    border-bottom: 1px solid #eff3f8;
+  }
+
+  .oweoc-home .ow-nav a.is-active::after {
+    display: none;
+  }
+
+  .oweoc-home .ow-header-inner {
+    height: 82px;
+  }
+
+  .oweoc-home .ow-hero h1 {
+    font-size: 56px;
+    letter-spacing: -2.8px;
+  }
+
+  .oweoc-home .ow-hero-description {
+    font-size: 17px;
+  }
+
+  .oweoc-home .ow-hero-visual {
+    height: 490px;
+  }
+
+  .oweoc-home .ow-hero-sticker {
+    padding: 12px;
+    font-size: 13px;
+    left: 0;
+  }
+
+  .oweoc-home .ow-hero-label {
+    font-size: 11px;
+    padding: 10px;
+  }
+
+  .oweoc-home .ow-trust-strip {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px 0;
+    padding: 25px 0;
+  }
+
+  .oweoc-home .ow-trust-strip>div:nth-child(2) {
+    border: 0;
+  }
+
+  .oweoc-home .ow-trust-strip>div,
+  .oweoc-home .ow-trust-strip>div:first-child {
+    justify-content: flex-start;
+    padding-left: 28px;
+  }
+
+  .oweoc-home .ow-school-flagship {
+    min-height: 620px;
+    padding: 28px;
+  }
+
+  .oweoc-home .ow-school-card:not(.ow-school-flagship) {
+    padding: 24px;
+  }
+
+  .oweoc-home .ow-school-content {
+    grid-template-columns: 40px 1fr;
+    gap: 13px;
+  }
+
+  .oweoc-home .ow-school-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .oweoc-home .ow-course-grid {
+    gap: 16px;
+  }
+
+  .oweoc-home .ow-course-body {
+    padding: 18px;
+  }
+
+  .oweoc-home .ow-course-body h3 {
+    font-size: 17px;
+  }
+
+  .oweoc-home .ow-review {
+    padding: 24px;
+  }
+
+  .oweoc-home .ow-admissions-inner {
+    padding: 50px;
+  }
+
+  .oweoc-home .ow-footer-grid {
+    grid-template-columns: 1.3fr 1fr;
+    gap: 38px 60px;
+  }
 }
+
 @media (max-width: 800px) {
-  .oweoc-home .ow-container { width: calc(100% - 48px); }
-  .oweoc-home .ow-section { padding: 72px 0; }
-  .oweoc-home .ow-hero { padding-top: 38px; }
-  .oweoc-home .ow-hero-grid { grid-template-columns: 1fr; gap: 10px; }
-  .oweoc-home .ow-hero-copy { max-width: 580px; padding-bottom: 0; }
-  .oweoc-home .ow-hero h1 { font-size: 68px; }
-  .oweoc-home .ow-hero-description { max-width: 460px; font-size: 18px; }
-  .oweoc-home .ow-hero-visual { justify-self: center; width: 100%; max-width: 540px; height: 540px; margin-top: 20px; }
-  .oweoc-home .ow-hero-sticker { left: -1%; font-size: 15px; padding: 15px 18px; }
-  .oweoc-home .ow-trust-strip { margin-top: 25px; }
-  .oweoc-home .ow-hero-footnote { margin-top: 24px; }
-  .oweoc-home .ow-section-heading h2 { font-size: 37px; }
-  .oweoc-home .ow-section-heading { gap: 24px; }
-  .oweoc-home .ow-section-heading > .ow-text-link { white-space: normal; flex-shrink: 0; }
-  .oweoc-home .ow-school-grid { grid-template-columns: 1fr 1fr; }
-  .oweoc-home .ow-school-flagship { grid-row: span 1; min-height: 370px; }
-  .oweoc-home .ow-school-content { display: block; }
-  .oweoc-home .ow-school-icon { margin-bottom: 16px; }
-  .oweoc-home .ow-school-flagship h3 { font-size: 27px; }
-  .oweoc-home .ow-school-card:not(.ow-school-flagship) { display: flex; align-items: flex-end; }
-  .oweoc-home .ow-school-content h3 { padding-right: 0; }
-  .oweoc-home .ow-school-link { margin-top: 18px; }
-  .oweoc-home .ow-course-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-  .oweoc-home .ow-skeleton-card:last-child { display: none; }
-  .oweoc-home .ow-why-grid { grid-template-columns: 1fr; gap: 45px; }
-  .oweoc-home .ow-why-art { min-height: 470px; max-width: 520px; width: 100%; }
-  .oweoc-home .ow-why-typography { min-height: 470px; }
-  .oweoc-home .ow-why-typography strong { font-size: 68px; margin-top: 20px; }
-  .oweoc-home .ow-benefits { grid-template-columns: 1fr 1fr; gap: 24px; }
-  .oweoc-home .ow-showcase-grid { grid-template-columns: 1fr 1fr; grid-auto-rows: 240px; }
-  .oweoc-home .ow-showcase-item-0 { grid-column: span 2; grid-row: span 1; }
-  .oweoc-home .ow-gallery-empty { padding: 35px; gap: 30px; }
-  .oweoc-home .ow-gallery-outline { width: 130px; height: 180px; }
-  .oweoc-home .ow-review-grid { grid-template-columns: 1fr; }
-  .oweoc-home .ow-review { padding: 30px; }
-  .oweoc-home .ow-review blockquote { max-height: none; }
-  .oweoc-home .ow-stories-empty { flex-wrap: wrap; padding: 30px; gap: 20px; }
-  .oweoc-home .ow-stories-empty .ow-button { margin: 0; }
-  .oweoc-home .ow-steps { grid-template-columns: repeat(3, 1fr); gap: 30px; }
-  .oweoc-home .ow-steps li:nth-child(3)::after { display: none; }
-  .oweoc-home .ow-admissions-inner { padding: 40px; }
-  .oweoc-home .ow-admissions h2 { font-size: 39px; }
-  .oweoc-home .ow-admissions-note { display: none; }
-  .oweoc-home .ow-admissions { padding-bottom: 65px; }
-  .oweoc-home .ow-journey { padding-top: 0; }
+  .oweoc-home .ow-container {
+    width: calc(100% - 48px);
+  }
+
+  .oweoc-home .ow-section {
+    padding: 72px 0;
+  }
+
+  .oweoc-home .ow-hero {
+    padding-top: 38px;
+  }
+
+  .oweoc-home .ow-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .oweoc-home .ow-hero-copy {
+    max-width: 580px;
+    padding-bottom: 0;
+  }
+
+  .oweoc-home .ow-hero h1 {
+    font-size: 68px;
+  }
+
+  .oweoc-home .ow-hero-description {
+    max-width: 460px;
+    font-size: 18px;
+  }
+
+  .oweoc-home .ow-hero-visual {
+    justify-self: center;
+    width: 100%;
+    max-width: 540px;
+    height: 540px;
+    margin-top: 20px;
+  }
+
+  .oweoc-home .ow-hero-sticker {
+    left: -1%;
+    font-size: 15px;
+    padding: 15px 18px;
+  }
+
+  .oweoc-home .ow-trust-strip {
+    margin-top: 25px;
+  }
+
+  .oweoc-home .ow-hero-footnote {
+    margin-top: 24px;
+  }
+
+  .oweoc-home .ow-section-heading h2 {
+    font-size: 37px;
+  }
+
+  .oweoc-home .ow-section-heading {
+    gap: 24px;
+  }
+
+  .oweoc-home .ow-section-heading>.ow-text-link {
+    white-space: normal;
+    flex-shrink: 0;
+  }
+
+  .oweoc-home .ow-school-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .oweoc-home .ow-school-flagship {
+    grid-row: span 1;
+    min-height: 370px;
+  }
+
+  .oweoc-home .ow-school-content {
+    display: block;
+  }
+
+  .oweoc-home .ow-school-icon {
+    margin-bottom: 16px;
+  }
+
+  .oweoc-home .ow-school-flagship h3 {
+    font-size: 27px;
+  }
+
+  .oweoc-home .ow-school-card:not(.ow-school-flagship) {
+    display: flex;
+    align-items: flex-end;
+  }
+
+  .oweoc-home .ow-school-content h3 {
+    padding-right: 0;
+  }
+
+  .oweoc-home .ow-school-link {
+    margin-top: 18px;
+  }
+
+  .oweoc-home .ow-course-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .oweoc-home .ow-skeleton-card:last-child {
+    display: none;
+  }
+
+  .oweoc-home .ow-why-grid {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+
+  .oweoc-home .ow-why-art {
+    min-height: 470px;
+    max-width: 520px;
+    width: 100%;
+  }
+
+  .oweoc-home .ow-why-typography {
+    min-height: 470px;
+  }
+
+  .oweoc-home .ow-why-typography strong {
+    font-size: 68px;
+    margin-top: 20px;
+  }
+
+  .oweoc-home .ow-benefits {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .oweoc-home .ow-showcase-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: 240px;
+  }
+
+  .oweoc-home .ow-showcase-item-0 {
+    grid-column: span 2;
+    grid-row: span 1;
+  }
+
+  .oweoc-home .ow-gallery-empty {
+    padding: 35px;
+    gap: 30px;
+  }
+
+  .oweoc-home .ow-gallery-outline {
+    width: 130px;
+    height: 180px;
+  }
+
+  .oweoc-home .ow-review-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .oweoc-home .ow-review {
+    padding: 30px;
+  }
+
+  .oweoc-home .ow-review blockquote {
+    max-height: none;
+  }
+
+  .oweoc-home .ow-stories-empty {
+    flex-wrap: wrap;
+    padding: 30px;
+    gap: 20px;
+  }
+
+  .oweoc-home .ow-stories-empty .ow-button {
+    margin: 0;
+  }
+
+  .oweoc-home .ow-steps {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+  }
+
+  .oweoc-home .ow-steps li:nth-child(3)::after {
+    display: none;
+  }
+
+  .oweoc-home .ow-admissions-inner {
+    padding: 40px;
+  }
+
+  .oweoc-home .ow-admissions h2 {
+    font-size: 39px;
+  }
+
+  .oweoc-home .ow-admissions-note {
+    display: none;
+  }
+
+  .oweoc-home .ow-admissions {
+    padding-bottom: 65px;
+  }
+
+  .oweoc-home .ow-journey {
+    padding-top: 0;
+  }
 }
+
 @media (max-width: 540px) {
-  .oweoc-home .ow-container { width: calc(100% - 40px); }
-  .oweoc-home .ow-header-inner { height: 76px; gap: 10px; }
-  .oweoc-home .ow-brand-mark { width: 166px; height: 46px; }
-  .oweoc-home .ow-brand-name { max-width: 155px; font-size: 13px; line-height: 1.5; }
-  .oweoc-home .ow-brand-name > span { font-size: 11px; }
-  .oweoc-home .ow-header-cta { display: none; }
-  .oweoc-home .ow-menu-button { margin-left: auto; }
-  .oweoc-home .ow-nav { padding: 12px 20px 20px; }
-  .oweoc-home .ow-hero { padding-top: 23px; }
-  .oweoc-home .ow-hero-copy { padding-top: 10px; }
-  .oweoc-home .ow-eyebrow { font-size: 12px; letter-spacing: 1.25px; }
-  .oweoc-home .ow-hero h1 { font-size: 42px; line-height: 1.12; letter-spacing: -2px; margin: 22px 0 28px; }
-  .oweoc-home .ow-hero-description { font-size: 17px; line-height: 1.85; margin-bottom: 22px; }
-  .oweoc-home .ow-desktop-break { display: none; }
-  .oweoc-home .ow-hero .ow-actions { gap: 9px; }
-  .oweoc-home .ow-hero .ow-button { min-height: 48px; padding: 12px 13px; font-size: 14px; gap: 9px; }
-  .oweoc-home .ow-hero .ow-button svg { width: 15px; }
-  .oweoc-home .ow-hero-footnote { margin-top: 22px; }
-  .oweoc-home .ow-hero-footnote p { font-size: 14px; }
-  .oweoc-home .ow-hero-footnote p span { font-size: 13px; }
-  .oweoc-home .ow-hero-visual { height: 390px; margin-top: 18px; }
-  .oweoc-home .ow-hero-photo { top: 7%; height: 85%; left: 9%; width: 82%; border-radius: 120px 120px 18px 18px; }
-  .oweoc-home .ow-hero-sticker { padding: 11px 12px; font-size: 12px; gap: 8px; top: 14%; left: 0; }
-  .oweoc-home .ow-hero-sticker svg { width: 21px; }
-  .oweoc-home .ow-hero-detail { width: 32%; height: 35%; border-width: 5px; right: 0; }
-  .oweoc-home .ow-detail-art { font-size: 12px; gap: 10px; }
-  .oweoc-home .ow-detail-art svg { width: 30px; }
-  .oweoc-home .ow-hero-label { left: 0; bottom: 3%; font-size: 11px; padding: 10px; gap: 6px; letter-spacing: .7px; }
-  .oweoc-home .ow-hero-label svg { width: 14px; }
-  .oweoc-home .ow-hero-spark { font-size: 53px; }
-  .oweoc-home .ow-sketch-caption { font-size: 11px; letter-spacing: 1px; bottom: 17px; }
-  .oweoc-home .ow-photo-caption { padding: 50px 22px 23px; }
-  .oweoc-home .ow-photo-caption strong { font-size: 20px; }
-  .oweoc-home .ow-photo-caption span { font-size: 11px; }
-  .oweoc-home .ow-trust-strip { margin-top: 24px; padding: 24px 0; gap: 20px 10px; }
-  .oweoc-home .ow-trust-strip > div, .oweoc-home .ow-trust-strip > div:first-child { padding: 0; border: 0; gap: 9px; align-items: flex-start; }
-  .oweoc-home .ow-trust-strip svg { width: 21px; height: 21px; margin-top: 5px; }
-  .oweoc-home .ow-trust-strip span { font-size: 11px; }
-  .oweoc-home .ow-trust-strip strong { font-size: 12px; }
-  .oweoc-home .ow-section { padding: 58px 0; }
-  .oweoc-home .ow-section-heading { display: block; margin-bottom: 28px; }
-  .oweoc-home .ow-section-heading h2 { font-size: 32px; letter-spacing: -1.3px; margin-top: 12px; line-height: 1.23; }
-  .oweoc-home .ow-section-description { font-size: 16px; margin-top: 13px; }
-  .oweoc-home .ow-section-heading > .ow-text-link { margin-top: 16px; font-size: 15px; }
-  .oweoc-home .ow-mobile-break { display: block; }
-  .oweoc-home .ow-school-grid { grid-template-columns: 1fr; gap: 12px; }
-  .oweoc-home .ow-school-flagship { min-height: 420px; padding: 26px; }
-  .oweoc-home .ow-school-flagship h3 { font-size: 30px; max-width: 260px; }
-  .oweoc-home .ow-school-card:not(.ow-school-flagship) { padding: 24px; }
-  .oweoc-home .ow-school-card:not(.ow-school-flagship) .ow-school-content { display: grid; grid-template-columns: 42px 1fr; gap: 0 14px; }
-  .oweoc-home .ow-school-card:not(.ow-school-flagship) h3 { font-size: 18px; padding-right: 5px; }
-  .oweoc-home .ow-school-number { right: 17px; top: 12px; font-size: 12px; }
-  .oweoc-home .ow-school-content p { font-size: 16px; line-height: 1.8; }
-  .oweoc-home .ow-school-icon { margin-bottom: 15px; }
-  .oweoc-home .ow-course-filters { margin-bottom: 16px; }
-  .oweoc-home .ow-course-filters button { font-size: 13px; padding: 10px 13px; min-height: 44px; max-width: 280px; }
-  .oweoc-home .ow-course-grid { grid-template-columns: 1fr; gap: 20px; }
-  .oweoc-home .ow-course-body { padding: 23px; }
-  .oweoc-home .ow-course-body h3 { font-size: 20px; }
-  .oweoc-home .ow-course-category { font-size: 12px; }
-  .oweoc-home .ow-course-description { font-size: 16px; }
-  .oweoc-home .ow-course-bottom span, .oweoc-home .ow-course-bottom a { font-size: 14px; }
-  .oweoc-home .ow-course-bottom a { min-height: 36px; }
-  .oweoc-home .ow-mode { font-size: 14px; }
-  .oweoc-home .ow-course-help { font-size: 14px; gap: 6px 15px; margin-top: 22px; }
-  .oweoc-home .ow-course-help > span { flex-basis: 100%; text-align: center; }
-  .oweoc-home .ow-course-help a, .oweoc-home .ow-course-help button { min-height: 44px; font-size: 14px; }
-  .oweoc-home .ow-status { padding: 30px 20px; font-size: 16px; }
-  .oweoc-home .ow-why-grid { gap: 35px; }
-  .oweoc-home .ow-why-art { min-height: 400px; border-radius: 18px 110px 18px 18px; }
-  .oweoc-home .ow-why-typography { min-height: 400px; padding: 35px 30px 100px; }
-  .oweoc-home .ow-why-typography strong { font-size: 60px; letter-spacing: -3px; margin-top: 20px; }
-  .oweoc-home .ow-why-typography > span { font-size: 11px; }
-  .oweoc-home .ow-why-typography svg { width: 50px; right: 20px; bottom: 110px; }
-  .oweoc-home .ow-why-caption { bottom: 16px; left: 16px; right: 16px; padding: 17px; gap: 13px; }
-  .oweoc-home .ow-why-caption p { font-size: 14px; }
-  .oweoc-home .ow-benefits { grid-template-columns: 1fr; gap: 24px; }
-  .oweoc-home .ow-benefit h3 { font-size: 17px; }
-  .oweoc-home .ow-benefit p { font-size: 16px; }
-  .oweoc-home .ow-showcase-grid { gap: 12px; grid-auto-rows: 180px; }
-  .oweoc-home .ow-showcase-item-0 { height: 280px; grid-row: auto; }
-  .oweoc-home .ow-showcase-grid:has(.ow-showcase-item-0) { grid-template-rows: 280px; }
-  .oweoc-home .ow-showcase-item > span { padding: 40px 14px 14px; }
-  .oweoc-home .ow-showcase-item strong { font-size: 14px; }
-  .oweoc-home .ow-showcase-item-0 strong { font-size: 20px; }
-  .oweoc-home .ow-showcase-item small { font-size: 11px; }
-  .oweoc-home .ow-showcase-item > span > svg { width: 17px; }
-  .oweoc-home .ow-gallery-empty { display: block; padding: 30px; }
-  .oweoc-home .ow-gallery-outline { width: 100px; height: 120px; margin: 0 0 35px 8px; }
-  .oweoc-home .ow-gallery-outline svg { width: 42px; }
-  .oweoc-home .ow-gallery-empty h3 { font-size: 27px; }
-  .oweoc-home .ow-review { padding: 27px; }
-  .oweoc-home .ow-review blockquote { font-size: 17px; }
-  .oweoc-home .ow-stories-empty { padding: 25px; }
-  .oweoc-home .ow-stories-empty h3 { font-size: 20px; line-height: 1.5; }
-  .oweoc-home .ow-journey { padding-top: 0; }
-  .oweoc-home .ow-journey .ow-section-heading { text-align: left; }
-  .oweoc-home .ow-journey .ow-eyebrow { justify-content: flex-start; }
-  .oweoc-home .ow-steps { grid-template-columns: 1fr; gap: 0; padding-top: 4px; }
-  .oweoc-home .ow-steps li { padding: 0 0 28px 71px; min-height: 98px; }
-  .oweoc-home .ow-step-number { position: absolute; left: 0; top: 0; width: 46px; height: 46px; margin: 0; font-size: 17px; }
-  .oweoc-home .ow-steps li:not(:last-child)::after { display: block; left: 23px; top: 54px; height: calc(100% - 62px); border-left: 1px dashed #b3cce8; border-top: 0; width: 1px; }
-  .oweoc-home .ow-steps h3 { padding-top: 2px; font-size: 17px; margin-bottom: 4px; }
-  .oweoc-home .ow-steps p { font-size: 16px; max-width: 100%; }
-  .oweoc-home .ow-steps li:last-child { padding-bottom: 0; }
-  .oweoc-home .ow-admissions { padding-bottom: 50px; }
-  .oweoc-home .ow-admissions-inner { padding: 36px 25px; border-radius: 18px; }
-  .oweoc-home .ow-admissions h2 { font-size: 34px; letter-spacing: -1.5px; }
-  .oweoc-home .ow-admissions h2 + p { font-size: 16px; }
-  .oweoc-home .ow-admissions .ow-actions { align-items: stretch; gap: 10px; }
-  .oweoc-home .ow-admissions .ow-button { width: 100%; justify-content: space-between; font-size: 15px; }
-  .oweoc-home .ow-footer { padding-top: 40px; padding-bottom: 82px; }
-  .oweoc-home .ow-footer-grid { grid-template-columns: 1fr 1fr; gap: 32px 20px; padding-bottom: 32px; }
-  .oweoc-home .ow-footer-about { grid-column: span 2; }
-  .oweoc-home .ow-footer-grid > div:last-child { grid-column: span 2; }
-  .oweoc-home .ow-footer .ow-brand-name { font-size: 15px; max-width: 200px; }
-  .oweoc-home .ow-footer .ow-brand-name > span { font-size: 13px; }
-  .oweoc-home .ow-footer-about > p { max-width: 300px; }
-  .oweoc-home .ow-footer-grid h3 { font-size: 15px; margin-bottom: 12px; }
-  .oweoc-home .ow-footer-grid > div:not(:first-child) > a { min-height: 28px; margin-bottom: 7px; }
-  .oweoc-home .ow-footer-bottom { display: block; font-size: 12px; padding: 22px 0 12px; }
-  .oweoc-home .ow-footer-bottom > div { gap: 16px; margin-top: 12px; flex-wrap: wrap; }
-  .oweoc-home .ow-footer-bottom a { padding: 8px 0; }
-  .oweoc-home .ow-mobile-enquiry { display: flex; position: fixed; bottom: 0; left: 0; right: 0; z-index: 90; align-items: center; justify-content: space-between; padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); background: #fffffffa; backdrop-filter: blur(12px); border-top: 1px solid var(--ow-border); box-shadow: 0 -4px 20px #10243b08; }
-  .oweoc-home .ow-mobile-enquiry > span { font-size: 12px; line-height: 1.8; color: var(--ow-muted); }
-  .oweoc-home .ow-mobile-enquiry strong { font-size: 13px; color: var(--ow-navy); }
-  .oweoc-home .ow-mobile-enquiry .ow-button { font-size: 14px; min-height: 44px; padding: 10px 17px; gap: 12px; }
-  .oweoc-home [id] { scroll-margin-top: 94px; }
+  .oweoc-home .ow-container {
+    width: calc(100% - 40px);
+  }
+
+  .oweoc-home .ow-header-inner {
+    height: 76px;
+    gap: 10px;
+  }
+
+  .oweoc-home .ow-brand-mark {
+    width: 166px;
+    height: 46px;
+  }
+
+  .oweoc-home .ow-brand-name {
+    max-width: 155px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .oweoc-home .ow-brand-name>span {
+    font-size: 11px;
+  }
+
+  .oweoc-home .ow-header-cta {
+    display: none;
+  }
+
+  .oweoc-home .ow-menu-button {
+    margin-left: auto;
+  }
+
+  .oweoc-home .ow-nav {
+    padding: 12px 20px 20px;
+  }
+
+  .oweoc-home .ow-hero {
+    padding-top: 23px;
+  }
+
+  .oweoc-home .ow-hero-copy {
+    padding-top: 10px;
+  }
+
+  .oweoc-home .ow-eyebrow {
+    font-size: 12px;
+    letter-spacing: 1.25px;
+  }
+
+  .oweoc-home .ow-hero h1 {
+    font-size: 42px;
+    line-height: 1.12;
+    letter-spacing: -2px;
+    margin: 22px 0 28px;
+  }
+
+  .oweoc-home .ow-hero-description {
+    font-size: 17px;
+    line-height: 1.85;
+    margin-bottom: 22px;
+  }
+
+  .oweoc-home .ow-desktop-break {
+    display: none;
+  }
+
+  .oweoc-home .ow-hero .ow-actions {
+    gap: 9px;
+  }
+
+  .oweoc-home .ow-hero .ow-button {
+    min-height: 48px;
+    padding: 12px 13px;
+    font-size: 14px;
+    gap: 9px;
+  }
+
+  .oweoc-home .ow-hero .ow-button svg {
+    width: 15px;
+  }
+
+  .oweoc-home .ow-hero-footnote {
+    margin-top: 22px;
+  }
+
+  .oweoc-home .ow-hero-footnote p {
+    font-size: 14px;
+  }
+
+  .oweoc-home .ow-hero-footnote p span {
+    font-size: 13px;
+  }
+
+  .oweoc-home .ow-hero-visual {
+    height: 390px;
+    margin-top: 18px;
+  }
+
+  .oweoc-home .ow-hero-photo {
+    top: 7%;
+    height: 85%;
+    left: 9%;
+    width: 82%;
+    border-radius: 120px 120px 18px 18px;
+  }
+
+  .oweoc-home .ow-hero-sticker {
+    padding: 11px 12px;
+    font-size: 12px;
+    gap: 8px;
+    top: 14%;
+    left: 0;
+  }
+
+  .oweoc-home .ow-hero-sticker svg {
+    width: 21px;
+  }
+
+  .oweoc-home .ow-hero-detail {
+    width: 32%;
+    height: 35%;
+    border-width: 5px;
+    right: 0;
+  }
+
+  .oweoc-home .ow-detail-art {
+    font-size: 12px;
+    gap: 10px;
+  }
+
+  .oweoc-home .ow-detail-art svg {
+    width: 30px;
+  }
+
+  .oweoc-home .ow-hero-label {
+    left: 0;
+    bottom: 3%;
+    font-size: 11px;
+    padding: 10px;
+    gap: 6px;
+    letter-spacing: .7px;
+  }
+
+  .oweoc-home .ow-hero-label svg {
+    width: 14px;
+  }
+
+  .oweoc-home .ow-hero-spark {
+    font-size: 53px;
+  }
+
+  .oweoc-home .ow-sketch-caption {
+    font-size: 11px;
+    letter-spacing: 1px;
+    bottom: 17px;
+  }
+
+  .oweoc-home .ow-photo-caption {
+    padding: 50px 22px 23px;
+  }
+
+  .oweoc-home .ow-photo-caption strong {
+    font-size: 20px;
+  }
+
+  .oweoc-home .ow-photo-caption span {
+    font-size: 11px;
+  }
+
+  .oweoc-home .ow-trust-strip {
+    margin-top: 24px;
+    padding: 24px 0;
+    gap: 20px 10px;
+  }
+
+  .oweoc-home .ow-trust-strip>div,
+  .oweoc-home .ow-trust-strip>div:first-child {
+    padding: 0;
+    border: 0;
+    gap: 9px;
+    align-items: flex-start;
+  }
+
+  .oweoc-home .ow-trust-strip svg {
+    width: 21px;
+    height: 21px;
+    margin-top: 5px;
+  }
+
+  .oweoc-home .ow-trust-strip span {
+    font-size: 11px;
+  }
+
+  .oweoc-home .ow-trust-strip strong {
+    font-size: 12px;
+  }
+
+  .oweoc-home .ow-section {
+    padding: 58px 0;
+  }
+
+  .oweoc-home .ow-section-heading {
+    display: block;
+    margin-bottom: 28px;
+  }
+
+  .oweoc-home .ow-section-heading h2 {
+    font-size: 32px;
+    letter-spacing: -1.3px;
+    margin-top: 12px;
+    line-height: 1.23;
+  }
+
+  .oweoc-home .ow-section-description {
+    font-size: 16px;
+    margin-top: 13px;
+  }
+
+  .oweoc-home .ow-section-heading>.ow-text-link {
+    margin-top: 16px;
+    font-size: 15px;
+  }
+
+  .oweoc-home .ow-mobile-break {
+    display: block;
+  }
+
+  .oweoc-home .ow-school-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .oweoc-home .ow-school-flagship {
+    min-height: 420px;
+    padding: 26px;
+  }
+
+  .oweoc-home .ow-school-flagship h3 {
+    font-size: 30px;
+    max-width: 260px;
+  }
+
+  .oweoc-home .ow-school-card:not(.ow-school-flagship) {
+    padding: 24px;
+  }
+
+  .oweoc-home .ow-school-card:not(.ow-school-flagship) .ow-school-content {
+    display: grid;
+    grid-template-columns: 42px 1fr;
+    gap: 0 14px;
+  }
+
+  .oweoc-home .ow-school-card:not(.ow-school-flagship) h3 {
+    font-size: 18px;
+    padding-right: 5px;
+  }
+
+  .oweoc-home .ow-school-number {
+    right: 17px;
+    top: 12px;
+    font-size: 12px;
+  }
+
+  .oweoc-home .ow-school-content p {
+    font-size: 16px;
+    line-height: 1.8;
+  }
+
+  .oweoc-home .ow-school-icon {
+    margin-bottom: 15px;
+  }
+
+  .oweoc-home .ow-course-filters {
+    margin-bottom: 16px;
+  }
+
+  .oweoc-home .ow-course-filters button {
+    font-size: 13px;
+    padding: 10px 13px;
+    min-height: 44px;
+    max-width: 280px;
+  }
+
+  .oweoc-home .ow-course-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .oweoc-home .ow-course-body {
+    padding: 23px;
+  }
+
+  .oweoc-home .ow-course-body h3 {
+    font-size: 20px;
+  }
+
+  .oweoc-home .ow-course-category {
+    font-size: 12px;
+  }
+
+  .oweoc-home .ow-course-description {
+    font-size: 16px;
+  }
+
+  .oweoc-home .ow-course-bottom span,
+  .oweoc-home .ow-course-bottom a {
+    font-size: 14px;
+  }
+
+  .oweoc-home .ow-course-bottom a {
+    min-height: 36px;
+  }
+
+  .oweoc-home .ow-mode {
+    font-size: 14px;
+  }
+
+  .oweoc-home .ow-course-help {
+    font-size: 14px;
+    gap: 6px 15px;
+    margin-top: 22px;
+  }
+
+  .oweoc-home .ow-course-help>span {
+    flex-basis: 100%;
+    text-align: center;
+  }
+
+  .oweoc-home .ow-course-help a,
+  .oweoc-home .ow-course-help button {
+    min-height: 44px;
+    font-size: 14px;
+  }
+
+  .oweoc-home .ow-status {
+    padding: 30px 20px;
+    font-size: 16px;
+  }
+
+  .oweoc-home .ow-why-grid {
+    gap: 35px;
+  }
+
+  .oweoc-home .ow-why-art {
+    min-height: 400px;
+    border-radius: 18px 110px 18px 18px;
+  }
+
+  .oweoc-home .ow-why-typography {
+    min-height: 400px;
+    padding: 35px 30px 100px;
+  }
+
+  .oweoc-home .ow-why-typography strong {
+    font-size: 60px;
+    letter-spacing: -3px;
+    margin-top: 20px;
+  }
+
+  .oweoc-home .ow-why-typography>span {
+    font-size: 11px;
+  }
+
+  .oweoc-home .ow-why-typography svg {
+    width: 50px;
+    right: 20px;
+    bottom: 110px;
+  }
+
+  .oweoc-home .ow-why-caption {
+    bottom: 16px;
+    left: 16px;
+    right: 16px;
+    padding: 17px;
+    gap: 13px;
+  }
+
+  .oweoc-home .ow-why-caption p {
+    font-size: 14px;
+  }
+
+  .oweoc-home .ow-benefits {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .oweoc-home .ow-benefit h3 {
+    font-size: 17px;
+  }
+
+  .oweoc-home .ow-benefit p {
+    font-size: 16px;
+  }
+
+  .oweoc-home .ow-showcase-grid {
+    gap: 12px;
+    grid-auto-rows: 180px;
+  }
+
+  .oweoc-home .ow-showcase-item-0 {
+    height: 280px;
+    grid-row: auto;
+  }
+
+  .oweoc-home .ow-showcase-grid:has(.ow-showcase-item-0) {
+    grid-template-rows: 280px;
+  }
+
+  .oweoc-home .ow-showcase-item>span {
+    padding: 40px 14px 14px;
+  }
+
+  .oweoc-home .ow-showcase-item strong {
+    font-size: 14px;
+  }
+
+  .oweoc-home .ow-showcase-item-0 strong {
+    font-size: 20px;
+  }
+
+  .oweoc-home .ow-showcase-item small {
+    font-size: 11px;
+  }
+
+  .oweoc-home .ow-showcase-item>span>svg {
+    width: 17px;
+  }
+
+  .oweoc-home .ow-gallery-empty {
+    display: block;
+    padding: 30px;
+  }
+
+  .oweoc-home .ow-gallery-outline {
+    width: 100px;
+    height: 120px;
+    margin: 0 0 35px 8px;
+  }
+
+  .oweoc-home .ow-gallery-outline svg {
+    width: 42px;
+  }
+
+  .oweoc-home .ow-gallery-empty h3 {
+    font-size: 27px;
+  }
+
+  .oweoc-home .ow-review {
+    padding: 27px;
+  }
+
+  .oweoc-home .ow-review blockquote {
+    font-size: 17px;
+  }
+
+  .oweoc-home .ow-stories-empty {
+    padding: 25px;
+  }
+
+  .oweoc-home .ow-stories-empty h3 {
+    font-size: 20px;
+    line-height: 1.5;
+  }
+
+  .oweoc-home .ow-journey {
+    padding-top: 0;
+  }
+
+  .oweoc-home .ow-journey .ow-section-heading {
+    text-align: left;
+  }
+
+  .oweoc-home .ow-journey .ow-eyebrow {
+    justify-content: flex-start;
+  }
+
+  .oweoc-home .ow-steps {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding-top: 4px;
+  }
+
+  .oweoc-home .ow-steps li {
+    padding: 0 0 28px 71px;
+    min-height: 98px;
+  }
+
+  .oweoc-home .ow-step-number {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 46px;
+    height: 46px;
+    margin: 0;
+    font-size: 17px;
+  }
+
+  .oweoc-home .ow-steps li:not(:last-child)::after {
+    display: block;
+    left: 23px;
+    top: 54px;
+    height: calc(100% - 62px);
+    border-left: 1px dashed #b3cce8;
+    border-top: 0;
+    width: 1px;
+  }
+
+  .oweoc-home .ow-steps h3 {
+    padding-top: 2px;
+    font-size: 17px;
+    margin-bottom: 4px;
+  }
+
+  .oweoc-home .ow-steps p {
+    font-size: 16px;
+    max-width: 100%;
+  }
+
+  .oweoc-home .ow-steps li:last-child {
+    padding-bottom: 0;
+  }
+
+  .oweoc-home .ow-admissions {
+    padding-bottom: 50px;
+  }
+
+  .oweoc-home .ow-admissions-inner {
+    padding: 36px 25px;
+    border-radius: 18px;
+  }
+
+  .oweoc-home .ow-admissions h2 {
+    font-size: 34px;
+    letter-spacing: -1.5px;
+  }
+
+  .oweoc-home .ow-admissions h2+p {
+    font-size: 16px;
+  }
+
+  .oweoc-home .ow-admissions .ow-actions {
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .oweoc-home .ow-admissions .ow-button {
+    width: 100%;
+    justify-content: space-between;
+    font-size: 15px;
+  }
+
+  .oweoc-home .ow-footer {
+    padding-top: 40px;
+    padding-bottom: 82px;
+  }
+
+  .oweoc-home .ow-footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px 20px;
+    padding-bottom: 32px;
+  }
+
+  .oweoc-home .ow-footer-about {
+    grid-column: span 2;
+  }
+
+  .oweoc-home .ow-footer-grid>div:last-child {
+    grid-column: span 2;
+  }
+
+  .oweoc-home .ow-footer .ow-brand-name {
+    font-size: 15px;
+    max-width: 200px;
+  }
+
+  .oweoc-home .ow-footer .ow-brand-name>span {
+    font-size: 13px;
+  }
+
+  .oweoc-home .ow-footer-about>p {
+    max-width: 300px;
+  }
+
+  .oweoc-home .ow-footer-grid h3 {
+    font-size: 15px;
+    margin-bottom: 12px;
+  }
+
+  .oweoc-home .ow-footer-grid>div:not(:first-child)>a {
+    min-height: 28px;
+    margin-bottom: 7px;
+  }
+
+  .oweoc-home .ow-footer-bottom {
+    display: block;
+    font-size: 12px;
+    padding: 22px 0 12px;
+  }
+
+  .oweoc-home .ow-footer-bottom>div {
+    gap: 16px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+
+  .oweoc-home .ow-footer-bottom a {
+    padding: 8px 0;
+  }
+
+  .oweoc-home .ow-mobile-enquiry {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 90;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
+    background: #fffffffa;
+    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--ow-border);
+    box-shadow: 0 -4px 20px #10243b08;
+  }
+
+  .oweoc-home .ow-mobile-enquiry>span {
+    font-size: 12px;
+    line-height: 1.8;
+    color: var(--ow-muted);
+  }
+
+  .oweoc-home .ow-mobile-enquiry strong {
+    font-size: 13px;
+    color: var(--ow-navy);
+  }
+
+  .oweoc-home .ow-mobile-enquiry .ow-button {
+    font-size: 14px;
+    min-height: 44px;
+    padding: 10px 17px;
+    gap: 12px;
+  }
+
+  .oweoc-home [id] {
+    scroll-margin-top: 94px;
+  }
 }
+
 @media (max-width: 374px) {
-  .oweoc-home .ow-container { width: calc(100% - 32px); }
-  .oweoc-home .ow-hero h1 { font-size: 40px; }
-  .oweoc-home .ow-hero-visual { height: 365px; }
-  .oweoc-home .ow-hero .ow-button { padding: 12px 11px; gap: 7px; }
-  .oweoc-home .ow-section-heading h2 { font-size: 30px; }
-  .oweoc-home .ow-school-card:not(.ow-school-flagship) { padding: 23px 20px; }
+  .oweoc-home .ow-container {
+    width: calc(100% - 32px);
+  }
+
+  .oweoc-home .ow-hero h1 {
+    font-size: 40px;
+  }
+
+  .oweoc-home .ow-hero-visual {
+    height: 365px;
+  }
+
+  .oweoc-home .ow-hero .ow-button {
+    padding: 12px 11px;
+    gap: 7px;
+  }
+
+  .oweoc-home .ow-section-heading h2 {
+    font-size: 30px;
+  }
+
+  .oweoc-home .ow-school-card:not(.ow-school-flagship) {
+    padding: 23px 20px;
+  }
 }
+
 @media (prefers-reduced-motion: reduce) {
-  .oweoc-home *, .oweoc-home *::before, .oweoc-home *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+
+  .oweoc-home *,
+  .oweoc-home *::before,
+  .oweoc-home *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }
 
-.oweoc-home .ow-demo-dialog .ow-country-select { width: 112px; flex-shrink: 0; padding-right: 8px; }
-.oweoc-home .ow-demo-dialog .academy-phone-input-group input { min-width: 0; }
+.oweoc-home .ow-demo-dialog .ow-country-select {
+  width: 112px;
+  flex-shrink: 0;
+  padding-right: 8px;
+}
 
-.oweoc-home .ow-demo-dialog { position: fixed; inset: 0; z-index: 1000; }
-
-/* Route focus is placed on the heading by the existing ScrollToTop helper. */
-.oweoc-home h1[tabindex="-1"]:focus { outline: none; }
+.oweoc-home .ow-demo-dialog .academy-phone-input-group input {
+  min-width: 0;
+}
 
 .oweoc-home .ow-demo-dialog {
-  --academy-primary: #0752ac; --academy-primary-rgb: 7, 82, 172; --academy-primary-hover: #063f85; --academy-accent: #52b7f7;
-  --academy-primary-glow: #0752ac20; --academy-highlight: #eaf3ff; --academy-surface: #fff; --academy-surface-2: #f2f8ff; --academy-surface-3: #e3effc;
-  --academy-text-dark: #10243b; --academy-text-medium: #30465e; --academy-text-light: #526174; --academy-border: #dce6f0; --academy-border-bright: #bdcfe3;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
 }
-.oweoc-home .ow-demo-dialog .academy-modal { width: 100%; box-shadow: 0 24px 80px #10243b40; }
-.oweoc-home .ow-demo-dialog .academy-modal__close { width: 44px; height: 44px; top: 10px; right: 10px; }
-.oweoc-home .ow-demo-dialog .academy-modal__title { padding-right: 26px; margin-bottom: 8px; }
-.oweoc-home .ow-demo-dialog .academy-modal__subtitle { margin-bottom: 24px; }
-.oweoc-home .ow-demo-dialog .academy-modal__input { font-size: 18px; }
-.oweoc-home .ow-demo-dialog .academy-modal__error { color: #9e2727; background: #fff0f0; border-color: #ecc1c1; }
-.oweoc-home .ow-demo-dialog .academy-enrolled-details__item .value { overflow-wrap: anywhere; min-width: 0; }
 
-.oweoc-home .ow-footer .ow-brand { flex-direction: column; align-items: flex-start; gap: 9px; }
-.oweoc-home .ow-brand-tagline { font-size: 14px; letter-spacing: .5px; color: #a4d7ff; }
+/* Route focus is placed on the heading by the existing ScrollToTop helper. */
+.oweoc-home h1[tabindex="-1"]:focus {
+  outline: none;
+}
+
+.oweoc-home .ow-demo-dialog {
+  --academy-primary: #0752ac;
+  --academy-primary-rgb: 7, 82, 172;
+  --academy-primary-hover: #063f85;
+  --academy-accent: #52b7f7;
+  --academy-primary-glow: #0752ac20;
+  --academy-highlight: #eaf3ff;
+  --academy-surface: #fff;
+  --academy-surface-2: #f2f8ff;
+  --academy-surface-3: #e3effc;
+  --academy-text-dark: #10243b;
+  --academy-text-medium: #30465e;
+  --academy-text-light: #526174;
+  --academy-border: #dce6f0;
+  --academy-border-bright: #bdcfe3;
+}
+
+.oweoc-home .ow-demo-dialog .academy-modal {
+  width: 100%;
+  box-shadow: 0 24px 80px #10243b40;
+}
+
+.oweoc-home .ow-demo-dialog .academy-modal__close {
+  width: 44px;
+  height: 44px;
+  top: 10px;
+  right: 10px;
+}
+
+.oweoc-home .ow-demo-dialog .academy-modal__title {
+  padding-right: 26px;
+  margin-bottom: 8px;
+}
+
+.oweoc-home .ow-demo-dialog .academy-modal__subtitle {
+  margin-bottom: 24px;
+}
+
+.oweoc-home .ow-demo-dialog .academy-modal__input {
+  font-size: 18px;
+}
+
+.oweoc-home .ow-demo-dialog .academy-modal__error {
+  color: #9e2727;
+  background: #fff0f0;
+  border-color: #ecc1c1;
+}
+
+.oweoc-home .ow-demo-dialog .academy-enrolled-details__item .value {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.oweoc-home .ow-footer .ow-brand {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+}
+
+.oweoc-home .ow-brand-tagline {
+  font-size: 14px;
+  letter-spacing: .5px;
+  color: #a4d7ff;
+}

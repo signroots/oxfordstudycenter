@@ -12,7 +12,7 @@ export function SiteFooter() {
   const { pathname } = useLocation();
   const { phone, email } = getPrimaryDisplayContact(allData);
   return <><LandingFooter allData={allData} schools={schoolsFor(itemsFrom(categories).map(categoryName))} phone={phone} email={email} />
-    {pathname !== '/academy/contact' && <div className="ow-mobile-enquiry"><span>Your next chapter<br /><strong>Let’s make it happen.</strong></span><Link className="ow-button" to="/academy/contact">Enquire Now <Icon name="diagonal" size={17} /></Link></div>}</>;
+    {pathname !== '/contact' && <div className="ow-mobile-enquiry"><span>Your next chapter<br /><strong>Let’s make it happen.</strong></span><Link className="ow-button" to="/contact">Enquire Now <Icon name="diagonal" size={17} /></Link></div>}</>;
 }
 export function PageFrame({ title, description, image, noindex, course, organization, children }) {
   return <>
@@ -23,19 +23,19 @@ export function PageFrame({ title, description, image, noindex, course, organiza
   </>;
 }
 export function Breadcrumbs({ items = [] }) {
-  return <nav className="ow-breadcrumbs" aria-label="Breadcrumb"><Link to="/academy">Home</Link>{items.map((item, index) => <React.Fragment key={index}><span aria-hidden="true">/</span>{item.to ? <Link to={item.to}>{item.label}</Link> : <span aria-current="page">{item.label}</span>}</React.Fragment>)}</nav>;
+  return <nav className="ow-breadcrumbs" aria-label="Breadcrumb"><Link to="/">Home</Link>{items.map((item, index) => <React.Fragment key={index}><span aria-hidden="true">/</span>{item.to ? <Link to={item.to}>{item.label}</Link> : <span aria-current="page">{item.label}</span>}</React.Fragment>)}</nav>;
 }
 export function PageHero({ eyebrow = 'LEARN. CREATE. INSPIRE.', title, description, breadcrumbs, children, icon = 'sparkle' }) {
   return <section className="ow-page-hero"><div className="ow-container"><Breadcrumbs items={breadcrumbs || [{ label: typeof title === 'string' ? title : 'Explore OWEOC' }]} /><div className="ow-page-hero-content"><div><p className="ow-eyebrow">{eyebrow}</p><h1>{title}</h1>{description && <p className="ow-page-intro">{description}</p>}{children}</div><div className="ow-page-emblem" aria-hidden="true"><Icon name={icon} size={68} /><span>OWEOC</span></div></div></div></section>;
 }
 export function ContentState({ loading, error, empty, onRetry, title = 'Nothing to show just yet.', children }) {
   if (loading) return <div className="ow-status ow-page-status" role="status"><span className="ow-loading-dot" /><h2>Finding your next inspiration…</h2><p>Loading the latest from OWEOC.</p></div>;
-  if (error) return <div className="ow-status ow-page-status" role="alert"><Icon name="book" size={34} /><h2>Let’s try that again.</h2><p>{error}</p><div className="ow-actions">{onRetry && <button className="ow-button" onClick={onRetry}>Try again <Icon size={18} /></button>}<Link className="ow-button ow-button-outline" to="/academy/contact">Contact our team</Link></div></div>;
-  if (empty) return <div className="ow-status ow-page-status"><Icon name="sparkle" size={34} /><h2>{title}</h2><div className="ow-state-description">{children || <p>New content will appear here when it is available. Connect with our team if you’d like to know more.</p>}</div><Link className="ow-text-link" to="/academy/contact">Talk to OWEOC <Icon name="diagonal" size={18} /></Link></div>;
+  if (error) return <div className="ow-status ow-page-status" role="alert"><Icon name="book" size={34} /><h2>Let’s try that again.</h2><p>{error}</p><div className="ow-actions">{onRetry && <button className="ow-button" onClick={onRetry}>Try again <Icon size={18} /></button>}<Link className="ow-button ow-button-outline" to="/contact">Contact our team</Link></div></div>;
+  if (empty) return <div className="ow-status ow-page-status"><Icon name="sparkle" size={34} /><h2>{title}</h2><div className="ow-state-description">{children || <p>New content will appear here when it is available. Connect with our team if you’d like to know more.</p>}</div><Link className="ow-text-link" to="/contact">Talk to OWEOC <Icon name="diagonal" size={18} /></Link></div>;
   return children;
 }
 export function AdmissionsBanner() {
-  return <section className="ow-admissions"><div className="ow-container"><div className="ow-admissions-inner"><div className="ow-admissions-orbit" aria-hidden="true" /><div><p className="ow-eyebrow">YOUR NEXT CHAPTER</p><h2>A little curiosity.<br />A world of possibility.</h2><p>Find your programme. Ask your questions. Take your next step.</p><div className="ow-actions"><Link className="ow-button ow-button-white" to="/academy/courses">Explore Courses <Icon size={18} /></Link><Link className="ow-button ow-button-glass" to="/academy/contact">Enquire Now <Icon name="diagonal" size={18} /></Link></div></div><div className="ow-admissions-note"><Icon name="sparkle" size={50} /><span>Learn.<br />Create.<br />Inspire.</span></div></div></div></section>;
+  return <section className="ow-admissions"><div className="ow-container"><div className="ow-admissions-inner"><div className="ow-admissions-orbit" aria-hidden="true" /><div><p className="ow-eyebrow">YOUR NEXT CHAPTER</p><h2>A little curiosity.<br />A world of possibility.</h2><p>Find your programme. Ask your questions. Take your next step.</p><div className="ow-actions"><Link className="ow-button ow-button-white" to="/courses">Explore Courses <Icon size={18} /></Link><Link className="ow-button ow-button-glass" to="/contact">Enquire Now <Icon name="diagonal" size={18} /></Link></div></div><div className="ow-admissions-note"><Icon name="sparkle" size={50} /><span>Learn.<br />Create.<br />Inspire.</span></div></div></div></section>;
 }
 export function Pagination({ page, count, onChange }) {
   if (count <= 1) return null;

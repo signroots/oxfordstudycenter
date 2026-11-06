@@ -14,7 +14,7 @@ export default function ContentDetail({ kind }) {
   const item = Array.isArray(resource.data) ? resource.data[0] : resource.data;
   const title = textValue(item?.title || item?.name || item?.caption) || (kind === 'gallery' && item ? 'From the OWEOC gallery' : '');
   const content = textValue(item?.content || item?.description || item?.body || item?.summary);
-  const back = kind === 'gallery' ? '/academy/events-gallery?tab=gallery' : kind === 'event' ? '/academy/events-gallery' : kind === 'blog' ? '/academy/news?tab=blog' : '/academy/news';
+  const back = kind === 'gallery' ? '/events-gallery?tab=gallery' : kind === 'event' ? '/events-gallery' : kind === 'blog' ? '/news?tab=blog' : '/news';
   const backLabel = kind === 'gallery' ? 'Gallery' : kind === 'event' ? 'Events' : kind === 'blog' ? 'Blog & stories' : 'News';
   const photos = kind === 'gallery' ? normalizeGallery(item ? [item] : []) : (Array.isArray(item?.images) ? item.images : [item?.cover_image || item?.image || item?.image_url]).map(imageSource).filter(Boolean).map((image, index) => ({ image, key: index }));
   const [selected, setSelected] = useState(0);
@@ -33,7 +33,7 @@ export default function ContentDetail({ kind }) {
           {content && <RichText content={content} />}
           {!content && kind !== 'gallery' && <p className="ow-muted">For more information, please connect with our team.</p>}
           <Link className="ow-text-link ow-article-back" to={back}>Back to {backLabel.toLowerCase()} <Icon size={19} /></Link>
-        </article><aside className="ow-info-card"><span className="ow-square-icon"><Icon name="sparkle" /></span><p className="ow-eyebrow">KEEP EXPLORING</p><h2>Find your next inspiration.</h2><p>Discover programmes, creative experiences, and new possibilities at OWEOC.</p><Link className="ow-button" to="/academy/courses">Explore Courses <Icon size={18} /></Link><Link className="ow-text-link" to="/academy/contact">Let’s connect <Icon name="diagonal" size={18} /></Link></aside></div> : undefined}
+        </article><aside className="ow-info-card"><span className="ow-square-icon"><Icon name="sparkle" /></span><p className="ow-eyebrow">KEEP EXPLORING</p><h2>Find your next inspiration.</h2><p>Discover programmes, creative experiences, and new possibilities at OWEOC.</p><Link className="ow-button" to="/courses">Explore Courses <Icon size={18} /></Link><Link className="ow-text-link" to="/contact">Let’s connect <Icon name="diagonal" size={18} /></Link></aside></div> : undefined}
       </ContentState>
     </div></section><AdmissionsBanner />
   </PageFrame>;

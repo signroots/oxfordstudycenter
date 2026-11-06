@@ -30,23 +30,23 @@ export function absoluteImage(value) {
   return new URL(value, SITE_ORIGIN).href;
 }
 export function canonicalUrl(pathname, search = "") {
-  const path = pathname.replace(/\/+$/, "") || "/academy";
+  const path = pathname.replace(/\/+$/, "") || "/";
   const params = new URLSearchParams(search);
   if (
-    path === "/academy/courses" &&
+    path === "/courses" &&
     params.get("category") &&
     params.get("category") !== "all"
   ) {
     return (
       SITE_ORIGIN +
-      "/academy/courses/category/" +
+      "/courses/category/" +
       encodeURIComponent(params.get("category"))
     );
   }
   const tab = params.get("tab");
   const suffix =
-    (path === "/academy/news" && tab === "blog") ||
-    (path === "/academy/events-gallery" && tab === "gallery")
+    (path === "/news" && tab === "blog") ||
+    (path === "/events-gallery" && tab === "gallery")
       ? "?tab=" + tab
       : "";
   return SITE_ORIGIN + path + suffix;
@@ -54,10 +54,10 @@ export function canonicalUrl(pathname, search = "") {
 export function institutionSchema() {
   return {
     "@type": "EducationalOrganization",
-    "@id": SITE_ORIGIN + "/academy#institution",
+    "@id": SITE_ORIGIN + "/#institution",
     name: INSTITUTION_NAME,
     alternateName: "OWEOC",
-    url: SITE_ORIGIN + "/academy",
+    url: SITE_ORIGIN + "/",
     logo: SOCIAL_IMAGE,
     description: HOME_DESCRIPTION,
     telephone: "+919447260668",
@@ -84,9 +84,9 @@ export function courseSchema(course, url) {
     ),
     provider: {
       "@type": "EducationalOrganization",
-      "@id": SITE_ORIGIN + "/academy#institution",
+      "@id": SITE_ORIGIN + "/#institution",
       name: INSTITUTION_NAME,
-      url: SITE_ORIGIN + "/academy",
+      url: SITE_ORIGIN + "/",
     },
     ...(course.image ? { image: absoluteImage(course.image) } : {}),
   };

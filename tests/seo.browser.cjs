@@ -32,7 +32,7 @@ const base = process.env.LANDING_URL || "http://127.0.0.1:5173";
       return route.continue();
     });
     const page = await context.newPage();
-    await page.goto(base + "/academy");
+    await page.goto(base + "/");
     await page.waitForFunction(() =>
       document.querySelector('link[rel="canonical"]'),
     );
@@ -61,7 +61,7 @@ const base = process.env.LANDING_URL || "http://127.0.0.1:5173";
     assert.match(home.title, /Fashion Design Institute in Kerala/);
     assert.equal(home.descriptions.length, 1);
     assert.match(home.descriptions[0], /women empowerment/);
-    assert.deepEqual(home.canonical, ["https://oxfordstudycenter.com/academy"]);
+    assert.deepEqual(home.canonical, ["https://oxfordstudycenter.com/"]);
     assert.equal(home.images.length, 1);
     assert.ok(
       home.schemas
@@ -78,8 +78,8 @@ const base = process.env.LANDING_URL || "http://127.0.0.1:5173";
       ],
       "image/png",
     );
-    await page.locator('a[href="/academy/courses"]').first().click();
-    await page.waitForURL("**/academy/courses");
+    await page.locator('a[href="/courses"]').first().click();
+    await page.waitForURL("**/courses");
     const courses = await head();
     assert.match(courses.title, /Courses in Kerala/);
     assert.equal(courses.descriptions.length, 1);
@@ -89,7 +89,7 @@ const base = process.env.LANDING_URL || "http://127.0.0.1:5173";
         .flatMap((s) => s["@graph"])
         .some((s) => s["@type"] === "WebSite"),
     );
-    await page.goto(base + "/academy/course/seo-test");
+    await page.goto(base + "/course/seo-test");
     await page.waitForFunction(() =>
       document.title.includes("Test Fashion Designing"),
     );
@@ -101,16 +101,16 @@ const base = process.env.LANDING_URL || "http://127.0.0.1:5173";
           (s) => s["@type"] === "Course" && s.name === "Test Fashion Designing",
         ),
     );
-    await page.goto(base + "/academy/courses?q=design");
+    await page.goto(base + "/courses?q=design");
     await page.waitForFunction(() =>
       document
         .querySelector('meta[name="robots"]')
         ?.content.includes("noindex"),
     );
     assert.deepEqual((await head()).canonical, [
-      "https://oxfordstudycenter.com/academy/courses",
+      "https://oxfordstudycenter.com/courses",
     ]);
-    await page.goto(base + "/academy/not-a-page");
+    await page.goto(base + "/not-a-page");
     await page.waitForFunction(() => document.title.includes("Page Not Found"));
     assert.deepEqual((await head()).robots, ["noindex, follow"]);
     assert.match(

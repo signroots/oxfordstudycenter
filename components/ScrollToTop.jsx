@@ -8,8 +8,8 @@ export default function ScrollToTop() {
   const previousPath = useRef(pathname);
 
   useLayoutEffect(() => {
-    const wasCatalogue = previousPath.current.startsWith('/academy/courses');
-    const isCatalogue = pathname.startsWith('/academy/courses');
+    const wasCatalogue = previousPath.current.startsWith('/courses');
+    const isCatalogue = pathname.startsWith('/courses');
     previousPath.current = pathname;
 
     if (wasCatalogue && isCatalogue && state?.scrollToCourses) return;

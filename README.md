@@ -25,7 +25,7 @@ npm ci
 npm run dev
 ```
 
-Open the URL printed by Vite and visit `/academy`. If you intentionally change dependencies, use `npm install` and commit the updated `package-lock.json`.
+Open the URL printed by Vite and visit `/`. If you intentionally change dependencies, use `npm install` and commit the updated `package-lock.json`.
 
 ### Environment configuration
 
@@ -155,28 +155,29 @@ Institution phone, email, branding information, and social-link data are current
 
 | Route | Page |
 | --- | --- |
-| `/` | Redirect to academy home |
-| `/academy` | Landing page |
-| `/academy/courses` | Searchable, paginated catalogue |
-| `/academy/courses/category/:categoryName` | Category catalogue |
-| `/academy/course/:courseId` | Programme details and enrollment |
-| `/academy/about` | Institution and schools |
-| `/academy/contact` | Contact/enquiry form |
-| `/academy/contact?type=review` | Review form |
-| `/academy/verification` | Verification portal access |
-| `/academy/news` | News listing |
-| `/academy/news?tab=blog` | Blog listing |
-| `/academy/blog` | Redirect to blog listing |
-| `/academy/news/:id` | News detail |
-| `/academy/blog/:id` | Blog detail |
-| `/academy/events-gallery` | Events listing |
-| `/academy/events-gallery?tab=gallery` | Gallery |
-| `/academy/event/:id` | Event detail |
-| `/academy/gallery/:id` | Gallery detail |
-| `/academy/privacy-and-policy` | Privacy document |
-| `/academy/terms-service` | Terms document |
-| `/academy/trust-safety` | Trust and safety document |
+| `/` | Landing page |
+| `/courses` | Searchable, paginated catalogue |
+| `/courses/category/:categoryName` | Category catalogue |
+| `/course/:courseId` | Programme details and enrollment |
+| `/about` | Institution and schools |
+| `/contact` | Contact/enquiry form |
+| `/contact?type=review` | Review form |
+| `/verification` | Verification portal access |
+| `/news` | News listing |
+| `/news?tab=blog` | Blog listing |
+| `/blog` | Redirect to blog listing |
+| `/news/:id` | News detail |
+| `/blog/:id` | Blog detail |
+| `/events-gallery` | Events listing |
+| `/events-gallery?tab=gallery` | Gallery |
+| `/event/:id` | Event detail |
+| `/gallery/:id` | Gallery detail |
+| `/privacy-and-policy` | Privacy document |
+| `/terms-service` | Terms document |
+| `/trust-safety` | Trust and safety document |
 | Unknown paths | Branded page-not-found view |
+
+The main navigation contains Home, Contact, About, Courses, and Gallery. Legacy `/academy` and `/academy/*` URLs redirect to their corresponding root routes, retaining query parameters and hash fragments. `public/_redirects` includes permanent redirects for compatible hosts; React supplies a client-side fallback.
 
 The catalogue also supports a `q` search parameter. Category names and record identifiers must retain their backend values when building links.
 
@@ -226,6 +227,7 @@ Start `npm run dev` in another terminal, then run:
 ```powershell
 npm run test:browser
 npm run test:motion
+npm run test:routing
 node tests/landing.browser.cjs
 ```
 
@@ -250,7 +252,7 @@ To verify the production bundle, run `npm run build`, start `npm run preview`, a
 
 1. Run the data tests and production build.
 2. Deploy the generated `dist/` directory to the hosting provider.
-3. Configure an SPA fallback so direct routes resolve to `index.html`. The existing `public/_redirects` supplies `/* /index.html 200` for compatible hosts.
+3. Configure an SPA fallback so direct routes resolve to `index.html`. The existing `public/_redirects` lists the legacy `/academy` redirects before the `/* /index.html 200` SPA fallback for compatible hosts.
 4. Ensure the API allows requests from the deployed frontend origin.
 5. Check a direct course URL, refresh the page, and verify contact, demo, and enrollment flows with the live backend.
 
@@ -268,7 +270,8 @@ The controller stops during enquiry/enrollment dialogs, clears momentum on navig
 - Home/about copy describes OWEOC as a fashion design and women empowerment institution in Wandoor, Kerala. Course/category titles use real programme names; no rankings, awards or ratings are invented.
 - Each route has a title, description, canonical URL, Open Graph and Twitter metadata. Search queries, review submission views, missing detail records and 404 views use `noindex, follow`.
 - EducationalOrganization/WebSite/WebPage JSON-LD identifies the institution; course pages add Course JSON-LD from API data. This does not guarantee a rich result.
-- `public/oweoc-logo.png` is the stable social-preview/favicon asset copied from the supplied `assets/logo.png`; update both when replacing the logo.
+- `public/oweoc-logo.png` is the stable social-preview asset copied from the supplied `assets/logo.png`; update both when replacing the logo.
+- `public/favicon.svg` frames the original logo emblem inside a circular white badge with transparent corners. Its embedded artwork comes from `assets/logo.png`; regenerate it if the logo changes.
 - `public/robots.txt` points to `public/sitemap.xml`, which includes the main public pages and editorial/gallery tabs. Extend the sitemap with real course/category/article URLs through a backend/build integration when available; new content remains linked through the catalogue and collections.
 - Deploy robots/sitemap/logo as real files ahead of the SPA fallback. Return an HTTP 404 for unknown routes at the hosting layer where supported; client-side noindex is also supplied.
 - The app remains a client-rendered SPA. Initial HTML contains the institution homepage metadata; page-specific metadata requires JavaScript. For reliable per-course social previews and faster crawler discovery, add prerendering or server rendering in a separate infrastructure phase.
@@ -287,5 +290,5 @@ Before final client acceptance:
 
 - Review live institution photography, image crops, course details, and contact information.
 - Supply approved privacy, terms, and trust/safety documents through a confirmed content source. The current adapter exposes an empty `content_documents` list.
-- Replace generic social-network homepage values with verified institution profile URLs.
+- Replace the temporary Instagram/YouTube homepage URLs in `config/footerSocials.mjs` with verified institution account URLs. The footer shows labelled icons for both; real social links from the data source take precedence.
 - Verify form responses and application handling with the production backend.

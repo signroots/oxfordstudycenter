@@ -18,8 +18,8 @@ test('courses preserve API identifiers and real metadata without inventing missi
 });
 test('category links retain exact names with safe route encoding', () => {
   assert.equal(categoryName({ name: 'Commerce & Finance' }), 'Commerce & Finance');
-  assert.equal(categoryHref('Commerce & Finance'), '/academy/courses/category/Commerce%20%26%20Finance');
-  assert.equal(categoryHref(''), '/academy/courses');
+  assert.equal(categoryHref('Commerce & Finance'), '/courses/category/Commerce%20%26%20Finance');
+  assert.equal(categoryHref(''), '/courses');
 });
 test('gallery supports both legacy images and image entry arrays', () => {
   const result = normalizeGallery({ data: [

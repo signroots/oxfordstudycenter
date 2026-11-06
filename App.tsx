@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { Routes, Route, Navigate } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AcademyProvider } from './context/AcademyContext';
 import AcademyHome from './pages/AcademyHome';
 import AcademyCourses from './pages/AcademyCourses';
@@ -27,6 +27,13 @@ import GalleryDetail from './pages/GalleryDetail';
 import NotFound from './pages/NotFound';
 
 
+/** Keep existing bookmarks, query parameters and section links working. */
+function LegacyAcademyRedirect() {
+    const { pathname, search, hash, state } = useLocation();
+    const target = pathname.replace(/^\/academy(?=\/|$)/, '') || '/';
+    return <Navigate to={{ pathname: target, search, hash }} state={state} replace />;
+}
+
 function App() {
     const siteRef = useRef<HTMLDivElement>(null);
     useSmoothScrolling();
@@ -48,7 +55,7 @@ function App() {
             </Helmet>
             <ScrollToTop />
             <Routes>
-                <Route path="/academy">
+                <Route path="/">
                     <Route index element={<AcademyHome />} />
                     <Route path="courses" element={<AcademyCourses />} />
                     <Route path="courses/category/:categoryName" element={<AcademyCourses />} />
@@ -56,7 +63,7 @@ function App() {
                     <Route path="about" element={<AcademyAbout />} />
                     <Route path="verification" element={<AcademyVerification />} />
                     <Route path="contact" element={<AcademyContact />} />
-                    <Route path="blog" element={<Navigate to="/academy/news?tab=blog" replace />} />
+                    <Route path="blog" element={<Navigate to="/news?tab=blog" replace />} />
                     <Route path="blog/:id" element={<BlogDetail />} />
                   
                     <Route path="news" element={<AcademyNews />} />
@@ -68,7 +75,7 @@ function App() {
                     <Route path="terms-service" element={<AcademyTermsService />} />
                     <Route path="privacy-and-policy" element={<AcademyPrivacyAndPolicy />} />
                 </Route>
-                <Route path="/" element={<Navigate to="/academy" replace />} />
+                <Route path="/academy/*" element={<LegacyAcademyRedirect />} />
                 <Route path="*" element={<NotFound />} />
             </Routes>
             <WhatsAppFloat />

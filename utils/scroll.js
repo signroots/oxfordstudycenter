@@ -22,3 +22,10 @@ export function resetScrollPosition(top = 0) {
   if (scrollController) scrollController.scrollTo(top, { immediate: true, force: true });
   else window.scrollTo({ top, left: 0, behavior: 'instant' });
 }
+
+/** Logo/home actions ease back to the top using the same scrolling settings. */
+export function scrollToPageTop() {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (scrollController && !reduceMotion) scrollController.scrollTo(0);
+  else window.scrollTo({ top: 0, left: 0, behavior: reduceMotion ? 'instant' : 'smooth' });
+}

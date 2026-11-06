@@ -50,7 +50,7 @@ export function normalizeReviews(payload) {
   })).filter(review => review.quote);
 }
 export function categoryHref(category) {
-  return category ? '/academy/courses/category/' + encodeURIComponent(category) : '/academy/courses';
+  return category ? '/courses/category/' + encodeURIComponent(category) : '/courses';
 }
 export function socialLinks(value) {
   const links = Array.isArray(value) ? (value.find(item => item.status === 'active') || value[0])?.links : value;

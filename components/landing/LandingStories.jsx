@@ -26,7 +26,7 @@ export default function LandingStories() {
   return <section className="ow-section ow-stories" id="stories" aria-labelledby="ow-stories-title">
     <div className="ow-container">
       <SectionHeading eyebrow="THE OWEOC COMMUNITY" title={<span id="ow-stories-title">Real stories.<br />Real inspiration.</span>} description="Discover the learning experience through the words of our community.">
-        <Link className="ow-text-link" to="/academy/contact?type=review">Share your experience <Icon name="diagonal" size={20} /></Link>
+        <Link className="ow-text-link" to="/contact?type=review">Share your experience <Icon name="diagonal" size={20} /></Link>
       </SectionHeading>
       {status === 'loading' ? <div className="ow-status" role="status">Loading community stories…</div> :
         status === 'error' ? <div className="ow-status"><p>Community stories couldn’t be loaded right now.</p><button className="ow-text-link" onClick={() => setAttempt(value => value + 1)}>Try again <Icon size={18} /></button></div> :
@@ -41,7 +41,7 @@ export default function LandingStories() {
             </article>)}
           </div>
           {pages > 1 && <div className="ow-review-controls"><button className="ow-icon-button" aria-label="Previous testimonials" disabled={page === 0} onClick={() => setPage(value => value - 1)}><Icon style={{ transform: 'rotate(180deg)' }} /></button><span aria-live="polite">{page + 1} / {pages}</span><button className="ow-icon-button" aria-label="Next testimonials" disabled={page === pages - 1} onClick={() => setPage(value => value + 1)}><Icon /></button></div>}
-        </> : <div className="ow-stories-empty"><Icon name="people" size={40} /><div><h3>Every learning journey has a story.</h3><p>Studied with OWEOC? Share your experience and inspire someone’s next step.</p></div><Link className="ow-button ow-button-outline" to="/academy/contact?type=review">Write a review <Icon size={18} /></Link></div>}
+        </> : <div className="ow-stories-empty"><Icon name="people" size={40} /><div><h3>Every learning journey has a story.</h3><p>Studied with OWEOC? Share your experience and inspire someone’s next step.</p></div><Link className="ow-button ow-button-outline" to="/contact?type=review">Write a review <Icon size={18} /></Link></div>}
     </div>
   </section>;
 }

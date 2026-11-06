@@ -32,7 +32,7 @@ const base = process.env.LANDING_URL || 'http://127.0.0.1:5173';
       await page.locator('[name="subject"]').fill('Test enquiry');
       await page.locator('textarea[name="description"]').fill('Test-only enquiry. Do not submit to a real backend.');
     }
-    await page.goto(base + '/academy/contact');
+    await page.goto(base + '/contact');
     await fill();
     const start = Date.now();
     await page.getByRole('button', { name: 'Send Message', exact: true }).click();
