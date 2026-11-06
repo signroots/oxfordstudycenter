@@ -1,0 +1,145 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import logo from '../../assets/logo.png';
+import { socialLinks, categoryHref } from '../../utils/landingData.mjs';
+
+export function Icon({ name = 'arrow', size = 24, ...props }) {
+  const paths = {
+    arrow: <><path d="M5 12h14M13 6l6 6-6 6" /></>,
+    diagonal: <><path d="M6 18 18 6M6 6h12v12" /></>,
+    scissors: <><circle cx="6" cy="6" r="3" /><circle cx="6" cy="18" r="3" /><path d="m8 8 12 12M8 16 20 4M14 10l-3 3" /></>,
+    sparkle: <><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5Z" /><path d="m20 2 .5 1.5L22 4l-1.5.5L20 6l-.5-1.5L18 4l1.5-.5Z" /></>,
+    laptop: <><rect x="4" y="3" width="16" height="13" rx="2" /><path d="m4 16-2 4h20l-2-4M9 20h6" /></>,
+    chart: <><path d="M4 3v18h17M8 15v-4M13 15V8M18 15V5" /></>,
+    book: <><path d="M12 5v16M12 5C8 2 4 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-2-1-6-2-10 1Z" /></>,
+    clock: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>,
+    people: <><circle cx="9" cy="7" r="3" /><path d="M3 21v-3a6 6 0 0 1 12 0v3M16 4a3 3 0 0 1 0 6M18 13a5 5 0 0 1 3 5v3" /></>,
+    check: <><circle cx="12" cy="12" r="9" /><path d="m8 12 3 3 5-6" /></>,
+    phone: <path d="m7 3 3 5-2 2a14 14 0 0 0 6 6l2-2 5 3c0 3-2 5-5 4C8 19 5 16 3 8 2 5 4 3 7 3Z" />,
+    mail: <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 6 9 7 9-7" /></>,
+    pin: <><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2" /></>,
+    menu: <path d="M4 6h16M4 12h16M4 18h16" />,
+    close: <path d="m6 6 12 12M6 18 18 6" />,
+  };
+  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>{paths[name] || paths.arrow}</svg>;
+}
+
+export function Brand({ footer = false }) {
+  return <Link to="/academy" className="ow-brand" aria-label="OWEOC home">
+    <span className="ow-brand-mark"><img src={logo} width="2551" height="2560" alt="OWEOC" /></span>
+    {footer && <span className="ow-brand-tagline">Learn. Create. Inspire.</span>}
+  </Link>;
+}
+
+export function LandingHeader() {
+  const { pathname } = useLocation();
+  const isHome = pathname.replace(/\/$/, '') === '/academy';
+  const isCurrent = to => pathname === to || (to !== '/academy' && pathname.startsWith(to + '/')) || (to === '/academy/courses' && pathname.startsWith('/academy/course/')) || (to === '/academy/events-gallery' && /^\/academy\/(event|gallery)\//.test(pathname)) || (to === '/academy/news' && pathname.startsWith('/academy/blog/'));
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState('home');
+  const navRef = useRef(null);
+  const toggleRef = useRef(null);
+  const links = [['home', 'Home'], ['courses', 'Courses'], ['why-oweoc', 'Why OWEOC'], ['stories', 'Student Stories'], ['showcase', 'Gallery']];
+  useEffect(() => {
+    if (!isHome) return;
+    const observer = new IntersectionObserver(entries => {
+      const visible = entries.filter(entry => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+      if (visible[0]) setActive(visible[0].target.id);
+    }, { rootMargin: '-15% 0px -50% 0px', threshold: [0, .2, .5] });
+    links.forEach(([id]) => { const el = document.getElementById(id); if (el) observer.observe(el); });
+    return () => observer.disconnect();
+  }, [isHome]);
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+  useEffect(() => {
+    if (!open) return;
+    const handleKey = event => {
+      if (event.key === 'Escape') { setOpen(false); toggleRef.current?.focus(); }
+    };
+    const handleOutside = event => {
+      if (!navRef.current?.contains(event.target) && !toggleRef.current?.contains(event.target)) setOpen(false);
+    };
+    document.addEventListener('keydown', handleKey);
+    document.addEventListener('pointerdown', handleOutside);
+    return () => { document.removeEventListener('keydown', handleKey); document.removeEventListener('pointerdown', handleOutside); };
+  }, [open]);
+  return <header className="ow-header">
+    <div className="ow-container ow-header-inner">
+      <Brand />
+      <nav ref={navRef} id="ow-navigation" className={'ow-nav' + (open ? ' is-open' : '')} aria-label="Main navigation">
+        {isHome ? links.map(([id, label]) => <a key={id} href={'#' + id} className={active === id ? 'is-active' : ''} aria-current={active === id ? 'location' : undefined} onClick={() => { setOpen(false); setActive(id); }}>{label}</a>) : [['/academy', 'Home'], ['/academy/courses', 'Courses'], ['/academy/about', 'About OWEOC'], ['/academy/events-gallery', 'Gallery & Events'], ['/academy/news', 'News & Stories']].map(([to, label]) => <Link key={to} to={to} className={isCurrent(to) ? 'is-active' : ''} aria-current={isCurrent(to) ? 'page' : undefined} onClick={() => setOpen(false)}>{label}</Link>)}
+        <Link to="/academy/contact" className={pathname === '/academy/contact' ? 'is-active' : ''} aria-current={pathname === '/academy/contact' ? 'page' : undefined} onClick={() => setOpen(false)}>Contact</Link>
+      </nav>
+      <Link className="ow-button ow-header-cta" to="/academy/contact">Enquire Now <Icon name="diagonal" size={17} /></Link>
+      <button ref={toggleRef} className="ow-menu-button" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls="ow-navigation" onClick={() => setOpen(!open)}><Icon name={open ? 'close' : 'menu'} /></button>
+    </div>
+  </header>;
+}
+
+export function SectionHeading({ eyebrow, title, description, children, light = false }) {
+  return <div className={'ow-section-heading' + (light ? ' ow-heading-light' : '')} data-reveal>
+    <div><p className="ow-eyebrow">{eyebrow}</p><h2>{title}</h2>{description && <p className="ow-section-description">{description}</p>}</div>
+    {children}
+  </div>;
+}
+
+export function Media({ src, alt, className = '', eager = false, fallback }) {
+  const [failed, setFailed] = useState(false);
+  useEffect(() => setFailed(false), [src]);
+  if (!src || failed) return <div className={'ow-media-fallback ' + className}>{fallback || <Icon name="scissors" size={56} />}</div>;
+  return <img className={className} src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : undefined} decoding="async" onError={() => setFailed(true)} />;
+}
+
+// Decorative fashion illustration, used only when genuine institution photos are unavailable.
+export function FashionSketch() {
+  return <svg className="ow-fashion-sketch" viewBox="0 0 420 500" fill="none" aria-hidden="true">
+    <path d="M24 45h372M24 95h372M24 145h372M24 195h372M24 245h372M24 295h372M24 345h372M24 395h372M24 445h372M60 20v460M110 20v460M160 20v460M210 20v460M260 20v460M310 20v460M360 20v460" stroke="currentColor" opacity=".08" />
+    <path d="M190 59c-11-22 3-42 20-42 20 0 28 20 17 38l-9 10v15l32 17 22 58-30 24-11-34-7 50 38 75 48 143c-66 33-132 33-198 0l48-143 38-75-7-50-11 34-30-24 22-58 31-17V65Z" fill="#E0F0FF" stroke="#0752AC" strokeWidth="2" />
+    <path d="m172 97 38 41 40-41M198 195h26M160 270c30 15 69 15 102 0M198 195l-27 222M224 195l27 222M210 138v57M112 413c66 33 132 33 198 0" stroke="#0752AC" strokeWidth="1.5" />
+    <path d="M182 101c-7 26 5 46 28 51 23-5 36-25 29-51M167 158l-25 66M253 158l25 66M177 433v39h-20M244 433v39h20" stroke="#0752AC" strokeWidth="2" />
+    <path d="M89 97h51M89 97v319h14M85 155h8M85 195h8M85 235h8M85 275h8M85 315h8M85 355h8M85 395h8" stroke="#52B7F7" strokeWidth="1.5" />
+    <circle cx="322" cy="111" r="26" stroke="#52B7F7" strokeDasharray="3 5" />
+    <path d="m311 111 7 7 14-15M292 250h58M322 221v58" stroke="#52B7F7" strokeWidth="2" />
+    <path d="m31 350 33 9-16 62-33-9Z" fill="#0752AC" transform="rotate(-10 40 380)" />
+    <path d="m37 362 12 3M34 375l12 3M31 388l12 3M28 401l12 3" stroke="white" />
+  </svg>;
+}
+
+export function LandingFooter({ allData, schools, phone, email }) {
+  const socials = socialLinks(allData?.social_media_links);
+  return <footer className="ow-footer">
+    <div className="ow-container">
+      <div className="ow-footer-grid">
+        <div className="ow-footer-about"><Brand footer /><p>A space to learn, create, and grow. Explore professional and creative learning with OWEOC in Kerala.</p>{socials.length > 0 && <div className="ow-socials">{socials.map(([name, href]) => <a key={name} href={href} target="_blank" rel="noopener noreferrer">{name}<Icon name="diagonal" size={14} /></a>)}</div>}</div>
+        <div><h3>Our schools</h3>{schools.map(school => <Link key={school.key} to={categoryHref(school.category)}>{school.shortTitle}</Link>)}</div>
+        <div><h3>Explore OWEOC</h3><Link to="/academy/about">About us</Link><Link to="/academy/courses">All courses</Link><Link to="/academy/events-gallery">Gallery & events</Link><Link to="/academy/news">News & stories</Link><Link to="/academy/verification">Verification</Link></div>
+        <div><h3>Let’s connect</h3>{phone && <a href={'tel:' + phone.replace(/\s/g, '')}><Icon name="phone" size={17} />{phone}</a>}{email && <a href={'mailto:' + email}><Icon name="mail" size={17} />{email}</a>}<Link to="/academy/contact">Contact & enquiries <Icon name="diagonal" size={17} /></Link><span className="ow-footer-location">Kerala, India</span></div>
+      </div>
+      <div className="ow-footer-bottom"><span>© {new Date().getFullYear()} OWEOC. All rights reserved.</span><div><Link to="/academy/privacy-and-policy">Privacy Policy</Link><Link to="/academy/terms-service">Terms of Service</Link><Link to="/academy/trust-safety">Trust & Safety</Link></div></div>
+    </div>
+  </footer>;
+}
+
+export function DemoDialog({ children, onClose, label = 'Apply for a course demo' }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const previousFocus = document.activeElement;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const first = ref.current?.querySelector('button, input, select, textarea, a[href]');
+    first?.focus();
+    const onKey = event => {
+      if (event.key === 'Escape') { event.preventDefault(); onClose(); }
+      if (event.key === 'Tab') {
+        const targets = [...ref.current.querySelectorAll('button:not([disabled]), input:not([disabled]), select, textarea, a[href], [tabindex="0"]')].filter(el => el.getClientRects().length);
+        const firstTarget = targets[0], lastTarget = targets[targets.length - 1];
+        if (event.shiftKey && document.activeElement === firstTarget) { event.preventDefault(); lastTarget?.focus(); }
+        else if (!event.shiftKey && document.activeElement === lastTarget) { event.preventDefault(); firstTarget?.focus(); }
+      }
+    };
+    document.addEventListener('keydown', onKey);
+    return () => { document.body.style.overflow = previousOverflow; document.removeEventListener('keydown', onKey); previousFocus?.focus(); };
+  }, [onClose]);
+  return <div ref={ref} role="dialog" aria-modal="true" aria-label={label} className="ow-demo-dialog">{children}</div>;
+}
