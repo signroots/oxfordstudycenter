@@ -1,9 +1,11 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import logo from "../../assets/logo.png";
 import { socialLinks, categoryHref } from "../../utils/landingData.mjs";
 import { scrollToPageTop } from "../../utils/scroll";
 import { FOOTER_SOCIAL_LINKS } from "../../config/footerSocials.mjs";
+
+const EnquiryModal = lazy(() => import('../contact/EnquiryModal'));
 
 export function Icon({ name = "arrow", size = 24, ...props }) {
   const paths = {
@@ -133,6 +135,13 @@ export function LandingHeader() {
     );
   };
   const [open, setOpen] = useState(false);
+  const [enquiryOpen, setEnquiryOpen] = useState(false);
+  const closeEnquiry = useCallback(() => setEnquiryOpen(false), []);
+  const openEnquiry = () => {
+    if (open) toggleRef.current?.focus();
+    setOpen(false);
+    setEnquiryOpen(true);
+  };
   const navRef = useRef(null);
   const toggleRef = useRef(null);
   const links = [
@@ -144,6 +153,7 @@ export function LandingHeader() {
   ];
   useEffect(() => {
     setOpen(false);
+    setEnquiryOpen(false);
   }, [pathname]);
   useEffect(() => {
     if (!open) return;
@@ -168,6 +178,7 @@ export function LandingHeader() {
     };
   }, [open]);
   return (
+    <>
     <header className="ow-header">
       <div className="ow-container ow-header-inner">
         <Brand />
@@ -188,10 +199,11 @@ export function LandingHeader() {
               {label}
             </Link>
           ))}
+          <button type="button" className="ow-button ow-nav-enquire" aria-haspopup="dialog" aria-expanded={enquiryOpen} onClick={openEnquiry}>Enquire Now <Icon name="diagonal" size={17} /></button>
         </nav>
-        <Link className="ow-button ow-header-cta" to="/contact">
+        <button type="button" className="ow-button ow-header-cta" aria-haspopup="dialog" aria-expanded={enquiryOpen} onClick={openEnquiry}>
           Enquire Now <Icon name="diagonal" size={17} />
-        </Link>
+        </button>
         <button
           ref={toggleRef}
           className="ow-menu-button"
@@ -204,6 +216,8 @@ export function LandingHeader() {
         </button>
       </div>
     </header>
+    {enquiryOpen && <Suspense fallback={<div className="ow-enquiry-loading" role="status">Opening enquiry form…</div>}><EnquiryModal onClose={closeEnquiry} /></Suspense>}
+    </>
   );
 }
 

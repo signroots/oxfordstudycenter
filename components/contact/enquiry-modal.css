@@ -1,0 +1,35 @@
+.oweoc-home.ow-enquiry-portal { min-height: 0; background: transparent; }
+/* Portalled so the sticky header cannot clip or reposition the dialog. */
+.ow-enquiry-portal .ow-enquiry-overlay { position: fixed; inset: 0; z-index: 1100; display: flex; align-items: center; justify-content: center; padding: 24px; background: #10243ba6; backdrop-filter: blur(4px); }
+.ow-enquiry-portal .ow-enquiry-panel { width: min(680px, 100%); max-height: min(920px, calc(100dvh - 48px)); display: flex; flex-direction: column; overflow: hidden; border: 1px solid #ffffffa6; border-radius: 24px; background: #fff; box-shadow: 0 28px 90px #071b3b40; }
+.ow-enquiry-portal .ow-enquiry-heading { flex-shrink: 0; display: flex; align-items: flex-start; gap: 18px; padding: 26px 30px; border-bottom: 1px solid #dce8f5; background: linear-gradient(120deg, #f5faff, #edf6ff); }
+.ow-enquiry-portal .ow-enquiry-heading > div { flex: 1; min-width: 0; }
+.ow-enquiry-portal .ow-enquiry-heading .ow-eyebrow { font-size: 11px; letter-spacing: 1.3px; }
+.ow-enquiry-portal .ow-enquiry-heading h2 { font-size: 29px; font-weight: 800; line-height: 1.25; letter-spacing: -1px; margin: 9px 0; }
+.ow-enquiry-portal .ow-enquiry-heading h2 + p { font-size: 14px; line-height: 1.7; color: #526174; }
+.ow-enquiry-portal .ow-enquiry-close { display: grid; place-items: center; flex-shrink: 0; width: 44px; height: 44px; background: #fff; color: #0752ac; border: 1px solid #cddff0; border-radius: 50%; }
+.ow-enquiry-portal .ow-enquiry-close:hover { background: #e4f1ff; }
+.ow-enquiry-portal .ow-enquiry-content { padding: 24px 30px 30px; overflow-y: auto; overscroll-behavior: contain; min-height: 0; }
+.ow-enquiry-portal .ow-enquiry-phone { display: flex; align-items: center; gap: 14px; border: 1px solid #d7e7f6; border-radius: 14px; padding: 14px 16px; margin-bottom: 22px; background: #f6faff; }
+.ow-enquiry-portal .ow-enquiry-phone .ow-square-icon { width: 44px; height: 44px; border-radius: 12px; }
+.ow-enquiry-portal .ow-enquiry-phone > span:nth-child(2) { flex: 1; min-width: 0; color: #526174; font-size: 13px; }
+.ow-enquiry-portal .ow-enquiry-phone strong { display: block; color: #0752ac; font-size: 19px; font-weight: 800; letter-spacing: -.4px; }
+.ow-enquiry-portal .ow-enquiry-phone > svg { color: #0752ac; }
+.ow-enquiry-portal .ow-form-card--compact { padding: 0; border: 0; border-radius: 0; box-shadow: none; }
+.ow-enquiry-portal .ow-contact-form { margin-top: 16px; gap: 16px; }
+.ow-enquiry-portal .ow-contact-form :is(input, select, textarea) { padding: 10px 12px; font-size: 16px; }
+.ow-enquiry-portal .ow-contact-form textarea { min-height: 105px; }
+.ow-enquiry-portal .ow-contact-success { min-height: 320px; }
+.ow-enquiry-portal .ow-contact-success h2 { font-size: 36px; }
+.ow-enquiry-portal .ow-contact-toast { position: sticky; top: 0; right: auto; width: 100%; margin-bottom: 18px; z-index: 2; }
+@media (max-width: 540px) {
+  .ow-enquiry-portal .ow-enquiry-overlay { padding: 12px; }
+  .ow-enquiry-portal .ow-enquiry-panel { max-height: calc(100dvh - 24px); border-radius: 20px; }
+  .ow-enquiry-portal .ow-enquiry-heading { padding: 20px; gap: 10px; }
+  .ow-enquiry-portal .ow-enquiry-heading h2 { font-size: 25px; letter-spacing: -.8px; }
+  .ow-enquiry-portal .ow-enquiry-heading .ow-eyebrow { font-size: 10px; letter-spacing: 1px; }
+  .ow-enquiry-portal .ow-enquiry-content { padding: 20px; }
+  .ow-enquiry-portal .ow-enquiry-phone { padding: 12px; gap: 10px; }
+  .ow-enquiry-portal .ow-enquiry-phone strong { font-size: 17px; }
+  .ow-enquiry-portal .ow-form-row { gap: 16px; }
+}

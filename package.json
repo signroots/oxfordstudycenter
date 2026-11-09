@@ -11,7 +11,9 @@
         "test:browser": "node tests/academy.browser.cjs",
         "test:motion": "node tests/motion.browser.cjs",
         "test:seo": "node tests/seo.browser.cjs",
-        "test:routing": "node tests/routing.browser.cjs"
+        "test:routing": "node tests/routing.browser.cjs",
+        "test:enquiry": "node tests/enquiry-modal.browser.cjs",
+        "test:contact": "node tests/contact.browser.cjs"
     },
     "dependencies": {
         "aos": "^2.3.4",

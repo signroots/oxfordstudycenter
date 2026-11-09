@@ -68,7 +68,7 @@ assets/logo.png                 Current OWEOC logo
 components/
   landing/
     LandingUI.jsx               Branding, navigation, icons, media, footer, modal wrapper
-    LandingStories.jsx          API-backed reviews and testimonial pagination
+    LandingStories.jsx          Curated Google reviews with API fallback and pagination
   site/
     PageFrame.jsx               Shared layout, breadcrumbs, content states, pagination
     CourseTile.jsx              Shared course card
@@ -258,6 +258,14 @@ To verify the production bundle, run `npm run build`, start `npm run preview`, a
 
 Production preview is a local verification server, not a deployment service. Any production environment-variable change requires a new build.
 
+## Header enquiry dialog
+
+The header's Enquire Now button opens `components/contact/EnquiryModal.jsx` without navigating. On small screens the same action is available inside the navigation menu. The dialog contains the shared `ContactForm.jsx` and the institution phone number; the full contact page remains available at `/contact`.
+
+The form retains the existing API payload, validation, minimum three-second sending state, success/error toasts and retry behavior. Each instance uses unique field IDs so the page and dialog can coexist. The portalled dialog traps keyboard focus, restores the trigger on close, closes with Escape/backdrop click, locks background scrolling and scrolls its own contents on smaller screens. It is loaded on demand.
+
+Run `npm run test:enquiry` and `npm run test:contact` with the same browser environment variables as the other browser checks. Requests are intercepted in these suites.
+
 ## Smooth scrolling
 
 `hooks/useSmoothScrolling.js` adds Lenis wheel easing across the academy routes. Wheel distance is set to 72% of the device input with a 1.15-second cubic ease-out. Touch, keyboard, form controls and nested reading panels retain native scrolling. Anchor links and catalogue pagination use `utils/scroll.js` and respect each section's sticky-header clearance.
@@ -282,9 +290,15 @@ The controller stops during enquiry/enrollment dialogs, clears momentum on navig
 
 The four counters below the hero are configured in `config/academyStats.mjs`: students enrolled, students placed, teachers, and years of experience. The current numbers (1,500 / 850 / 25 / 12) are **dummy design-preview figures**, explicitly labelled on the page. Replace all four with verified totals and set `STATS_ARE_PLACEHOLDERS` to `false` before publishing institution claims. `components/landing/AcademyStats.jsx` counts up once on viewport entry and shows final values immediately for reduced-motion users.
 
+## Google reviews
+
+The review section displays five Google review transcripts supplied by the institution on 2026-11-09. They are stored in `config/googleReviews.mjs` with the original reviewer names and wording. Star ratings were not included in the supplied text, so `rating` is `null` and stars are hidden. Reviewer profile counts are not treated as ratings, and relative dates are omitted to prevent them becoming stale.
+
+Give a Review and Read on Google open the supplied Oxford Wandoor listing. The cards show three reviews at a time with pagination; each card shows a short excerpt without internal scrolling, with a Google link for the full review. This is a manually curated selection, not a live Google review sync or an overall rating. If the configured selection is removed, the existing community-review API is used as a fallback.
+
 ## Content still required
 
-Courses, images, instructor profiles, and reviews remain API-driven. Decorative fashion illustrations appear when institution photographs are unavailable; the site does not invent testimonials, statistics, affiliations, partnerships, or news.
+Courses, images, and instructor profiles remain API-driven. The testimonial section uses the institution-supplied Google review transcripts described above. Decorative fashion illustrations appear when institution photographs are unavailable; the site does not invent testimonials, statistics, affiliations, partnerships, or news.
 
 Before final client acceptance:
 

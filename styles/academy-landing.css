@@ -1360,8 +1360,8 @@ body.oweoc-home-active .academy-back-to-top {
   line-height: 1.9;
   overflow-wrap: anywhere;
   white-space: pre-line;
-  max-height: 270px;
-  overflow-y: auto;
+  max-height: none;
+  overflow: visible;
 }
 
 .oweoc-home .ow-review-author {
