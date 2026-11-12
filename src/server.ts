@@ -12,7 +12,7 @@ mongoose
     console.log("✅ DB connected");
 
     app.listen(PORT, () => {
-      console.log(`🚀 Server running on ${PORT}`);
+      console.log(`🚀 Server running on http://localhost:${PORT}`);
     });
   })
   .catch((err) => console.log(err));
