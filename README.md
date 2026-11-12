@@ -1,57 +1,36 @@
-# Oxford Backend API (Santomeridia)
+# Oxford Backend API
 
-Backend REST API for the Oxford / Santomeridia platform built with Node.js, Express 5, TypeScript, MongoDB, and AWS S3.
-
----
-
-## 🛠 Tech Stack
-
-- **Runtime & Language**: Node.js, TypeScript
-- **Framework**: Express.js 5.x
-- **Database**: MongoDB via Mongoose
-- **File Storage**: AWS S3 via `@aws-sdk/client-s3` and `multer-s3`
-- **Authentication**: JSON Web Tokens (JWT) & bcryptjs
-- **Development Tooling**: Nodemon, ts-node
+Backend REST API for Oxford / Santomeridia platform built with Node.js, Express 5, TypeScript, MongoDB, and AWS S3.
 
 ---
 
-## 📁 Project Structure
+## ⚡ Tech Stack
 
-```text
-oxford_backend/
-├── src/
-│   ├── config/             # DB & AWS S3 configuration
-│   ├── middleware/         # Auth, error handling, upload, and validation middlewares
-│   ├── modules/            # Feature modules (controller, model, routes, services, types)
-│   │   ├── auth/           # Admin authentication & JWT
-│   │   ├── contact/        # Contact inquiries & reviews
-│   │   ├── courses/        # Course catalog & categories
-│   │   ├── demo/           # Demo class bookings
-│   │   ├── enroll/         # Student enrollments
-│   │   ├── event/          # Events management
-│   │   ├── gallery/        # Image gallery
-│   │   ├── hero/           # Hero section banners
-│   │   ├── instructor/     # Instructor profiles
-│   │   └── news/           # News & blog posts
-│   ├── utils/              # Utility functions (e.g. asyncHandler)
-│   ├── app.ts              # Express application setup & route mounting
-│   └── server.ts           # Server bootstrap & database connection
-├── dist/                   # Compiled JavaScript output
-├── nodemon.json            # Nodemon live reload configuration
-├── package.json
-└── tsconfig.json
+- **Runtime & Language**: Node.js & TypeScript
+- **Framework**: Express.js (v5)
+- **Database**: MongoDB (Mongoose)
+- **Object Storage**: AWS S3 (`@aws-sdk/client-s3` + `multer-s3`)
+- **Authentication**: JWT & bcryptjs
+- **Dev Tools**: Nodemon, ts-node
+
+---
+
+## 🚀 Quick Start
+
+### 1. Installation
+
+```bash
+npm install
 ```
 
----
+### 2. Environment Setup
 
-## ⚙️ Environment Variables
-
-Create a `.env` file in the project root directory with the following variables:
+Create a `.env` file in the root directory:
 
 ```env
 PORT=5000
 MONGO_URI=mongodb+srv://<username>:<password>@cluster.mongodb.net/<dbname>
-JWT_SECRET=your_jwt_secret_key
+JWT_SECRET=your_jwt_secret
 
 # AWS S3 Storage
 AWS_REGION=your_aws_region
@@ -60,117 +39,134 @@ AWS_SECRET_KEY=your_aws_secret_key
 AWS_BUCKET=your_s3_bucket_name
 ```
 
----
+### 3. Run Scripts
 
-## 🚀 Getting Started
-
-### 1. Install Dependencies
 ```bash
-npm install
-```
-
-### 2. Start Development Server (with Nodemon)
-```bash
+# Development (with Nodemon hot-reload)
 npm run dev
-```
 
-### 3. Build for Production
-```bash
+# Build TypeScript to JavaScript
 npm run build
-```
 
-### 4. Run Production Build
-```bash
+# Start production server
 npm start
 ```
 
 ---
 
-## 📡 API Reference
+## 📁 Project Structure
+
+```text
+oxford_backend/
+├── src/
+│   ├── config/         # Database & AWS S3 configuration
+│   ├── middleware/     # Auth, upload, and error middlewares
+│   ├── modules/        # Feature modules (controller, model, routes, services)
+│   ├── utils/          # Shared utilities (e.g., asyncHandler)
+│   ├── app.ts          # Express application setup
+│   └── server.ts       # Server entry point & DB connection
+├── nodemon.json        # Nodemon watcher configuration
+├── package.json
+└── tsconfig.json
+```
+
+---
+
+## 📚 API Endpoints
 
 Base URL: `http://localhost:5000`
 
-### 1. Admin & Authentication (`/api/admin`)
-| Method | Endpoint | Content-Type | Body / Parameters | Description |
-| :--- | :--- | :--- | :--- | :--- |
-| `POST` | `/api/admin/register` | `application/json` | `{ "email": "...", "password": "..." }` | Register new admin |
-| `POST` | `/api/admin/login` | `application/json` | `{ "email": "...", "password": "..." }` | Admin login & token generation |
+### 🔐 Authentication (`/api/admin`)
 
-### 2. Hero Section (`/api/hero`)
-| Method | Endpoint | Content-Type | Body / Parameters | Description |
-| :--- | :--- | :--- | :--- | :--- |
-| `POST` | `/api/hero` | `multipart/form-data` | `image` (file), `title`, `subTitle` | Add hero banner |
-| `GET` | `/api/hero` | — | None | Get all hero banners |
-| `PUT` | `/api/hero/:id` | `multipart/form-data` | `image` (optional file), `title`, `subTitle` | Update hero banner |
-| `DELETE` | `/api/hero/:id` | — | `id` (URL param) | Delete hero banner |
+| Method | Endpoint              | Type | Description                          |
+| :----- | :-------------------- | :--- | :----------------------------------- |
+| `POST` | `/api/admin/register` | JSON | Register admin (`email`, `password`) |
+| `POST` | `/api/admin/login`    | JSON | Login admin (`email`, `password`)    |
 
-### 3. Courses (`/api/courses`)
-| Method | Endpoint | Content-Type | Body / Parameters | Description |
-| :--- | :--- | :--- | :--- | :--- |
-| `POST` | `/api/courses` | `multipart/form-data` | `image` (file), `courseName`, `category`, `description`, `duration`, `mode`, `amount` | Create course |
-| `GET` | `/api/courses` | — | None | Get all courses |
-| `GET` | `/api/courses/categories/all` | — | None | List distinct categories |
-| `GET` | `/api/courses/category/:category`| — | `category` (URL param) | Get courses by category |
-| `GET` | `/api/courses/:id` | — | `id` (URL param) | Get single course |
-| `PUT` | `/api/courses/:id` | `multipart/form-data` | `image` (optional file), course fields | Update course |
-| `DELETE` | `/api/courses/:id` | — | `id` (URL param) | Delete course |
+### 🖼️ Hero Section (`/api/hero`)
 
-### 4. Gallery (`/api/gallery`)
-| Method | Endpoint | Content-Type | Body / Parameters | Description |
-| :--- | :--- | :--- | :--- | :--- |
-| `POST` | `/api/gallery` | `multipart/form-data` | `image` (file), `caption` | Upload image to gallery |
-| `GET` | `/api/gallery` | — | None | Get all gallery images |
-| `GET` | `/api/gallery/:id` | — | `id` (URL param) | Get single gallery item |
-| `PUT` | `/api/gallery/:id` | `multipart/form-data` | `image` (optional file), `caption` | Update gallery item |
-| `DELETE` | `/api/gallery/:id` | — | `id` (URL param) | Delete gallery item |
+| Method   | Endpoint        | Type      | Description                                  |
+| :------- | :-------------- | :-------- | :------------------------------------------- |
+| `POST`   | `/api/hero`     | Multipart | Create banner (`image`, `title`, `subTitle`) |
+| `GET`    | `/api/hero`     | —         | Get all hero slides                          |
+| `PUT`    | `/api/hero/:id` | Multipart | Update hero slide (`image` optional, fields) |
+| `DELETE` | `/api/hero/:id` | —         | Delete hero slide                            |
 
-### 5. Events (`/api/events`)
-| Method | Endpoint | Content-Type | Body / Parameters | Description |
-| :--- | :--- | :--- | :--- | :--- |
-| `POST` | `/api/events` | `multipart/form-data` | `image` (file), `title`, `date`, `venue`, `description` | Create event |
-| `GET` | `/api/events` | — | None | Get all events |
-| `GET` | `/api/events/:id` | — | `id` (URL param) | Get single event |
-| `PUT` | `/api/events/:id` | `multipart/form-data` | `image` (optional file), event fields | Update event |
-| `DELETE` | `/api/events/:id` | — | `id` (URL param) | Delete event |
+### 🎓 Courses (`/api/courses`)
 
-### 6. Contact Management & Reviews (`/api/contact-management`)
-| Method | Endpoint | Content-Type | Body / Parameters | Description |
-| :--- | :--- | :--- | :--- | :--- |
-| `POST` | `/api/contact-management/submit` | `application/json` | `{ "first_name": "...", "last_name": "...", "email": "...", "telephone": "...", "submission_type": "contact|suggestion|review|complaint", "subject": "...", "description": "...", "rating": 5 }` | Submit contact/review form |
-| `GET` | `/api/contact-management` | — | None | Get all contact inquiries |
-| `GET` | `/api/contact-management/reviews-summary` | — | None | Aggregate ratings & review stats |
-| `DELETE` | `/api/contact-management/:id` | — | `id` (URL param) | Delete contact entry |
+| Method   | Endpoint                          | Type      | Description                                                                                    |
+| :------- | :-------------------------------- | :-------- | :--------------------------------------------------------------------------------------------- |
+| `POST`   | `/api/courses`                    | Multipart | Create course (`image`, `courseName`, `category`, `description`, `duration`, `mode`, `amount`) |
+| `GET`    | `/api/courses`                    | —         | Get all courses                                                                                |
+| `GET`    | `/api/courses/categories/all`     | —         | List all course categories                                                                     |
+| `GET`    | `/api/courses/category/:category` | —         | Get courses by category                                                                        |
+| `GET`    | `/api/courses/:id`                | —         | Get course by ID                                                                               |
+| `PUT`    | `/api/courses/:id`                | Multipart | Update course (`image` optional, fields)                                                       |
+| `DELETE` | `/api/courses/:id`                | —         | Delete course                                                                                  |
 
-### 7. News & Blogs (`/api/news`)
-| Method | Endpoint | Content-Type | Body / Parameters | Description |
-| :--- | :--- | :--- | :--- | :--- |
-| `POST` | `/api/news` | `multipart/form-data` | `image` (file), `title`, `category` (`news`\|`blog`), `date`, `content`, `source` | Create article |
-| `GET` | `/api/news` | — | None | Get all news/blogs |
-| `GET` | `/api/news/category/:category` | — | `category` (URL param) | Filter by category |
-| `GET` | `/api/news/:id` | — | `id` (URL param) | Get single article |
-| `PUT` | `/api/news/:id` | `multipart/form-data` | `image` (optional file), article fields | Update article |
-| `DELETE` | `/api/news/:id` | — | `id` (URL param) | Delete article |
+### 📸 Gallery (`/api/gallery`)
 
-### 8. Demo Bookings (`/api/demo`)
-| Method | Endpoint | Content-Type | Body / Parameters | Description |
-| :--- | :--- | :--- | :--- | :--- |
-| `POST` | `/api/demo` | `application/json` | `{ "fullName": "...", "email": "...", "phoneNumber": "...", "course": "..." }` | Submit demo booking request |
-| `GET` | `/api/demo` | — | None | Get all demo bookings |
+| Method   | Endpoint           | Type      | Description                                       |
+| :------- | :----------------- | :-------- | :------------------------------------------------ |
+| `POST`   | `/api/gallery`     | Multipart | Upload image (`image`, `caption`)                 |
+| `GET`    | `/api/gallery`     | —         | Get all gallery images                            |
+| `GET`    | `/api/gallery/:id` | —         | Get image by ID                                   |
+| `PUT`    | `/api/gallery/:id` | Multipart | Update gallery item (`image` optional, `caption`) |
+| `DELETE` | `/api/gallery/:id` | —         | Delete image                                      |
 
-### 9. Instructors (`/api/instructors`)
-| Method | Endpoint | Content-Type | Body / Parameters | Description |
-| :--- | :--- | :--- | :--- | :--- |
-| `POST` | `/api/instructors` | `multipart/form-data` | `photo` (file), `name`, `section`, `bio`, `contact` | Add an instructor |
-| `GET` | `/api/instructors` | — | None | Get all instructors |
-| `GET` | `/api/instructors/:id` | — | `id` (URL param) | Get instructor by ID |
-| `PUT` | `/api/instructors/:id` | `multipart/form-data` | `photo` (optional file), instructor fields | Update instructor |
-| `DELETE` | `/api/instructors/:id` | — | `id` (URL param) | Delete instructor |
+### 📅 Events (`/api/events`)
 
-### 10. Enrollments (`/api/enroll`)
-| Method | Endpoint | Content-Type | Body / Parameters | Description |
-| :--- | :--- | :--- | :--- | :--- |
-| `POST` | `/api/enroll` | `application/json` | `{ "fullName": "...", "email": "...", "phoneNumber": "...", "course": "..." }` | Submit student enrollment |
-| `GET` | `/api/enroll` | — | None | Get all enrollments |
-| `DELETE` | `/api/enroll/:id` | — | `id` (URL param) | Delete enrollment entry |
-#   o x f o r d - b a c k e n d  
- 
+| Method   | Endpoint          | Type      | Description                                                     |
+| :------- | :---------------- | :-------- | :-------------------------------------------------------------- |
+| `POST`   | `/api/events`     | Multipart | Create event (`image`, `title`, `date`, `venue`, `description`) |
+| `GET`    | `/api/events`     | —         | Get all events                                                  |
+| `GET`    | `/api/events/:id` | —         | Get event by ID                                                 |
+| `PUT`    | `/api/events/:id` | Multipart | Update event (`image` optional, fields)                         |
+| `DELETE` | `/api/events/:id` | —         | Delete event                                                    |
+
+### 📩 Contact & Reviews (`/api/contact-management`)
+
+| Method   | Endpoint                                  | Type | Description                                 |
+| :------- | :---------------------------------------- | :--- | :------------------------------------------ |
+| `POST`   | `/api/contact-management/submit`          | JSON | Submit inquiry or review (see fields below) |
+| `GET`    | `/api/contact-management`                 | —    | Get all contact inquiries                   |
+| `GET`    | `/api/contact-management/reviews-summary` | —    | Get review counts and rating average        |
+| `DELETE` | `/api/contact-management/:id`             | —    | Delete inquiry                              |
+
+> **Submit Body Fields**: `first_name`, `last_name`, `email`, `telephone`, `submission_type` (`contact`, `suggestion`, `review`, or `complaint`), `subject`, `description`, `rating` (1–5)
+
+### 📰 News & Blogs (`/api/news`)
+
+| Method   | Endpoint                       | Type      | Description                                                             |
+| :------- | :----------------------------- | :-------- | :---------------------------------------------------------------------- |
+| `POST`   | `/api/news`                    | Multipart | Create post (`image`, `title`, `category`, `date`, `content`, `source`) |
+| `GET`    | `/api/news`                    | —         | Get all news and blog posts                                             |
+| `GET`    | `/api/news/category/:category` | —         | Filter by category (`news` or `blog`)                                   |
+| `GET`    | `/api/news/:id`                | —         | Get single article by ID                                                |
+| `PUT`    | `/api/news/:id`                | Multipart | Update article (`image` optional, fields)                               |
+| `DELETE` | `/api/news/:id`                | —         | Delete article                                                          |
+
+### 🎯 Demo Classes (`/api/demo`)
+
+| Method | Endpoint    | Type | Description                                              |
+| :----- | :---------- | :--- | :------------------------------------------------------- |
+| `POST` | `/api/demo` | JSON | Book demo (`fullName`, `email`, `phoneNumber`, `course`) |
+| `GET`  | `/api/demo` | —    | Get all demo bookings                                    |
+
+### 👨‍🏫 Instructors (`/api/instructors`)
+
+| Method   | Endpoint               | Type      | Description                                                   |
+| :------- | :--------------------- | :-------- | :------------------------------------------------------------ |
+| `POST`   | `/api/instructors`     | Multipart | Add instructor (`photo`, `name`, `section`, `bio`, `contact`) |
+| `GET`    | `/api/instructors`     | —         | Get all instructors                                           |
+| `GET`    | `/api/instructors/:id` | —         | Get instructor by ID                                          |
+| `PUT`    | `/api/instructors/:id` | Multipart | Update instructor (`photo` optional, fields)                  |
+| `DELETE` | `/api/instructors/:id` | —         | Delete instructor                                             |
+
+### 📝 Enrollments (`/api/enroll`)
+
+| Method   | Endpoint          | Type | Description                                                   |
+| :------- | :---------------- | :--- | :------------------------------------------------------------ |
+| `POST`   | `/api/enroll`     | JSON | Enroll student (`fullName`, `email`, `phoneNumber`, `course`) |
+| `GET`    | `/api/enroll`     | —    | Get all enrollments                                           |
+| `DELETE` | `/api/enroll/:id` | —    | Delete enrollment                                             |
