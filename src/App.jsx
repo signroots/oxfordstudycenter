@@ -98,7 +98,7 @@
 //         user={user}
 //         onLogout={handleLogout}
 //       />
-//       <main className="flex-1 overflow-y-auto p-8">{renderSection()}</main>
+//       <main className="flex-1 overflow-y-auto bg-gray-50 p-6 md:p-8">{renderSection()}</main>
 //     </div>
 //   );
 // };
@@ -186,7 +186,7 @@ const MainLayout = ({ user, onLogout }) => {
         user={user}
         onLogout={onLogout}
       />
-      <main className="flex-1 overflow-y-auto p-8">
+      <main className="flex-1 overflow-y-auto bg-gray-50 p-6 md:p-8">
         {renderSection()}
       </main>
     </div>

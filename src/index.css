@@ -1,1 +1,49 @@
 @import "tailwindcss";
+
+@theme {
+  /* OWEOC Brand Design Tokens */
+  --color-brand-primary: #0752AC;
+  --color-brand-primary-hover: #05418A;
+  --color-brand-secondary: #52B7F7;
+  --color-brand-navy: #10243B;
+  --color-brand-bg: #F2F8FF;
+  --color-brand-neutral: #526174;
+
+  /* Blue Palette mapped to OWEOC Brand Colors */
+  --color-blue-50: #EBF3FC;
+  --color-blue-100: #DCEDFD;
+  --color-blue-200: #B9DCFB;
+  --color-blue-300: #85C2F9;
+  --color-blue-400: #52B7F7;
+  --color-blue-500: #0752AC;
+  --color-blue-600: #0752AC;
+  --color-blue-700: #05418A;
+  --color-blue-800: #04346E;
+  --color-blue-900: #10243B;
+  --color-blue-950: #0A1726;
+
+  /* Sky Palette mapped to OWEOC Secondary Sky Blue */
+  --color-sky-50: #F2F8FF;
+  --color-sky-100: #E3F2FD;
+  --color-sky-200: #C2E3FC;
+  --color-sky-300: #8ECEFA;
+  --color-sky-400: #52B7F7;
+  --color-sky-500: #2DA4F4;
+  --color-sky-600: #0752AC;
+  --color-sky-700: #05418A;
+  --color-sky-800: #04346E;
+  --color-sky-900: #10243B;
+
+  /* Neutral/Gray Palette mapped to OWEOC Deep Navy, Neutral Text & Light Background */
+  --color-gray-50: #F2F8FF;
+  --color-gray-100: #EDF3FA;
+  --color-gray-200: #DFE7F1;
+  --color-gray-300: #CBD7E5;
+  --color-gray-400: #8A99AC;
+  --color-gray-500: #526174;
+  --color-gray-600: #424F60;
+  --color-gray-700: #2C3949;
+  --color-gray-800: #10243B;
+  --color-gray-900: #10243B;
+  --color-gray-950: #0A1726;
+}

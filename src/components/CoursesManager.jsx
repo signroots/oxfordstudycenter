@@ -14,6 +14,7 @@ import {
   BookOpen,
   Monitor,
   Users,
+  Search,
 } from "lucide-react";
 import { coursesService } from "../services/courses.service";
 
@@ -27,6 +28,7 @@ const CoursesManager = () => {
   const [error, setError] = useState(null);
   const [success, setSuccess] = useState(null);
   const [selectedCategory, setSelectedCategory] = useState("all");
+  const [searchQuery, setSearchQuery] = useState("");
   const [formData, setFormData] = useState({
     courseName: "",
     category: "",
@@ -115,19 +117,19 @@ const CoursesManager = () => {
   const handleEdit = (course) => {
     setEditingId(course._id);
     setIsCreating(false);
-  let modeValue = course.mode;
-  if (typeof modeValue === 'string') {
-    modeValue = [modeValue];
-  } else if (!Array.isArray(modeValue)) {
-    modeValue = [];
-  }
+    let modeValue = course.mode;
+    if (typeof modeValue === 'string') {
+      modeValue = [modeValue];
+    } else if (!Array.isArray(modeValue)) {
+      modeValue = [];
+    }
 
     setFormData({
       courseName: course.courseName || "",
       category: course.category || "",
       description: course.description || "",
       duration: course.duration || "",
-    mode: modeValue,
+      mode: modeValue,
       amount: course.amount || "",
       image: null,
       imagePreview: course.image || "",
@@ -143,7 +145,7 @@ const CoursesManager = () => {
       category: "",
       description: "",
       duration: "",
-    mode: [],  // FIX: Use array consistently
+      mode: [],
       amount: "",
       image: null,
       imagePreview: "",
@@ -173,7 +175,6 @@ const CoursesManager = () => {
   };
 
   const handleSave = async () => {
-    // Validation
     if (
       !formData.courseName ||
       !formData.category ||
@@ -200,15 +201,14 @@ const CoursesManager = () => {
       formDataToSend.append("category", formData.category);
       formDataToSend.append("description", formData.description);
       formDataToSend.append("duration", formData.duration);
-       if (Array.isArray(formData.mode)) {
-      formData.mode.forEach((item) => {
-        formDataToSend.append("mode", item);
-      });
-    } else {
-      // If mode is a string, append it directly
-      formDataToSend.append("mode", formData.mode);
-    }
-    
+      if (Array.isArray(formData.mode)) {
+        formData.mode.forEach((item) => {
+          formDataToSend.append("mode", item);
+        });
+      } else {
+        formDataToSend.append("mode", formData.mode);
+      }
+
       formDataToSend.append("amount", formData.amount);
 
       if (formData.image) {
@@ -223,7 +223,6 @@ const CoursesManager = () => {
         setSuccess("Course created successfully!");
       }
 
-      // Reset form and refresh list
       setEditingId(null);
       setIsCreating(false);
       setFormData({
@@ -231,15 +230,14 @@ const CoursesManager = () => {
         category: "",
         description: "",
         duration: "",
-      mode: [],  // FIX: Keep as array consistently
+        mode: [],
         amount: "",
         image: null,
         imagePreview: "",
       });
       await fetchCourses();
-      await fetchCategories(); // Refresh categories list
+      await fetchCategories();
 
-      // Clear success message after 3 seconds
       setTimeout(() => setSuccess(null), 3000);
     } catch (err) {
       console.error("Error saving course:", err);
@@ -288,124 +286,171 @@ const CoursesManager = () => {
       "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjE1MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjE1MCIgZmlsbD0iI2VlZSIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LXNpemU9IjE0IiBmaWxsPSIjOTk5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkeT0iLjNlbSI+Tm8gSW1hZ2U8L3RleHQ+PC9zdmc+";
   };
 
-  // const getModeColor = (mode) => {
-  //   return mode === "online"
-  //     ? "bg-green-100 text-green-800"
-  //     : "bg-orange-100 text-orange-800";
-  // };
-
   const getModeColor = (mode) => {
     if (Array.isArray(mode)) {
       if (mode.length === 2) {
-        return "bg-purple-100 text-purple-800";
+        return "bg-sky-100 text-sky-800";
       }
       return mode.includes("online")
-        ? "bg-green-100 text-green-800"
-        : "bg-orange-100 text-orange-800";
+        ? "bg-green-100 text-green-700"
+        : "bg-orange-100 text-orange-700";
     }
 
     return mode === "online"
-      ? "bg-green-100 text-green-800"
-      : "bg-orange-100 text-orange-800";
+      ? "bg-green-100 text-green-700"
+      : "bg-orange-100 text-orange-700";
   };
+
+  const getModeLabel = (mode) => {
+    if (Array.isArray(mode)) {
+      return mode.map((m) => m.charAt(0).toUpperCase() + m.slice(1)).join(" & ");
+    }
+    return mode ? mode.charAt(0).toUpperCase() + mode.slice(1) : "";
+  };
+
+  const filteredCourses = courses.filter((course) =>
+    searchQuery
+      ? course.courseName?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        course.category?.toLowerCase().includes(searchQuery.toLowerCase())
+      : true
+  );
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center h-64">
-        <Loader className="w-8 h-8 text-blue-600 animate-spin" />
-        <span className="ml-2 text-gray-600">Loading courses...</span>
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <div className="flex flex-col items-center gap-3">
+          <Loader className="w-10 h-10 text-blue-600 animate-spin" />
+          <span className="text-gray-500 font-medium">Loading courses...</span>
+        </div>
       </div>
     );
   }
 
   return (
-    <div>
-      <div className="flex justify-between items-center mb-6">
+    <div className="min-h-screen bg-gray-50 p-6">
+      {/* Toast Alerts */}
+      {success && (
+        <div className="fixed top-4 right-4 z-50 flex items-center gap-3 bg-green-50 border border-green-200 text-green-700 px-5 py-3 rounded-xl shadow-lg">
+          <span className="font-medium">{success}</span>
+          <button onClick={() => setSuccess(null)} className="text-green-500 hover:text-green-700">
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+      )}
+      {error && (
+        <div className="fixed top-4 right-4 z-50 flex items-center gap-3 bg-red-50 border border-red-200 text-red-700 px-5 py-3 rounded-xl shadow-lg">
+          <span className="font-medium">{error}</span>
+          <button onClick={() => setError(null)} className="text-red-500 hover:text-red-700">
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+      )}
+
+      {/* Page Header */}
+      <div className="bg-gradient-to-r from-blue-900 to-blue-700 rounded-2xl p-6 mb-6 text-white flex items-center justify-between">
         <div>
-          <h2 className="text-3xl font-bold text-gray-800">Courses</h2>
-          <p className="text-gray-500 mt-1">Manage your course offerings</p>
+          <h2 className="text-2xl font-bold">Courses</h2>
+          <p className="text-blue-200 mt-1 text-sm">Manage your course offerings</p>
         </div>
         <button
           onClick={handleCreate}
-          className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 flex items-center space-x-2 transition-colors shadow-sm"
+          className="bg-white text-blue-900 hover:bg-blue-50 font-semibold px-5 py-2.5 rounded-xl flex items-center gap-2 transition-colors"
         >
           <Plus className="w-4 h-4" />
           <span>Add Course</span>
         </button>
       </div>
 
-      {/* Success Message */}
-      {success && (
-        <div className="mb-4 p-4 bg-green-50 border border-green-200 rounded-lg flex items-center justify-between">
-          <span className="text-green-600">{success}</span>
-          <button
-            onClick={() => setSuccess(null)}
-            className="text-green-400 hover:text-green-600"
-          >
-            <X className="w-4 h-4" />
-          </button>
+      {/* Stats Row */}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+        <div className="bg-white border border-gray-200 rounded-xl p-4 shadow-sm">
+          <p className="text-gray-500 text-xs font-medium uppercase tracking-wide">Total Courses</p>
+          <p className="text-2xl font-bold text-gray-800 mt-1">{courses.length}</p>
         </div>
-      )}
-
-      {/* Error Message */}
-      {error && (
-        <div className="mb-4 p-4 bg-red-50 border border-red-200 rounded-lg flex items-center justify-between">
-          <span className="text-red-600">{error}</span>
-          <button
-            onClick={() => setError(null)}
-            className="text-red-400 hover:text-red-600"
-          >
-            <X className="w-4 h-4" />
-          </button>
+        <div className="bg-white border border-gray-200 rounded-xl p-4 shadow-sm">
+          <p className="text-gray-500 text-xs font-medium uppercase tracking-wide">Categories</p>
+          <p className="text-2xl font-bold text-gray-800 mt-1">{categories.length}</p>
         </div>
-      )}
+        <div className="bg-white border border-gray-200 rounded-xl p-4 shadow-sm">
+          <p className="text-gray-500 text-xs font-medium uppercase tracking-wide">Online</p>
+          <p className="text-2xl font-bold text-gray-800 mt-1">
+            {courses.filter((c) => {
+              const m = Array.isArray(c.mode) ? c.mode : [c.mode];
+              return m.includes("online") && m.length === 1;
+            }).length}
+          </p>
+        </div>
+        <div className="bg-white border border-gray-200 rounded-xl p-4 shadow-sm">
+          <p className="text-gray-500 text-xs font-medium uppercase tracking-wide">Hybrid</p>
+          <p className="text-2xl font-bold text-gray-800 mt-1">
+            {courses.filter((c) => Array.isArray(c.mode) && c.mode.length === 2).length}
+          </p>
+        </div>
+      </div>
 
-      {/* Category Filter */}
-      {categories.length > 0 && (
-        <div className="mb-6 flex flex-wrap gap-2">
-          <button
-            onClick={() => handleCategoryFilter("all")}
-            className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-              selectedCategory === "all"
-                ? "bg-blue-600 text-white"
-                : "bg-gray-100 text-gray-600 hover:bg-gray-200"
-            }`}
-          >
-            All Courses
-          </button>
-          {categories.map((category) => (
+      {/* Search & Category Filter */}
+      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 mb-6">
+        {/* Search bar */}
+        <div className="flex items-center gap-4 mb-4">
+          <div className="relative flex-1">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4" />
+            <input
+              type="text"
+              placeholder="Search courses by name or category..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none text-sm"
+            />
+          </div>
+        </div>
+        {/* Category pills */}
+        {categories.length > 0 && (
+          <div className="flex flex-wrap gap-2 overflow-x-auto">
             <button
-              key={category}
-              onClick={() => handleCategoryFilter(category)}
-              className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-                selectedCategory === category
+              onClick={() => handleCategoryFilter("all")}
+              className={`px-4 py-1.5 rounded-full text-sm font-medium transition-colors whitespace-nowrap ${
+                selectedCategory === "all"
                   ? "bg-blue-600 text-white"
-                  : "bg-gray-100 text-gray-600 hover:bg-gray-200"
+                  : "bg-white text-gray-600 border border-gray-200 hover:bg-blue-50"
               }`}
             >
-              {category}
+              All Courses
             </button>
-          ))}
-        </div>
-      )}
+            {categories.map((category) => (
+              <button
+                key={category}
+                onClick={() => handleCategoryFilter(category)}
+                className={`px-4 py-1.5 rounded-full text-sm font-medium transition-colors whitespace-nowrap ${
+                  selectedCategory === category
+                    ? "bg-blue-600 text-white"
+                    : "bg-white text-gray-600 border border-gray-200 hover:bg-blue-50"
+                }`}
+              >
+                {category}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
 
-      {/* Form */}
+      {/* Form / Edit Panel */}
       {(editingId !== null || isCreating) && (
-        <div className="bg-white rounded-xl shadow-sm p-6 mb-6 border border-gray-100">
-          <h3 className="text-lg font-semibold mb-4 flex items-center">
+        <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 mb-6">
+          <h3 className="text-lg font-semibold text-gray-800 mb-5 flex items-center gap-2">
             {editingId ? (
               <>
-                <Edit2 className="w-5 h-5 mr-2 text-blue-600" />
+                <Edit2 className="w-5 h-5 text-blue-600" />
                 Edit Course
               </>
             ) : (
               <>
-                <Plus className="w-5 h-5 mr-2 text-green-600" />
+                <Plus className="w-5 h-5 text-blue-600" />
                 New Course
               </>
             )}
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {/* Course Name */}
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
                 Course Name *
@@ -414,27 +459,24 @@ const CoursesManager = () => {
                 type="text"
                 placeholder="e.g., React Fundamentals"
                 value={formData.courseName}
-                onChange={(e) =>
-                  setFormData({ ...formData, courseName: e.target.value })
-                }
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                onChange={(e) => setFormData({ ...formData, courseName: e.target.value })}
+                className="border border-gray-300 rounded-xl px-4 py-2.5 w-full focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none"
                 required
               />
             </div>
+            {/* Category */}
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
                 Category *
               </label>
               <div className="relative">
-                <BookOpen className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+                <BookOpen className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4" />
                 <input
                   type="text"
                   placeholder="e.g., Web Development"
                   value={formData.category}
-                  onChange={(e) =>
-                    setFormData({ ...formData, category: e.target.value })
-                  }
-                  className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  onChange={(e) => setFormData({ ...formData, category: e.target.value })}
+                  className="border border-gray-300 rounded-xl pl-10 pr-4 py-2.5 w-full focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none"
                   list="categories-list"
                   required
                 />
@@ -445,6 +487,7 @@ const CoursesManager = () => {
                 </datalist>
               </div>
             </div>
+            {/* Description */}
             <div className="md:col-span-2">
               <label className="block text-sm font-medium text-gray-700 mb-1">
                 Description *
@@ -452,160 +495,98 @@ const CoursesManager = () => {
               <textarea
                 placeholder="Enter course description..."
                 value={formData.description}
-                onChange={(e) =>
-                  setFormData({ ...formData, description: e.target.value })
-                }
+                onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                 rows="3"
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
+                className="border border-gray-300 rounded-xl px-4 py-2.5 w-full focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none resize-none"
                 required
               />
             </div>
+            {/* Duration */}
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
                 Duration *
               </label>
               <div className="relative">
-                <Clock className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+                <Clock className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4" />
                 <input
                   type="text"
                   placeholder="e.g., 12 weeks"
                   value={formData.duration}
-                  onChange={(e) =>
-                    setFormData({ ...formData, duration: e.target.value })
-                  }
-                  className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  onChange={(e) => setFormData({ ...formData, duration: e.target.value })}
+                  className="border border-gray-300 rounded-xl pl-10 pr-4 py-2.5 w-full focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none"
                   required
                 />
               </div>
             </div>
+            {/* Mode */}
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
                 Mode *
               </label>
-              <div className="relative">
-                <Monitor className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
-                {/* <div className="space-y-2">
-                  <label className="flex items-center gap-2">
-                    <input
-                      type="checkbox"
-                      checked={formData.mode.includes("online")}
-                      onChange={(e) => {
-                        if (e.target.checked) {
-                          setFormData({
-                            ...formData,
-                            mode: [...formData.mode, "online"],
-                          });
-                        } else {
-                          setFormData({
-                            ...formData,
-                            mode: formData.mode.filter((m) => m !== "online"),
-                          });
-                        }
-                      }}
-                    />
-                    Online
-                  </label>
-
-                  <label className="flex items-center gap-2">
-                    <input
-                      type="checkbox"
-                      checked={formData.mode.includes("offline")}
-                      onChange={(e) => {
-                        if (e.target.checked) {
-                          setFormData({
-                            ...formData,
-                            mode: [...formData.mode, "offline"],
-                          });
-                        } else {
-                          setFormData({
-                            ...formData,
-                            mode: formData.mode.filter((m) => m !== "offline"),
-                          });
-                        }
-                      }}
-                    />
-                    Offline
-                  </label>
-                </div> */}
-
-
-                <div className="space-y-2">
-  <label className="flex items-center gap-2">
-    <input
-      type="checkbox"
-      checked={formData.mode.includes("online")}
-      onChange={(e) => {
-        if (e.target.checked) {
-          setFormData({
-            ...formData,
-            mode: [...formData.mode, "online"],
-          });
-        } else {
-          setFormData({
-            ...formData,
-            mode: formData.mode.filter((m) => m !== "online"),
-          });
-        }
-      }}
-    />
-    Online
-  </label>
-
-  <label className="flex items-center gap-2">
-    <input
-      type="checkbox"
-      checked={formData.mode.includes("offline")}
-      onChange={(e) => {
-        if (e.target.checked) {
-          setFormData({
-            ...formData,
-            mode: [...formData.mode, "offline"],
-          });
-        } else {
-          setFormData({
-            ...formData,
-            mode: formData.mode.filter((m) => m !== "offline"),
-          });
-        }
-      }}
-    />
-    Offline
-  </label>
-</div>
+              <div className="border border-gray-300 rounded-xl px-4 py-2.5 flex items-center gap-6">
+                <Monitor className="text-gray-400 w-4 h-4 flex-shrink-0" />
+                <label className="flex items-center gap-2 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={formData.mode.includes("online")}
+                    onChange={(e) => {
+                      if (e.target.checked) {
+                        setFormData({ ...formData, mode: [...formData.mode, "online"] });
+                      } else {
+                        setFormData({ ...formData, mode: formData.mode.filter((m) => m !== "online") });
+                      }
+                    }}
+                    className="accent-blue-600"
+                  />
+                  <span className="text-sm text-gray-700">Online</span>
+                </label>
+                <label className="flex items-center gap-2 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={formData.mode.includes("offline")}
+                    onChange={(e) => {
+                      if (e.target.checked) {
+                        setFormData({ ...formData, mode: [...formData.mode, "offline"] });
+                      } else {
+                        setFormData({ ...formData, mode: formData.mode.filter((m) => m !== "offline") });
+                      }
+                    }}
+                    className="accent-blue-600"
+                  />
+                  <span className="text-sm text-gray-700">Offline</span>
+                </label>
               </div>
             </div>
+            {/* Amount */}
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
                 Amount *
               </label>
               <div className="relative">
-                <DollarSign className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+                <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4" />
                 <input
                   type="number"
                   step="0.01"
                   min="0"
                   placeholder="499.99"
                   value={formData.amount}
-                  onChange={(e) =>
-                    setFormData({ ...formData, amount: e.target.value })
-                  }
-                  className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  onChange={(e) => setFormData({ ...formData, amount: e.target.value })}
+                  className="border border-gray-300 rounded-xl pl-10 pr-4 py-2.5 w-full focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none"
                   required
                 />
               </div>
             </div>
+            {/* Image Upload */}
             <div className="md:col-span-2">
               <label className="block text-sm font-medium text-gray-700 mb-1">
                 Course Image
               </label>
-              <div className="flex items-start space-x-4">
+              <div className="flex items-start gap-4">
                 <label className="flex-1 cursor-pointer">
-                  <div className="flex items-center justify-center px-4 py-6 border-2 border-dashed border-gray-300 rounded-lg hover:border-blue-500 transition-colors">
-                    <Upload className="w-6 h-6 text-gray-400 mr-2" />
-                    <span className="text-gray-600">
-                      {formData.image
-                        ? formData.image.name
-                        : "Click to upload image"}
+                  <div className="flex items-center justify-center px-4 py-6 border-2 border-dashed border-gray-300 rounded-xl hover:border-blue-600 transition-colors bg-gray-50">
+                    <Upload className="w-5 h-5 text-gray-400 mr-2" />
+                    <span className="text-gray-500 text-sm">
+                      {formData.image ? formData.image.name : "Click to upload image (max 5MB)"}
                     </span>
                   </div>
                   <input
@@ -620,18 +601,12 @@ const CoursesManager = () => {
                     <img
                       src={formData.imagePreview}
                       alt="Preview"
-                      className="w-32 h-20 object-cover rounded-lg border"
+                      className="w-32 h-20 object-cover rounded-xl border border-gray-200"
                       onError={handleImageError}
                     />
                     <button
-                      onClick={() =>
-                        setFormData({
-                          ...formData,
-                          image: null,
-                          imagePreview: "",
-                        })
-                      }
-                      className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full p-1 hover:bg-red-600"
+                      onClick={() => setFormData({ ...formData, image: null, imagePreview: "" })}
+                      className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full p-1 hover:bg-red-600 shadow"
                     >
                       <X className="w-3 h-3" />
                     </button>
@@ -640,7 +615,8 @@ const CoursesManager = () => {
               </div>
             </div>
           </div>
-          <div className="flex space-x-2 mt-6">
+          {/* Form Actions */}
+          <div className="flex gap-3 mt-6">
             <button
               onClick={handleSave}
               disabled={
@@ -649,10 +625,10 @@ const CoursesManager = () => {
                 !formData.category ||
                 !formData.description ||
                 !formData.duration ||
-                !formData.mode ||
+                !formData.mode.length ||
                 !formData.amount
               }
-              className="bg-green-600 text-white px-6 py-2 rounded-lg hover:bg-green-700 flex items-center space-x-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+              className="bg-blue-600 hover:bg-blue-700 text-white rounded-xl px-5 py-2.5 flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors font-medium"
             >
               {submitting ? (
                 <Loader className="w-4 h-4 animate-spin" />
@@ -663,7 +639,7 @@ const CoursesManager = () => {
             </button>
             <button
               onClick={handleCancel}
-              className="bg-gray-200 text-gray-700 px-6 py-2 rounded-lg hover:bg-gray-300 flex items-center space-x-2 transition-colors"
+              className="bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-xl px-5 py-2.5 flex items-center gap-2 transition-colors font-medium"
             >
               <X className="w-4 h-4" />
               <span>Cancel</span>
@@ -673,47 +649,46 @@ const CoursesManager = () => {
       )}
 
       {/* Courses Grid */}
-      {!loading && courses.length === 0 ? (
-        <div className="text-center py-12 bg-white rounded-xl shadow-sm">
-          <BookOpen className="w-12 h-12 text-gray-300 mx-auto mb-4" />
-          <p className="text-gray-500 text-lg mb-2">No courses found</p>
-          <p className="text-gray-400">
+      {!loading && filteredCourses.length === 0 ? (
+        <div className="bg-white rounded-2xl shadow-sm border border-gray-200 py-20 flex flex-col items-center justify-center text-center">
+          <BookOpen className="w-14 h-14 text-gray-400 mb-4" />
+          <h3 className="text-gray-800 font-semibold text-lg mb-1">No courses yet</h3>
+          <p className="text-gray-500 text-sm mb-5">
             {selectedCategory !== "all"
-              ? `No courses in "${selectedCategory}" category`
+              ? `No courses found in "${selectedCategory}" category`
               : "Create your first course to get started!"}
           </p>
+          <button
+            onClick={handleCreate}
+            className="bg-blue-600 hover:bg-blue-700 text-white rounded-xl px-5 py-2.5 flex items-center gap-2 font-medium transition-colors"
+          >
+            <Plus className="w-4 h-4" />
+            Add First Course
+          </button>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {courses.map((course) => (
+          {filteredCourses.map((course) => (
             <div
               key={course._id}
-              className="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-md transition-all duration-300 group border border-gray-100"
+              className="bg-white rounded-2xl shadow-sm border border-gray-200 hover:shadow-md transition-shadow overflow-hidden group"
             >
               {/* Course Image */}
-              <div className="relative h-40 bg-gray-100 overflow-hidden">
+              <div className="relative h-44 bg-gray-100 overflow-hidden">
                 <img
                   src={course.image}
                   alt={course.courseName}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   onError={handleImageError}
                 />
+                {/* Mode badge on image */}
                 <div className="absolute top-2 left-2">
-                  {/* <span
-                    className={`px-2 py-1 rounded-full text-xs font-medium ${getModeColor(course.mode)}`}
-                  >
-                    {course.mode}
-                  </span> */}
-
-                  <span className={getModeColor(course.mode)}>
-                    {Array.isArray(course.mode)
-                      ? course.mode
-                          .map((m) => m.charAt(0).toUpperCase() + m.slice(1))
-                          .join(" & ")
-                      : course.mode}
+                  <span className={`px-2.5 py-1 rounded-full text-xs font-medium ${getModeColor(course.mode)}`}>
+                    {getModeLabel(course.mode)}
                   </span>
                 </div>
-                <div className="absolute top-2 right-2 flex space-x-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                {/* Action buttons floating top-right */}
+                <div className="absolute top-2 right-2 flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                   <button
                     onClick={() => handleEdit(course)}
                     className="p-2 bg-white rounded-lg shadow text-blue-600 hover:bg-blue-50 transition-colors"
@@ -723,7 +698,7 @@ const CoursesManager = () => {
                   </button>
                   <button
                     onClick={() => handleDelete(course._id)}
-                    className="p-2 bg-white rounded-lg shadow text-red-600 hover:bg-red-50 transition-colors"
+                    className="p-2 bg-white rounded-lg shadow text-red-500 hover:bg-red-50 transition-colors"
                     title="Delete course"
                   >
                     <Trash2 className="w-4 h-4" />
@@ -732,41 +707,31 @@ const CoursesManager = () => {
               </div>
 
               {/* Course Details */}
-              <div className="p-4">
-                <div className="flex items-start justify-between mb-2">
-                  <h4 className="font-semibold text-gray-800 text-lg flex-1 truncate">
-                    {course.courseName}
-                  </h4>
-                </div>
-
-                <span className="inline-block px-2 py-1 bg-blue-50 text-blue-600 rounded-full text-xs font-medium mb-2">
+              <div className="px-5 py-4">
+                <h4 className="text-gray-800 font-semibold text-base truncate mb-1">
+                  {course.courseName}
+                </h4>
+                <span className="inline-block px-3 py-0.5 bg-blue-100 text-blue-700 rounded-full text-xs font-medium mb-2">
                   {course.category}
                 </span>
-
-                <p className="text-gray-600 text-sm mb-3 line-clamp-2">
+                <p className="text-gray-500 text-sm mb-3 line-clamp-2">
                   {course.description}
                 </p>
-
-                <div className="flex items-center space-x-3 text-sm text-gray-500 mb-3">
-                  <span className="flex items-center">
-                    <Clock className="w-4 h-4 mr-1" />
+                <div className="flex items-center gap-4 text-gray-500 text-sm mb-3">
+                  <span className="flex items-center gap-1">
+                    <Clock className="w-3.5 h-3.5" />
                     {course.duration}
                   </span>
-                  <span className="flex items-center">
-                    <Monitor className="w-4 h-4 mr-1" />
-                    {Array.isArray(course.mode)
-                      ? course.mode
-                          .map((m) => m.charAt(0).toUpperCase() + m.slice(1))
-                          .join(" & ")
-                      : course.mode}
+                  <span className="flex items-center gap-1">
+                    <Monitor className="w-3.5 h-3.5" />
+                    {getModeLabel(course.mode)}
                   </span>
                 </div>
-
-                <div className="flex items-center justify-between pt-3 border-t">
-                  <span className="text-2xl font-bold text-blue-600">
+                <div className="flex items-center justify-between pt-3 border-t border-gray-100">
+                  <span className="text-xl font-bold text-blue-600">
                     ${parseFloat(course.amount).toFixed(2)}
                   </span>
-                  <div className="flex space-x-1">
+                  <div className="flex gap-1">
                     <button
                       onClick={() => handleEdit(course)}
                       className="p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
@@ -776,14 +741,13 @@ const CoursesManager = () => {
                     </button>
                     <button
                       onClick={() => handleDelete(course._id)}
-                      className="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+                      className="p-2 text-red-500 hover:bg-red-50 rounded-lg transition-colors"
                       title="Delete"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
                   </div>
                 </div>
-
                 {course.createdAt && (
                   <p className="text-xs text-gray-400 mt-2">
                     Created: {new Date(course.createdAt).toLocaleDateString()}

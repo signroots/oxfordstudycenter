@@ -1,9 +1,9 @@
 // src/components/NewsManager.jsx
 import React, { useState, useEffect } from "react";
 import { 
-  Plus, Edit2, Trash2, Save, X, Upload, Loader, Search, Filter, 
+  Plus, Edit2, Trash2, Save, X, Upload, Loader, Search, 
   Calendar, Globe, Newspaper, BookOpen, ChevronLeft, ChevronRight, 
-  Eye, Tag, FileText, AlertCircle, RefreshCw
+  Eye, Tag, FileText, RefreshCw, LayoutGrid, List
 } from "lucide-react";
 import { newsService } from "../services/news.service";
 
@@ -16,10 +16,10 @@ const NewsManager = () => {
   const [error, setError] = useState(null);
   const [success, setSuccess] = useState(null);
   const [searchTerm, setSearchTerm] = useState("");
-  const [filterCategory, setFilterCategory] = useState("all"); // all, news, blog
+  const [filterCategory, setFilterCategory] = useState("all");
   const [currentPage, setCurrentPage] = useState(1);
   const [selectedItem, setSelectedItem] = useState(null);
-  const [viewMode, setViewMode] = useState("grid"); // grid, list
+  const [viewMode, setViewMode] = useState("grid");
   const itemsPerPage = 6;
   
   const [formData, setFormData] = useState({
@@ -42,23 +42,15 @@ const NewsManager = () => {
       setError(null);
 
       let response;
-      
       if (filterCategory === "all") {
         response = await newsService.getAllNews();
       } else {
         response = await newsService.getNewsByCategory(filterCategory);
       }
 
-      console.log("News API Response:", response);
-
       const responseData = response?.data;
-
       if (responseData) {
-        if (Array.isArray(responseData)) {
-          setNews(responseData);
-        } else {
-          setNews([]);
-        }
+        setNews(Array.isArray(responseData) ? responseData : []);
       } else {
         setNews([]);
       }
@@ -71,7 +63,6 @@ const NewsManager = () => {
     }
   };
 
-  // Filter news based on search term (client-side)
   const filteredNews = news.filter((item) => {
     const searchLower = searchTerm.toLowerCase();
     return (
@@ -82,13 +73,11 @@ const NewsManager = () => {
     );
   });
 
-  // Pagination
   const indexOfLastItem = currentPage * itemsPerPage;
   const indexOfFirstItem = indexOfLastItem - itemsPerPage;
   const currentItems = filteredNews.slice(indexOfFirstItem, indexOfLastItem);
   const totalPages = Math.ceil(filteredNews.length / itemsPerPage);
 
-  // Reset to first page when filters change
   useEffect(() => {
     setCurrentPage(1);
   }, [searchTerm, filterCategory]);
@@ -126,18 +115,14 @@ const NewsManager = () => {
   const handleImageChange = (e) => {
     const file = e.target.files[0];
     if (file) {
-      // Validate file size (max 5MB)
       if (file.size > 5 * 1024 * 1024) {
         setError("Image size should be less than 5MB");
         return;
       }
-
-      // Validate file type
       if (!file.type.startsWith("image/")) {
         setError("Please select an image file");
         return;
       }
-
       setFormData({
         ...formData,
         image: file,
@@ -147,7 +132,6 @@ const NewsManager = () => {
   };
 
   const handleSave = async () => {
-    // Validation
     if (!formData.title || !formData.category || !formData.date || 
         !formData.content || !formData.source) {
       setError("Please fill in all required fields");
@@ -182,7 +166,6 @@ const NewsManager = () => {
         setSuccess("Article created successfully!");
       }
 
-      // Reset form and refresh list
       setEditingId(null);
       setIsCreating(false);
       setFormData({
@@ -195,8 +178,6 @@ const NewsManager = () => {
         imagePreview: "",
       });
       await fetchNews();
-      
-      // Clear success message after 3 seconds
       setTimeout(() => setSuccess(null), 3000);
     } catch (err) {
       console.error("Error saving article:", err);
@@ -252,166 +233,137 @@ const NewsManager = () => {
     });
   };
 
-  const truncateText = (text, maxLength = 150) => {
+  const truncateText = (text, maxLength = 120) => {
     if (!text) return '';
     return text.length > maxLength ? text.substring(0, maxLength) + '...' : text;
   };
 
-  const getCategoryIcon = (category) => {
-    return category === "news" ? (
-      <Newspaper className="w-4 h-4" />
-    ) : (
-      <BookOpen className="w-4 h-4" />
-    );
-  };
-
   const getCategoryColor = (category) => {
     return category === "news" 
-      ? "bg-blue-100 text-blue-800" 
-      : "bg-purple-100 text-purple-800";
+      ? "bg-blue-100 text-blue-800 border-blue-200" 
+      : "bg-sky-100 text-sky-800 border-sky-200";
   };
 
-  const getCategoryBadgeColor = (category) => {
-    return category === "news" 
-      ? "bg-blue-500" 
-      : "bg-purple-500";
-  };
-
-  // Stats
   const statsData = {
     total: news.length,
     newsCount: news.filter(n => n.category === 'news').length,
     blogCount: news.filter(n => n.category === 'blog').length,
   };
 
-  if (loading) {
+  if (loading && news.length === 0) {
     return (
-      <div className="flex items-center justify-center h-64">
-        <Loader className="w-8 h-8 text-blue-600 animate-spin" />
-        <span className="ml-2 text-gray-600">Loading articles...</span>
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <div className="flex items-center gap-3 bg-white rounded-2xl shadow-sm border border-gray-200 px-6 py-4">
+          <Loader className="w-6 h-6 text-blue-600 animate-spin" />
+          <span className="text-gray-600 font-medium">Loading articles...</span>
+        </div>
       </div>
     );
   }
 
   return (
-    <div>
-      {/* Header */}
-      <div className="flex justify-between items-center mb-6">
-        <div>
-          <h2 className="text-3xl font-bold text-gray-800">News & Blog</h2>
-          <p className="text-gray-500 mt-1">Manage your news articles and blog posts</p>
-        </div>
-        <div className="flex items-center space-x-3">
-          {/* View Toggle */}
-          <div className="flex bg-gray-100 rounded-lg p-1">
+    <div className="min-h-screen bg-gray-50 p-6">
+      {/* Page Header Card */}
+      <div className="bg-gradient-to-r from-blue-900 to-blue-700 rounded-2xl p-6 mb-6 text-white shadow-sm">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <h2 className="text-2xl font-bold">News & Articles</h2>
+            <p className="text-blue-200 mt-1 text-sm">Publish and manage news updates and blog posts</p>
+          </div>
+          <div className="flex items-center gap-3">
             <button
-              onClick={() => setViewMode("grid")}
-              className={`p-2 rounded-lg transition-colors ${
-                viewMode === "grid"
-                  ? "bg-white text-blue-600 shadow-sm"
-                  : "text-gray-500 hover:text-gray-700"
-              }`}
-              title="Grid view"
+              onClick={handleCreate}
+              className="bg-white text-blue-900 hover:bg-blue-50 font-semibold px-5 py-2.5 rounded-xl flex items-center gap-2 transition-all shadow-sm text-sm"
             >
-              <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                <path d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM11 13a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
-              </svg>
+              <Plus className="w-4 h-4" />
+              <span>Create Article</span>
             </button>
             <button
-              onClick={() => setViewMode("list")}
-              className={`p-2 rounded-lg transition-colors ${
-                viewMode === "list"
-                  ? "bg-white text-blue-600 shadow-sm"
-                  : "text-gray-500 hover:text-gray-700"
-              }`}
-              title="List view"
+              onClick={fetchNews}
+              className="bg-white/15 hover:bg-white/25 backdrop-blur-sm text-white p-2.5 rounded-xl transition-colors"
+              title="Refresh articles"
             >
-              <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                <path fillRule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clipRule="evenodd" />
-              </svg>
+              <RefreshCw className="w-5 h-5" />
             </button>
           </div>
-          <button
-            onClick={handleCreate}
-            className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 flex items-center space-x-2 transition-colors shadow-sm"
-          >
-            <Plus className="w-4 h-4" />
-            <span>Add Article</span>
-          </button>
-          <button
-            onClick={fetchNews}
-            className="bg-white text-gray-600 px-3 py-2 rounded-lg border border-gray-300 hover:bg-gray-50 transition-colors"
-            title="Refresh"
-          >
-            <RefreshCw className="w-4 h-4" />
-          </button>
         </div>
       </div>
 
-      {/* Success Message */}
-      {success && (
-        <div className="mb-4 p-4 bg-green-50 border border-green-200 rounded-lg flex items-center justify-between">
-          <span className="text-green-600">{success}</span>
-          <button
-            onClick={() => setSuccess(null)}
-            className="text-green-400 hover:text-green-600"
-          >
-            <X className="w-4 h-4" />
+      {/* Notifications */}
+      {error && (
+        <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-xl flex items-center justify-between text-red-700 shadow-sm">
+          <span className="text-sm font-medium">{error}</span>
+          <button onClick={() => setError(null)} className="text-red-400 hover:text-red-600">
+            <X className="w-5 h-5" />
           </button>
         </div>
       )}
 
-      {/* Error Message */}
-      {error && (
-        <div className="mb-4 p-4 bg-red-50 border border-red-200 rounded-lg flex items-center justify-between">
-          <span className="text-red-600">{error}</span>
-          <button
-            onClick={() => setError(null)}
-            className="text-red-400 hover:text-red-600"
-          >
-            <X className="w-4 h-4" />
+      {success && (
+        <div className="mb-6 flex items-center justify-between rounded-xl border border-green-200 bg-green-50 p-4 text-green-700 shadow-sm">
+          <span className="text-sm font-medium">{success}</span>
+          <button onClick={() => setSuccess(null)} className="text-green-500 hover:text-green-700">
+            <X className="w-5 h-5" />
           </button>
         </div>
       )}
 
       {/* Stats Cards */}
-      {news.length > 0 && (
-        <div className="grid grid-cols-3 gap-4 mb-6">
-          <div className="bg-white rounded-xl shadow-sm p-4 border border-gray-100">
-            <p className="text-sm text-gray-500">Total</p>
-            <p className="text-2xl font-bold text-gray-800">{statsData.total}</p>
-          </div>
-          <div className="bg-white rounded-xl shadow-sm p-4 border border-blue-100">
-            <p className="text-sm text-gray-500">News</p>
-            <p className="text-2xl font-bold text-blue-600">{statsData.newsCount}</p>
-          </div>
-          <div className="bg-white rounded-xl shadow-sm p-4 border border-purple-100">
-            <p className="text-sm text-gray-500">Blogs</p>
-            <p className="text-2xl font-bold text-purple-600">{statsData.blogCount}</p>
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-6">
+        <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-5 hover:shadow-md transition-shadow">
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-sm font-medium text-gray-500">Total Articles</p>
+              <p className="text-3xl font-bold text-blue-900 mt-1">{statsData.total}</p>
+            </div>
+            <div className="w-12 h-12 bg-gradient-to-br from-blue-600 to-blue-700 rounded-xl flex items-center justify-center text-white shadow-sm">
+              <FileText className="w-6 h-6" />
+            </div>
           </div>
         </div>
-      )}
+        <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-5 hover:shadow-md transition-shadow">
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-sm font-medium text-gray-500">News Updates</p>
+              <p className="text-3xl font-bold text-blue-900 mt-1">{statsData.newsCount}</p>
+            </div>
+            <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center text-white shadow-sm">
+              <Newspaper className="w-6 h-6" />
+            </div>
+          </div>
+        </div>
+        <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-5 hover:shadow-md transition-shadow">
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-sm font-medium text-gray-500">Blog Posts</p>
+              <p className="text-3xl font-bold text-blue-900 mt-1">{statsData.blogCount}</p>
+            </div>
+            <div className="w-12 h-12 bg-gradient-to-br from-sky-400 to-blue-500 rounded-xl flex items-center justify-center text-white shadow-sm">
+              <BookOpen className="w-6 h-6" />
+            </div>
+          </div>
+        </div>
+      </div>
 
-      {/* Category Filter & Search */}
-      <div className="mb-6 flex flex-col sm:flex-row gap-4">
-        {/* Category Tabs */}
-        <div className="flex bg-gray-100 rounded-lg p-1">
+      {/* Filter and Search Bar */}
+      <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-4 mb-6 flex flex-col md:flex-row gap-4 items-stretch md:items-center justify-between">
+        <div className="flex items-center bg-gray-100 rounded-xl p-1 gap-1">
           <button
             onClick={() => setFilterCategory("all")}
-            className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
+            className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all ${
               filterCategory === "all"
                 ? "bg-white text-blue-600 shadow-sm"
-                : "text-gray-500 hover:text-gray-700"
+                : "text-gray-500 hover:text-gray-900"
             }`}
           >
             All
           </button>
           <button
             onClick={() => setFilterCategory("news")}
-            className={`px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center space-x-1 ${
+            className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-1.5 ${
               filterCategory === "news"
                 ? "bg-white text-blue-600 shadow-sm"
-                : "text-gray-500 hover:text-gray-700"
+                : "text-gray-500 hover:text-gray-900"
             }`}
           >
             <Newspaper className="w-4 h-4" />
@@ -419,10 +371,10 @@ const NewsManager = () => {
           </button>
           <button
             onClick={() => setFilterCategory("blog")}
-            className={`px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center space-x-1 ${
+            className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-1.5 ${
               filterCategory === "blog"
-                ? "bg-white text-purple-600 shadow-sm"
-                : "text-gray-500 hover:text-gray-700"
+                ? "bg-white text-blue-600 shadow-sm"
+                : "text-gray-500 hover:text-gray-900"
             }`}
           >
             <BookOpen className="w-4 h-4" />
@@ -430,63 +382,76 @@ const NewsManager = () => {
           </button>
         </div>
 
-        {/* Search */}
-        {news.length > 0 && (
+        <div className="flex items-center gap-3 flex-1 md:max-w-md">
           <div className="relative flex-1">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4" />
             <input
               type="text"
-              placeholder="Search by title, content, source..."
+              placeholder="Search articles by title or keyword..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 text-sm"
             />
           </div>
-        )}
+          <div className="flex items-center bg-gray-100 rounded-xl p-1">
+            <button
+              onClick={() => setViewMode("grid")}
+              className={`p-1.5 rounded-lg transition-all ${viewMode === "grid" ? "bg-white text-blue-600 shadow-sm" : "text-gray-400 hover:text-gray-700"}`}
+              title="Grid View"
+            >
+              <LayoutGrid className="w-4 h-4" />
+            </button>
+            <button
+              onClick={() => setViewMode("list")}
+              className={`p-1.5 rounded-lg transition-all ${viewMode === "list" ? "bg-white text-blue-600 shadow-sm" : "text-gray-400 hover:text-gray-700"}`}
+              title="List View"
+            >
+              <List className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
       </div>
 
-      {/* Form */}
+      {/* Editor Form Modal / Card */}
       {(editingId !== null || isCreating) && (
-        <div className="bg-white rounded-xl shadow-sm p-6 mb-6 border border-gray-100">
-          <h3 className="text-lg font-semibold mb-4 flex items-center">
-            {editingId ? (
-              <>
-                <Edit2 className="w-5 h-5 mr-2 text-blue-600" />
-                Edit Article
-              </>
-            ) : (
-              <>
-                <Plus className="w-5 h-5 mr-2 text-green-600" />
-                New Article
-              </>
-            )}
-          </h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="bg-white rounded-2xl shadow-sm p-6 mb-6 border border-gray-200">
+          <div className="flex items-center justify-between pb-4 mb-6 border-b border-gray-100">
+            <h3 className="text-lg font-bold text-gray-900 flex items-center gap-2">
+              {editingId ? (
+                <>
+                  <Edit2 className="w-5 h-5 text-blue-600" />
+                  <span>Edit Article</span>
+                </>
+              ) : (
+                <>
+                  <Plus className="w-5 h-5 text-blue-600" />
+                  <span>Create New Article</span>
+                </>
+              )}
+            </h3>
+            <button onClick={handleCancel} className="text-gray-400 hover:text-gray-600">
+              <X className="w-5 h-5" />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Title *
-              </label>
+              <label className="block text-sm font-semibold text-gray-700 mb-1.5">Article Title *</label>
               <input
                 type="text"
-                placeholder="Enter article title"
+                placeholder="Enter headline..."
                 value={formData.title}
-                onChange={(e) =>
-                  setFormData({ ...formData, title: e.target.value })
-                }
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                onChange={(e) => setFormData({ ...formData, title: e.target.value })}
+                className="w-full px-4 py-2.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none text-sm"
                 required
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Category *
-              </label>
+              <label className="block text-sm font-semibold text-gray-700 mb-1.5">Category *</label>
               <select
                 value={formData.category}
-                onChange={(e) =>
-                  setFormData({ ...formData, category: e.target.value })
-                }
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent appearance-none bg-white"
+                onChange={(e) => setFormData({ ...formData, category: e.target.value })}
+                className="w-full px-4 py-2.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none text-sm bg-white"
                 required
               >
                 <option value="news">News</option>
@@ -494,390 +459,260 @@ const NewsManager = () => {
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Date *
-              </label>
-              <div className="relative">
-                <Calendar className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
-                <input
-                  type="date"
-                  value={formData.date}
-                  onChange={(e) =>
-                    setFormData({ ...formData, date: e.target.value })
-                  }
-                  className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                  required
-                />
-              </div>
+              <label className="block text-sm font-semibold text-gray-700 mb-1.5">Publication Date *</label>
+              <input
+                type="date"
+                value={formData.date}
+                onChange={(e) => setFormData({ ...formData, date: e.target.value })}
+                className="w-full px-4 py-2.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none text-sm"
+                required
+              />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Source *
-              </label>
-              <div className="relative">
-                <Globe className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
-                <input
-                  type="text"
-                  placeholder="e.g., TechCrunch, Company Blog"
-                  value={formData.source}
-                  onChange={(e) =>
-                    setFormData({ ...formData, source: e.target.value })
-                  }
-                  className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                  required
-                />
-              </div>
-            </div>
-            <div className="md:col-span-2">
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Content *
-              </label>
-              <textarea
-                placeholder="Write your article content here..."
-                value={formData.content}
-                onChange={(e) =>
-                  setFormData({ ...formData, content: e.target.value })
-                }
-                rows="6"
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
+              <label className="block text-sm font-semibold text-gray-700 mb-1.5">Source / Author *</label>
+              <input
+                type="text"
+                placeholder="e.g. OWEOC Media, Oxford Center"
+                value={formData.source}
+                onChange={(e) => setFormData({ ...formData, source: e.target.value })}
+                className="w-full px-4 py-2.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none text-sm"
                 required
               />
             </div>
             <div className="md:col-span-2">
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Image {!editingId && "*"}
-              </label>
-              <div className="flex items-start space-x-4">
-                <label className="flex-1 cursor-pointer">
-                  <div className="flex items-center justify-center px-4 py-8 border-2 border-dashed border-gray-300 rounded-lg hover:border-blue-500 transition-colors">
-                    <Upload className="w-6 h-6 text-gray-400 mr-2" />
-                    <span className="text-gray-600">
-                      {formData.image
-                        ? formData.image.name
-                        : "Click to upload article image"}
-                    </span>
-                  </div>
-                  <input
-                    type="file"
-                    accept="image/*"
-                    onChange={handleImageChange}
-                    className="hidden"
-                  />
+              <label className="block text-sm font-semibold text-gray-700 mb-1.5">Article Content *</label>
+              <textarea
+                placeholder="Write full article body here..."
+                value={formData.content}
+                onChange={(e) => setFormData({ ...formData, content: e.target.value })}
+                rows="6"
+                className="w-full px-4 py-2.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none text-sm resize-none"
+                required
+              />
+            </div>
+            <div className="md:col-span-2">
+              <label className="block text-sm font-semibold text-gray-700 mb-1.5">Featured Image {!editingId && "*"}</label>
+              <div className="flex items-center gap-4">
+                <label className="cursor-pointer bg-blue-50 text-blue-600 hover:bg-blue-100 px-4 py-2.5 rounded-xl font-semibold text-sm flex items-center gap-2 transition-colors border border-blue-200">
+                  <Upload className="w-4 h-4" />
+                  <span>Choose Image</span>
+                  <input type="file" accept="image/*" onChange={handleImageChange} className="hidden" />
                 </label>
                 {formData.imagePreview && (
-                  <div className="relative flex-shrink-0">
-                    <img
-                      src={formData.imagePreview}
-                      alt="Preview"
-                      className="w-40 h-28 object-cover rounded-lg border"
-                      onError={handleImageError}
-                    />
-                    <button
-                      onClick={() =>
-                        setFormData({
-                          ...formData,
-                          image: null,
-                          imagePreview: "",
-                        })
-                      }
-                      className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full p-1 hover:bg-red-600"
-                    >
-                      <X className="w-3 h-3" />
-                    </button>
+                  <div className="relative w-16 h-16 rounded-xl overflow-hidden border border-gray-200">
+                    <img src={formData.imagePreview} alt="Preview" className="w-full h-full object-cover" />
                   </div>
                 )}
               </div>
             </div>
           </div>
-          <div className="flex space-x-2 mt-6">
-            <button
-              onClick={handleSave}
-              disabled={submitting || !formData.title || !formData.category || 
-                       !formData.date || !formData.content || !formData.source ||
-                       (!editingId && !formData.image)}
-              className="bg-green-600 text-white px-6 py-2 rounded-lg hover:bg-green-700 flex items-center space-x-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-            >
-              {submitting ? (
-                <Loader className="w-4 h-4 animate-spin" />
-              ) : (
-                <Save className="w-4 h-4" />
-              )}
-              <span>{submitting ? "Saving..." : "Save Article"}</span>
-            </button>
+
+          <div className="flex justify-end gap-3 mt-6 pt-5 border-t border-gray-100">
             <button
               onClick={handleCancel}
-              className="bg-gray-200 text-gray-700 px-6 py-2 rounded-lg hover:bg-gray-300 flex items-center space-x-2 transition-colors"
+              className="px-5 py-2.5 rounded-xl text-sm font-semibold text-gray-600 hover:bg-gray-100 transition-colors"
             >
-              <X className="w-4 h-4" />
-              <span>Cancel</span>
+              Cancel
+            </button>
+            <button
+              onClick={handleSave}
+              disabled={submitting}
+              className="px-6 py-2.5 rounded-xl text-sm font-semibold bg-blue-600 hover:bg-blue-700 text-white transition-colors flex items-center gap-2 shadow-sm disabled:opacity-50"
+            >
+              {submitting ? <Loader className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
+              <span>{submitting ? "Saving..." : "Save Article"}</span>
             </button>
           </div>
         </div>
       )}
 
-      {/* Articles List */}
+      {/* Content Rendering */}
       {currentItems.length === 0 ? (
-        <div className="text-center py-12 bg-white rounded-xl shadow-sm">
-          {filterCategory === "news" ? (
-            <Newspaper className="w-16 h-16 text-gray-300 mx-auto mb-4" />
-          ) : filterCategory === "blog" ? (
-            <BookOpen className="w-16 h-16 text-gray-300 mx-auto mb-4" />
-          ) : (
-            <FileText className="w-16 h-16 text-gray-300 mx-auto mb-4" />
-          )}
-          <p className="text-gray-500 text-lg mb-2">
-            {searchTerm
-              ? "No articles match your search"
-              : `No ${filterCategory !== "all" ? filterCategory : ""} articles found`}
-          </p>
-          <p className="text-gray-400">
-            {searchTerm
-              ? "Try adjusting your search terms"
-              : "Create your first article to get started!"}
+        <div className="text-center py-16 bg-white rounded-2xl shadow-sm border border-gray-200">
+          <div className="w-16 h-16 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+            <Newspaper className="w-8 h-8" />
+          </div>
+          <h3 className="text-lg font-bold text-gray-800 mb-1">No articles found</h3>
+          <p className="text-gray-500 text-sm max-w-sm mx-auto">
+            {searchTerm ? "No articles matched your search query." : "Click 'Create Article' to publish the first story."}
           </p>
         </div>
       ) : viewMode === "grid" ? (
-        /* Grid View */
-        <>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {currentItems.map((item) => (
-              <div
-                key={item._id}
-                className="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-md transition-all duration-300 group border border-gray-100"
-              >
-                {/* Image */}
-                <div className="relative h-48 bg-gray-100 overflow-hidden">
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                    onError={handleImageError}
-                  />
-                  <div className="absolute top-2 left-2">
-                    <span className={`px-2 py-1 rounded-full text-xs font-medium ${getCategoryColor(item.category)}`}>
-                      {getCategoryIcon(item.category)}
-                      <span className="ml-1 capitalize">{item.category}</span>
-                    </span>
-                  </div>
-                  <div className="absolute top-2 right-2 flex space-x-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                    <button
-                      onClick={() => setSelectedItem(item)}
-                      className="p-2 bg-white rounded-lg shadow text-blue-600 hover:bg-blue-50 transition-colors"
-                      title="View"
-                    >
-                      <Eye className="w-4 h-4" />
-                    </button>
-                    <button
-                      onClick={() => handleEdit(item)}
-                      className="p-2 bg-white rounded-lg shadow text-green-600 hover:bg-green-50 transition-colors"
-                      title="Edit"
-                    >
-                      <Edit2 className="w-4 h-4" />
-                    </button>
-                    <button
-                      onClick={() => handleDelete(item._id)}
-                      className="p-2 bg-white rounded-lg shadow text-red-600 hover:bg-red-50 transition-colors"
-                      title="Delete"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
-                  </div>
+        /* Modern Grid View */
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {currentItems.map((item) => (
+            <div
+              key={item._id}
+              className="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-all duration-300 flex flex-col group"
+            >
+              <div className="relative h-48 bg-gray-100 overflow-hidden">
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  onError={handleImageError}
+                />
+                <div className="absolute top-3 left-3">
+                  <span className={`px-3 py-1 rounded-full text-xs font-semibold capitalize border ${getCategoryColor(item.category)} shadow-sm`}>
+                    {item.category}
+                  </span>
                 </div>
+                <div className="absolute top-3 right-3 flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <button
+                    onClick={() => setSelectedItem(item)}
+                    className="p-2 bg-white/95 backdrop-blur-sm rounded-lg text-blue-600 hover:bg-white shadow transition-all"
+                    title="View full story"
+                  >
+                    <Eye className="w-4 h-4" />
+                  </button>
+                  <button
+                    onClick={() => handleEdit(item)}
+                    className="p-2 bg-white/95 backdrop-blur-sm rounded-lg text-blue-600 hover:bg-white shadow transition-all"
+                    title="Edit"
+                  >
+                    <Edit2 className="w-4 h-4" />
+                  </button>
+                  <button
+                    onClick={() => handleDelete(item._id)}
+                    className="p-2 bg-white/95 backdrop-blur-sm rounded-lg text-red-500 hover:bg-white shadow transition-all"
+                    title="Delete"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
 
-                {/* Content */}
-                <div className="p-4">
-                  <h4 className="font-semibold text-gray-800 mb-2 line-clamp-2">
+              <div className="p-5 flex-1 flex flex-col justify-between">
+                <div>
+                  <h4 className="font-bold text-gray-900 text-base mb-2 line-clamp-2 leading-snug group-hover:text-blue-600 transition-colors">
                     {item.title}
                   </h4>
-                  <p className="text-gray-600 text-sm mb-3 line-clamp-3">
+                  <p className="text-gray-500 text-sm line-clamp-3 mb-4 leading-relaxed">
                     {truncateText(item.content, 120)}
                   </p>
-                  <div className="flex items-center justify-between text-xs text-gray-400">
-                    <span className="flex items-center">
-                      <Calendar className="w-3 h-3 mr-1" />
-                      {formatDate(item.date)}
-                    </span>
-                    <span className="flex items-center">
-                      <Globe className="w-3 h-3 mr-1" />
-                      {item.source}
-                    </span>
-                  </div>
+                </div>
+
+                <div className="flex items-center justify-between pt-3 border-t border-gray-100 text-xs font-medium text-gray-400">
+                  <span className="flex items-center gap-1.5">
+                    <Calendar className="w-3.5 h-3.5 text-gray-400" />
+                    {formatDate(item.date)}
+                  </span>
+                  <span className="flex items-center gap-1 text-gray-500">
+                    <Globe className="w-3.5 h-3.5" />
+                    {item.source}
+                  </span>
                 </div>
               </div>
-            ))}
-          </div>
-
-          {/* Pagination */}
-          {totalPages > 1 && (
-            <div className="flex items-center justify-between mt-6 bg-white rounded-xl shadow-sm p-4 border border-gray-100">
-              <div className="text-sm text-gray-600">
-                Showing {indexOfFirstItem + 1} to {Math.min(indexOfLastItem, filteredNews.length)} of {filteredNews.length} articles
-              </div>
-              <div className="flex items-center space-x-2">
-                <button
-                  onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
-                  disabled={currentPage === 1}
-                  className="p-2 rounded-lg border border-gray-300 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                </button>
-                {Array.from({ length: totalPages }, (_, i) => i + 1)
-                  .filter(page => page === 1 || page === totalPages || Math.abs(page - currentPage) <= 1)
-                  .map((page, index, array) => {
-                    const showEllipsis = index > 0 && page - array[index - 1] > 1;
-                    return (
-                      <React.Fragment key={page}>
-                        {showEllipsis && <span className="px-2 text-gray-400">...</span>}
-                        <button
-                          onClick={() => setCurrentPage(page)}
-                          className={`w-10 h-10 rounded-lg text-sm font-medium transition-colors ${
-                            currentPage === page
-                              ? 'bg-blue-600 text-white'
-                              : 'border border-gray-300 hover:bg-gray-50 text-gray-600'
-                          }`}
-                        >
-                          {page}
-                        </button>
-                      </React.Fragment>
-                    );
-                  })}
-                <button
-                  onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
-                  disabled={currentPage === totalPages}
-                  className="p-2 rounded-lg border border-gray-300 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-                >
-                  <ChevronRight className="w-4 h-4" />
-                </button>
-              </div>
             </div>
-          )}
-        </>
+          ))}
+        </div>
       ) : (
-        /* List View */
-        <>
-          <div className="space-y-4">
-            {currentItems.map((item) => (
-              <div
-                key={item._id}
-                className="bg-white rounded-xl shadow-sm p-5 hover:shadow-md transition-all duration-300 border border-gray-100"
-              >
-                <div className="flex items-start space-x-4">
-                  <div className="flex-shrink-0 w-24 h-24 rounded-lg overflow-hidden bg-gray-100">
-                    <img
-                      src={item.image}
-                      alt={item.title}
-                      className="w-full h-full object-cover"
-                      onError={handleImageError}
-                    />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center justify-between mb-1">
-                      <h4 className="font-semibold text-gray-800 truncate">{item.title}</h4>
-                      <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium ${getCategoryColor(item.category)}`}>
-                        {getCategoryIcon(item.category)}
-                        <span className="ml-1 capitalize">{item.category}</span>
-                      </span>
-                    </div>
-                    <p className="text-gray-600 text-sm mb-2 line-clamp-2">
-                      {item.content}
-                    </p>
-                    <div className="flex items-center space-x-4 text-xs text-gray-400">
-                      <span className="flex items-center">
-                        <Calendar className="w-3 h-3 mr-1" />
-                        {formatDate(item.date)}
-                      </span>
-                      <span className="flex items-center">
-                        <Globe className="w-3 h-3 mr-1" />
-                        {item.source}
-                      </span>
-                    </div>
-                  </div>
-                  <div className="flex space-x-1 flex-shrink-0">
-                    <button
-                      onClick={() => setSelectedItem(item)}
-                      className="p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
-                      title="View"
-                    >
-                      <Eye className="w-4 h-4" />
-                    </button>
-                    <button
-                      onClick={() => handleEdit(item)}
-                      className="p-2 text-green-600 hover:bg-green-50 rounded-lg transition-colors"
-                      title="Edit"
-                    >
-                      <Edit2 className="w-4 h-4" />
-                    </button>
-                    <button
-                      onClick={() => handleDelete(item._id)}
-                      className="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors"
-                      title="Delete"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
-                  </div>
+        /* Modern List View */
+        <div className="space-y-4">
+          {currentItems.map((item) => (
+            <div
+              key={item._id}
+              className="bg-white rounded-2xl shadow-sm p-4 border border-gray-200 hover:shadow-md transition-all flex flex-col sm:flex-row items-center gap-4"
+            >
+              <div className="w-full sm:w-32 h-24 rounded-xl overflow-hidden bg-gray-100 flex-shrink-0">
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  className="w-full h-full object-cover"
+                  onError={handleImageError}
+                />
+              </div>
+              <div className="flex-1 min-w-0">
+                <div className="flex items-center gap-2 mb-1">
+                  <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold capitalize border ${getCategoryColor(item.category)}`}>
+                    {item.category}
+                  </span>
+                  <span className="text-xs text-gray-400 flex items-center gap-1">
+                    <Calendar className="w-3 h-3" />
+                    {formatDate(item.date)}
+                  </span>
                 </div>
+                <h4 className="font-bold text-gray-900 text-base truncate mb-1">{item.title}</h4>
+                <p className="text-gray-500 text-sm line-clamp-1">{item.content}</p>
               </div>
-            ))}
-          </div>
-
-          {/* Pagination */}
-          {totalPages > 1 && (
-            <div className="flex items-center justify-between mt-6 bg-white rounded-xl shadow-sm p-4 border border-gray-100">
-              <div className="text-sm text-gray-600">
-                Showing {indexOfFirstItem + 1} to {Math.min(indexOfLastItem, filteredNews.length)} of {filteredNews.length} articles
-              </div>
-              <div className="flex items-center space-x-2">
+              <div className="flex items-center gap-1 flex-shrink-0">
                 <button
-                  onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
-                  disabled={currentPage === 1}
-                  className="p-2 rounded-lg border border-gray-300 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                  onClick={() => setSelectedItem(item)}
+                  className="p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
+                  title="View"
                 >
-                  <ChevronLeft className="w-4 h-4" />
+                  <Eye className="w-4 h-4" />
                 </button>
-                {Array.from({ length: totalPages }, (_, i) => i + 1)
-                  .filter(page => page === 1 || page === totalPages || Math.abs(page - currentPage) <= 1)
-                  .map((page, index, array) => {
-                    const showEllipsis = index > 0 && page - array[index - 1] > 1;
-                    return (
-                      <React.Fragment key={page}>
-                        {showEllipsis && <span className="px-2 text-gray-400">...</span>}
-                        <button
-                          onClick={() => setCurrentPage(page)}
-                          className={`w-10 h-10 rounded-lg text-sm font-medium transition-colors ${
-                            currentPage === page
-                              ? 'bg-blue-600 text-white'
-                              : 'border border-gray-300 hover:bg-gray-50 text-gray-600'
-                          }`}
-                        >
-                          {page}
-                        </button>
-                      </React.Fragment>
-                    );
-                  })}
                 <button
-                  onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
-                  disabled={currentPage === totalPages}
-                  className="p-2 rounded-lg border border-gray-300 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                  onClick={() => handleEdit(item)}
+                  className="p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
+                  title="Edit"
                 >
-                  <ChevronRight className="w-4 h-4" />
+                  <Edit2 className="w-4 h-4" />
+                </button>
+                <button
+                  onClick={() => handleDelete(item._id)}
+                  className="p-2 text-red-500 hover:bg-red-50 rounded-lg transition-colors"
+                  title="Delete"
+                >
+                  <Trash2 className="w-4 h-4" />
                 </button>
               </div>
             </div>
-          )}
-        </>
+          ))}
+        </div>
+      )}
+
+      {/* Pagination */}
+      {totalPages > 1 && (
+        <div className="flex items-center justify-between mt-6 bg-white rounded-2xl shadow-sm p-4 border border-gray-200">
+          <div className="text-sm text-gray-500">
+            Showing <span className="font-semibold text-gray-900">{indexOfFirstItem + 1}</span> to{" "}
+            <span className="font-semibold text-gray-900">{Math.min(indexOfLastItem, filteredNews.length)}</span> of{" "}
+            <span className="font-semibold text-gray-900">{filteredNews.length}</span> articles
+          </div>
+          <div className="flex items-center space-x-2">
+            <button
+              onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
+              disabled={currentPage === 1}
+              className="p-2 rounded-xl border border-gray-300 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+              <button
+                key={page}
+                onClick={() => setCurrentPage(page)}
+                className={`w-9 h-9 rounded-xl text-sm font-semibold transition-all ${
+                  currentPage === page
+                    ? 'bg-blue-600 text-white shadow-sm'
+                    : 'border border-gray-200 hover:bg-gray-50 text-gray-700'
+                }`}
+              >
+                {page}
+              </button>
+            ))}
+            <button
+              onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
+              disabled={currentPage === totalPages}
+              className="p-2 rounded-xl border border-gray-300 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
       )}
 
       {/* Detail Modal */}
       {selectedItem && (
         <div
-          className="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 p-4"
+          className="fixed inset-0 bg-gray-900/60 backdrop-blur-sm flex items-center justify-center z-50 p-4"
           onClick={() => setSelectedItem(null)}
         >
           <div
-            className="relative max-w-3xl w-full bg-white rounded-xl overflow-hidden max-h-[90vh] overflow-y-auto"
+            className="relative max-w-2xl w-full bg-white rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] overflow-y-auto animate-in fade-in zoom-in-95 duration-150"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Header Image */}
             <div className="relative h-64 bg-gray-100">
               <img
                 src={selectedItem.image}
@@ -885,73 +720,57 @@ const NewsManager = () => {
                 className="w-full h-full object-cover"
                 onError={handleImageError}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent"></div>
+              <div className="absolute inset-0 bg-gradient-to-t from-gray-950/80 via-transparent to-transparent" />
               <button
                 onClick={() => setSelectedItem(null)}
-                className="absolute top-4 right-4 bg-white rounded-full p-2 shadow-lg hover:bg-gray-100 transition-colors"
+                className="absolute top-4 right-4 bg-white/80 hover:bg-white backdrop-blur-sm text-gray-800 rounded-full p-2 transition-colors shadow"
               >
                 <X className="w-5 h-5" />
               </button>
-              <div className="absolute bottom-4 left-4">
-                <span className={`inline-flex items-center px-3 py-1 rounded-full text-sm font-medium text-white ${getCategoryBadgeColor(selectedItem.category)}`}>
-                  {getCategoryIcon(selectedItem.category)}
-                  <span className="ml-2 capitalize">{selectedItem.category}</span>
-                </span>
-              </div>
-            </div>
-
-            {/* Content */}
-            <div className="p-6">
-              <h2 className="text-2xl font-bold text-gray-800 mb-4">
-                {selectedItem.title}
-              </h2>
-              
-              <div className="flex flex-wrap gap-4 text-sm text-gray-500 mb-6 pb-4 border-b">
-                <span className="flex items-center">
-                  <Calendar className="w-4 h-4 mr-1" />
-                  {formatDate(selectedItem.date)}
-                </span>
-                <span className="flex items-center">
-                  <Globe className="w-4 h-4 mr-1" />
-                  Source: {selectedItem.source}
-                </span>
-                <span className="flex items-center">
-                  <Tag className="w-4 h-4 mr-1" />
+              <div className="absolute bottom-4 left-4 right-4">
+                <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold text-white bg-blue-600 capitalize shadow-sm mb-2">
                   {selectedItem.category}
                 </span>
+                <h3 className="text-xl font-bold text-white line-clamp-2 leading-tight">
+                  {selectedItem.title}
+                </h3>
               </div>
-
-              <div className="prose max-w-none">
-                <p className="text-gray-700 leading-relaxed whitespace-pre-wrap">
-                  {selectedItem.content}
-                </p>
-              </div>
-
-              {selectedItem.createdAt && (
-                <p className="text-xs text-gray-400 mt-6 pt-4 border-t">
-                  Created: {new Date(selectedItem.createdAt).toLocaleString()}
-                  {selectedItem.updatedAt && ` • Updated: ${new Date(selectedItem.updatedAt).toLocaleString()}`}
-                </p>
-              )}
             </div>
 
-            {/* Footer */}
-            <div className="p-4 border-t bg-gray-50 flex justify-between">
-              <span className="text-sm text-gray-500">ID: {selectedItem._id}</span>
-              <div className="flex space-x-2">
+            <div className="p-6">
+              <div className="flex flex-wrap gap-4 text-xs font-medium text-gray-500 pb-4 mb-4 border-b border-gray-100">
+                <span className="flex items-center gap-1.5">
+                  <Calendar className="w-4 h-4 text-blue-600" />
+                  {formatDate(selectedItem.date)}
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <Globe className="w-4 h-4 text-blue-600" />
+                  Source: {selectedItem.source}
+                </span>
+              </div>
+
+              <p className="text-gray-700 leading-relaxed text-sm whitespace-pre-wrap">
+                {selectedItem.content}
+              </p>
+            </div>
+
+            <div className="p-4 border-t border-gray-100 bg-gray-50/70 flex justify-between items-center">
+              <span className="text-xs text-gray-400">ID: {selectedItem._id}</span>
+              <div className="flex gap-2">
                 <button
                   onClick={() => {
+                    const item = selectedItem;
                     setSelectedItem(null);
-                    handleEdit(selectedItem);
+                    handleEdit(item);
                   }}
-                  className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+                  className="px-4 py-2 bg-blue-600 text-white rounded-xl text-sm font-semibold hover:bg-blue-700 transition-colors flex items-center gap-1.5"
                 >
-                  <Edit2 className="w-4 h-4 inline mr-1" />
-                  Edit
+                  <Edit2 className="w-3.5 h-3.5" />
+                  <span>Edit</span>
                 </button>
                 <button
                   onClick={() => setSelectedItem(null)}
-                  className="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors"
+                  className="px-4 py-2 bg-gray-200 text-gray-700 rounded-xl text-sm font-medium hover:bg-gray-300 transition-colors"
                 >
                   Close
                 </button>
@@ -959,18 +778,6 @@ const NewsManager = () => {
             </div>
           </div>
         </div>
-      )}
-
-      {/* Debug info */}
-      {import.meta.env.DEV && (
-        <details className="mt-6">
-          <summary className="text-xs text-gray-400 cursor-pointer">
-            Debug: News Data
-          </summary>
-          <pre className="text-xs bg-gray-100 p-2 rounded mt-1 overflow-auto max-h-96">
-            {JSON.stringify({ total: news.length, statsData, currentItems: currentItems.slice(0, 2) }, null, 2)}
-          </pre>
-        </details>
       )}
     </div>
   );
