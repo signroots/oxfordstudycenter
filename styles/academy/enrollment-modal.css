@@ -93,6 +93,17 @@
   margin-top: 2px;
 }
 
+.academy-enquiry-error {
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid #dc7777;
+  border-radius: 8px;
+  background: #fff1f1;
+  color: #8b1e1e;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
 .academy-modal--enquiry .academy-form-row {
   gap: 12px;
 }

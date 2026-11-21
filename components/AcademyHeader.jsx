@@ -44,6 +44,7 @@ export default function AcademyHeader() {
   const [enquiryModalOpen, setEnquiryModalOpen] = useState(false);
   const [enquiryForm, setEnquiryForm] = useState(initialEnquiryForm);
   const [enquirySubmitting, setEnquirySubmitting] = useState(false);
+  const [enquiryError, setEnquiryError] = useState("");
   const [enquirySubmitted, setEnquirySubmitted] = useState(false);
   const [enquiryDropdownOpen, setEnquiryDropdownOpen] = useState(false);
   const coursesDropdownRef = useRef(null);
@@ -121,6 +122,7 @@ export default function AcademyHeader() {
   const openEnquiryModal = () => setEnquiryModalOpen(true);
   const closeEnquiryModal = () => {
     setEnquiryModalOpen(false);
+    setEnquiryError("");
     if (enquirySubmitted) {
       setEnquiryForm(initialEnquiryForm);
       setEnquirySubmitted(false);
@@ -130,11 +132,12 @@ export default function AcademyHeader() {
   const handleEnquiryInputChange = (e) => {
     const { name, value } = e.target;
     setEnquiryForm((prev) => ({ ...prev, [name]: value }));
+    setEnquiryError("");
   };
 
   const validateEnquiryForm = () => {
     if (enquiryForm.description.length < 10) {
-      alert("Message must be at least 10 characters long.");
+      setEnquiryError("Message must be at least 10 characters long.");
       return false;
     }
     return true;
@@ -142,6 +145,7 @@ export default function AcademyHeader() {
 
   const handleEnquirySubmit = async (e) => {
     e.preventDefault();
+    setEnquiryError("");
     if (!validateEnquiryForm()) return;
     setEnquirySubmitting(true);
     try {
@@ -189,7 +193,7 @@ export default function AcademyHeader() {
       }, 2000);
     } catch (err) {
       console.error("Enquiry submit error:", err);
-      alert("Failed to send message. Please try again later.");
+      setEnquiryError("Failed to send message. Please try again later.");
     } finally {
       setEnquirySubmitting(false);
     }
@@ -495,6 +499,11 @@ export default function AcademyHeader() {
                       rows="3"
                     />
                   </div>
+                  {enquiryError && (
+                    <p className="academy-enquiry-error" role="alert">
+                      {enquiryError}
+                    </p>
+                  )}
                   <button
                     type="submit"
                     disabled={enquirySubmitting}

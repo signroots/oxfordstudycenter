@@ -4,7 +4,7 @@
 const API_BASE_URL = (
   import.meta.env.VITE_APP_API_BASE_URL_AWS ||
   import.meta.env.VITE_APP_API_BASE_URL ||
-  "https://api.oxfordstudycenter.com/api"
+  " http://localhost:5000/api"
 ).replace(/\/+$/, "");
 
 export const API_ENDPOINTS = {
