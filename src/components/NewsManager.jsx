@@ -7,7 +7,7 @@ import {
 } from "lucide-react";
 import { newsService } from "../services/news.service";
 
-const NewsManager = () => {
+const NewsManager = ({ confirmDelete }) => {
   const [news, setNews] = useState([]);
   const [editingId, setEditingId] = useState(null);
   const [isCreating, setIsCreating] = useState(false);
@@ -188,7 +188,7 @@ const NewsManager = () => {
   };
 
   const handleDelete = async (id) => {
-    if (!window.confirm("Are you sure you want to delete this article?")) {
+    if (!(await confirmDelete("Are you sure you want to delete this article?"))) {
       return;
     }
 

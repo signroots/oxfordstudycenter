@@ -3,7 +3,7 @@ import React, { useState, useEffect } from "react";
 import { Plus, Edit2, Trash2, Save, X, Upload, Loader, Calendar, MapPin, Clock, Search, Filter, ChevronLeft, ChevronRight } from "lucide-react";
 import { eventsService } from "../services/events.service";
 
-const EventsManager = () => {
+const EventsManager = ({ confirmDelete }) => {
   const [events, setEvents] = useState([]);
   const [editingId, setEditingId] = useState(null);
   const [isCreating, setIsCreating] = useState(false);
@@ -183,7 +183,7 @@ const EventsManager = () => {
   };
 
   const handleDelete = async (id) => {
-    if (!window.confirm("Are you sure you want to delete this event?")) return;
+    if (!(await confirmDelete("Are you sure you want to delete this event?"))) return;
     try {
       setError(null);
       await eventsService.deleteEvent(id);

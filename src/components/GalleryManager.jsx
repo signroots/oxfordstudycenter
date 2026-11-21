@@ -3,7 +3,7 @@ import React, { useState, useEffect } from "react";
 import { Plus, Edit2, Trash2, Save, X, Upload, Loader, Image, ZoomIn, Search } from "lucide-react";
 import { galleryService } from "../services/gallery.service";
 
-const GalleryManager = () => {
+const GalleryManager = ({ confirmDelete }) => {
   const [gallery, setGallery] = useState([]);
   const [editingId, setEditingId] = useState(null);
   const [isCreating, setIsCreating] = useState(false);
@@ -120,7 +120,7 @@ const GalleryManager = () => {
   };
 
   const handleDelete = async (id) => {
-    if (!window.confirm("Are you sure you want to delete this gallery item?")) return;
+    if (!(await confirmDelete("Are you sure you want to delete this gallery item?"))) return;
     try {
       setError(null);
       await galleryService.deleteGallery(id);

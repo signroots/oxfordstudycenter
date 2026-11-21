@@ -3,7 +3,7 @@ import React, { useState, useEffect } from "react";
 import { Plus, Edit2, Trash2, Save, X, Upload, Loader, Image } from "lucide-react";
 import { heroService } from "../services/hero.service";
 
-const HeroManager = () => {
+const HeroManager = ({ confirmDelete }) => {
   const [heroes, setHeroes] = useState([]);
   const [editingId, setEditingId] = useState(null);
   const [isCreating, setIsCreating] = useState(false);
@@ -130,7 +130,7 @@ const HeroManager = () => {
   };
 
   const handleDelete = async (id) => {
-    if (!window.confirm("Are you sure you want to delete this hero?")) {
+    if (!(await confirmDelete("Are you sure you want to delete this hero?"))) {
       return;
     }
 

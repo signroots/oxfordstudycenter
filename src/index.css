@@ -47,3 +47,39 @@
   --color-gray-900: #10243B;
   --color-gray-950: #0A1726;
 }
+
+/* Keep the dashboard's existing utility classes readable in dark mode. */
+:root[data-theme="dark"] .theme-content {
+  color-scheme: dark;
+  --color-gray-50: #101827;
+  --color-gray-100: #1e293b;
+  --color-gray-200: #334155;
+  --color-gray-300: #475569;
+  --color-gray-400: #94a3b8;
+  --color-gray-500: #aebcd0;
+  --color-gray-600: #c1cddd;
+  --color-gray-700: #d2dce8;
+  --color-gray-800: #e5edf6;
+  --color-gray-900: #f1f5f9;
+  --color-gray-950: #f8fafc;
+}
+
+:root[data-theme="dark"] .theme-content.bg-white,
+:root[data-theme="dark"] .theme-content .bg-white {
+  background-color: #1e293b;
+}
+
+:root[data-theme="dark"] .theme-content :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea) {
+  background-color: #172334;
+  color: #e5edf6;
+}
+
+:root[data-theme="dark"] .theme-content :is(.bg-blue-50, .bg-blue-100) { background-color: #17324e; }
+:root[data-theme="dark"] .theme-content :is(.text-blue-600, .text-blue-700, .text-blue-800, .text-blue-900) { color: #85c2f9; }
+:root[data-theme="dark"] .theme-content :is(.bg-red-50, .bg-red-100) { background-color: #48232c; }
+:root[data-theme="dark"] .theme-content :is(.text-red-600, .text-red-700, .text-red-800) { color: #fca5a5; }
+:root[data-theme="dark"] .theme-content :is(.bg-green-50, .bg-green-100) { background-color: #173b32; }
+:root[data-theme="dark"] .theme-content :is(.text-green-600, .text-green-700, .text-green-800) { color: #86efac; }
+:root[data-theme="dark"] .theme-content :is(.bg-yellow-50, .bg-yellow-100) { background-color: #493b1c; }
+:root[data-theme="dark"] .theme-content :is(.text-yellow-600, .text-yellow-700, .text-yellow-800) { color: #fde68a; }
+:root[data-theme="dark"] .theme-content .bg-gray-900 { background-color: #0a1726; }

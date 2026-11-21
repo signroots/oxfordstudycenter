@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import { coursesService } from "../services/courses.service";
 
-const CoursesManager = () => {
+const CoursesManager = ({ confirmDelete }) => {
   const [courses, setCourses] = useState([]);
   const [categories, setCategories] = useState([]);
   const [editingId, setEditingId] = useState(null);
@@ -248,7 +248,7 @@ const CoursesManager = () => {
   };
 
   const handleDelete = async (id) => {
-    if (!window.confirm("Are you sure you want to delete this course?")) {
+    if (!(await confirmDelete("Are you sure you want to delete this course?"))) {
       return;
     }
 

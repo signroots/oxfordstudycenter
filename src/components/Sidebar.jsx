@@ -2,7 +2,6 @@
 import React, { useState } from 'react';
 import {
   LayoutDashboard,
-  Image,
   BookOpen,
   GalleryHorizontal,
   CalendarDays,
@@ -16,11 +15,12 @@ import {
   ChevronRight,
   ShieldCheck,
   ExternalLink,
+  Moon,
+  Sun,
 } from 'lucide-react';
 
 const menuItems = [
   { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
-  { id: 'hero', label: 'Hero Section', icon: Image },
   { id: 'courses', label: 'Courses', icon: BookOpen },
   { id: 'gallery', label: 'Gallery', icon: GalleryHorizontal },
   { id: 'events', label: 'Events', icon: CalendarDays },
@@ -31,7 +31,7 @@ const menuItems = [
   { id: 'contacts', label: 'Reviews', icon: MessageSquare },
 ];
 
-const Sidebar = ({ activeSection, setActiveSection, user, onLogout }) => {
+const Sidebar = ({ activeSection, setActiveSection, user, onLogout, darkTheme, onToggleTheme }) => {
   const [isCollapsed, setIsCollapsed] = useState(false);
 
   const handleVerificationClick = () => {
@@ -123,6 +123,16 @@ const Sidebar = ({ activeSection, setActiveSection, user, onLogout }) => {
 
       {/* User + Logout */}
       <div className="border-t border-white/10 p-3 space-y-2">
+        <button
+          type="button"
+          onClick={onToggleTheme}
+          aria-label={darkTheme ? 'Switch to light theme' : 'Switch to dark theme'}
+          title={darkTheme ? 'Switch to light theme' : 'Switch to dark theme'}
+          className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-blue-200 hover:bg-white/10 transition-colors ${isCollapsed ? 'justify-center' : ''}`}
+        >
+          {darkTheme ? <Sun className="w-5 h-5 flex-shrink-0" /> : <Moon className="w-5 h-5 flex-shrink-0" />}
+          {!isCollapsed && <span className="font-medium text-sm">{darkTheme ? 'Light theme' : 'Dark theme'}</span>}
+        </button>
         {!isCollapsed && (
           <div className="flex items-center gap-3 px-2 py-2">
             <div className="w-9 h-9 bg-blue-600 rounded-full flex items-center justify-center flex-shrink-0 shadow">
