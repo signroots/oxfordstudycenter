@@ -98,7 +98,7 @@
 //         user={user}
 //         onLogout={handleLogout}
 //       />
-//       <main className="flex-1 overflow-y-auto p-8">{renderSection()}</main>
+//       <main className="flex-1 overflow-y-auto bg-gray-50 p-6 md:p-8">{renderSection()}</main>
 //     </div>
 //   );
 // };
@@ -108,7 +108,7 @@
 
 
 // App.jsx
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { BrowserRouter as Router, Routes, Route, Navigate, useNavigate, useLocation } from "react-router-dom";
 import Login from "./components/Login";
 import Sidebar from "./components/Sidebar";
@@ -122,6 +122,7 @@ import NewsManager from "./components/NewsManager";
 import DemoManager from './components/DemoManager';
 import EnrollManager from './components/EnrollManager';
 import InstructorManager from './components/InstructorManager';
+import ConfirmDialog from './components/ConfirmDialog';
 import { authService } from "./services/auth.service";
 
 // Protected Route Component
@@ -133,10 +134,31 @@ const ProtectedRoute = ({ children, isAuthenticated }) => {
 };
 
 // Main Layout Component (with Sidebar)
-const MainLayout = ({ user, onLogout }) => {
+const MainLayout = ({ user, onLogout, darkTheme, onToggleTheme }) => {
   const [activeSection, setActiveSection] = useState("dashboard");
+  const [confirmMessage, setConfirmMessage] = useState(null);
+  const confirmResolver = useRef(null);
   const navigate = useNavigate();
   const location = useLocation();
+
+  useEffect(() => () => {
+    confirmResolver.current?.(false);
+  }, []);
+
+  const confirmDelete = (message) => new Promise((resolve) => {
+    if (confirmResolver.current) {
+      resolve(false);
+      return;
+    }
+    confirmResolver.current = resolve;
+    setConfirmMessage(message);
+  });
+
+  const handleConfirmDecision = (confirmed) => {
+    confirmResolver.current?.(confirmed);
+    confirmResolver.current = null;
+    setConfirmMessage(null);
+  };
 
   // Update active section based on URL
   useEffect(() => {
@@ -156,23 +178,23 @@ const MainLayout = ({ user, onLogout }) => {
       case "dashboard":
         return <Dashboard />;
       case "hero":
-        return <HeroManager />;
+        return <HeroManager confirmDelete={confirmDelete} />;
       case "courses":
-        return <CoursesManager />;
+        return <CoursesManager confirmDelete={confirmDelete} />;
       case "gallery":
-        return <GalleryManager />;
+        return <GalleryManager confirmDelete={confirmDelete} />;
       case "events":
-        return <EventsManager />;
+        return <EventsManager confirmDelete={confirmDelete} />;
       case "contacts":
         return <ContactsManager />;
       case "news":
-        return <NewsManager />;
+        return <NewsManager confirmDelete={confirmDelete} />;
       case "demos":
         return <DemoManager />;
       case "enrolls":
         return <EnrollManager />;
       case "instructors":
-        return <InstructorManager />;
+        return <InstructorManager confirmDelete={confirmDelete} />;
       default:
         return <Dashboard />;
     }
@@ -185,10 +207,13 @@ const MainLayout = ({ user, onLogout }) => {
         setActiveSection={handleNavigation}
         user={user}
         onLogout={onLogout}
+        darkTheme={darkTheme}
+        onToggleTheme={onToggleTheme}
       />
-      <main className="flex-1 overflow-y-auto p-8">
+      <main className="theme-content flex-1 overflow-y-auto bg-gray-50 p-6 md:p-8">
         {renderSection()}
       </main>
+      {confirmMessage && <ConfirmDialog message={confirmMessage} onDecision={handleConfirmDecision} />}
     </div>
   );
 };
@@ -197,6 +222,23 @@ const App = () => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [user, setUser] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [darkTheme, setDarkTheme] = useState(() => {
+    try {
+      const saved = localStorage.getItem("admin-theme");
+      return saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+    } catch {
+      return false;
+    }
+  });
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = darkTheme ? "dark" : "light";
+    try {
+      localStorage.setItem("admin-theme", darkTheme ? "dark" : "light");
+    } catch {
+      // The theme still works for this session if storage is unavailable.
+    }
+  }, [darkTheme]);
 
   useEffect(() => {
     const checkAuth = () => {
@@ -254,7 +296,7 @@ const App = () => {
           path="/*"
           element={
             <ProtectedRoute isAuthenticated={isAuthenticated}>
-              <MainLayout user={user} onLogout={handleLogout} />
+              <MainLayout user={user} onLogout={handleLogout} darkTheme={darkTheme} onToggleTheme={() => setDarkTheme((current) => !current)} />
             </ProtectedRoute>
           }
         />

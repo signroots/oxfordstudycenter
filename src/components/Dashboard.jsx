@@ -111,13 +111,14 @@ const Dashboard = () => {
 
   const stats = dashboardData
     ? [
-        { label: "Enrollments", value: dashboardData.enrollments.length, icon: GraduationCap, color: "from-blue-500 to-blue-600" },
+        { label: "Enrollments", value: dashboardData.enrollments.length, icon: GraduationCap, color: "from-blue-600 to-blue-700" },
         { label: "Courses", value: dashboardData.courses.length, icon: BookOpen, color: "from-green-500 to-green-600" },
-        { label: "Hero Items", value: dashboardData.heroes.length, icon: Image, color: "from-indigo-500 to-indigo-600" },
-        { label: "Gallery Images", value: dashboardData.gallery.length, icon: GalleryHorizontal, color: "from-purple-500 to-purple-600" },
+        { label: "Hero Items", value: dashboardData.heroes.length, icon: Image, color: "from-blue-900 to-blue-800" },
+        { label: "Gallery Images", value: dashboardData.gallery.length, icon: GalleryHorizontal, color: "from-blue-400 to-blue-500" },
         { label: "Events", value: dashboardData.events.length, icon: CalendarDays, color: "from-orange-500 to-orange-600" },
       ]
     : [];
+
   const maxEnrollmentCount = Math.max(
     1,
     ...(dashboardData?.enrollmentMonths.map((month) => month.count) || []),
@@ -127,17 +128,18 @@ const Dashboard = () => {
     return (
       <div className="flex h-64 items-center justify-center">
         <Loader className="h-8 w-8 animate-spin text-blue-600" />
-        <span className="ml-2 text-gray-600">Loading dashboard...</span>
+        <span className="ml-2 text-gray-500">Loading dashboard...</span>
       </div>
     );
   }
 
   return (
-    <div>
-      <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+    <div className="min-h-full bg-gray-50">
+      {/* Page Header Banner */}
+      <div className="mb-8 flex flex-wrap items-center justify-between gap-4 rounded-xl bg-gradient-to-r from-blue-900 to-blue-700 px-6 py-5">
         <div>
-          <h2 className="text-3xl font-bold text-gray-800">Dashboard Overview</h2>
-          <p className="mt-1 text-gray-500">A live overview of your Oxford Admin data.</p>
+          <h2 className="text-2xl font-bold text-white">Dashboard Overview</h2>
+          <p className="mt-1 text-sm text-blue-200">A live overview of your OWEOC Admin data.</p>
         </div>
         <button
           onClick={() => {
@@ -146,7 +148,7 @@ const Dashboard = () => {
             setRefreshKey((key) => key + 1);
           }}
           disabled={loading}
-          className="flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2 text-gray-600 transition-colors hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-60"
+          className="flex items-center gap-2 rounded-lg border border-white/30 bg-white/10 px-4 py-2 text-sm font-medium text-white backdrop-blur-sm transition-colors hover:bg-white/20 disabled:cursor-not-allowed disabled:opacity-60"
         >
           <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
           Refresh
@@ -171,20 +173,21 @@ const Dashboard = () => {
 
       {dashboardData && (
         <>
+          {/* KPI Stats Cards */}
           <div className="mb-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5">
             {stats.map((stat) => {
               const Icon = stat.icon;
               return (
                 <div
                   key={stat.label}
-                  className="rounded-xl bg-white p-6 shadow-sm transition-shadow hover:shadow-md"
+                  className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md"
                 >
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="text-sm font-medium text-gray-500">{stat.label}</p>
-                      <p className="mt-2 text-3xl font-bold text-gray-800">{stat.value}</p>
+                      <p className="mt-2 text-3xl font-bold text-blue-900">{stat.value}</p>
                     </div>
-                    <div className={`rounded-lg bg-gradient-to-r ${stat.color} p-3`}>
+                    <div className={`rounded-xl bg-gradient-to-br ${stat.color} p-3 shadow-sm`}>
                       <Icon className="h-6 w-6 text-white" />
                     </div>
                   </div>
@@ -194,7 +197,8 @@ const Dashboard = () => {
           </div>
 
           <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
-            <section className="rounded-xl bg-white p-6 shadow-sm">
+            {/* Enrollment Trend Chart */}
+            <section className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
               <div className="mb-6 flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <TrendingUp className="h-5 w-5 text-blue-600" />
@@ -211,7 +215,7 @@ const Dashboard = () => {
                   <div key={`${month.year}-${month.label}`} className="flex h-full flex-1 flex-col items-center justify-end">
                     <span className="mb-2 text-sm font-semibold text-gray-700">{month.count}</span>
                     <div
-                      className="w-full max-w-14 rounded-t-lg bg-gradient-to-t from-blue-600 to-cyan-400 transition-all"
+                      className="w-full max-w-14 rounded-t-lg bg-gradient-to-t from-blue-600 to-blue-400 transition-all"
                       style={{
                         height: `${month.count ? Math.max(8, (month.count / maxEnrollmentCount) * 78) : 2}%`,
                       }}
@@ -226,17 +230,18 @@ const Dashboard = () => {
               </div>
             </section>
 
-            <section className="rounded-xl bg-white p-6 shadow-sm">
+            {/* Recent Enrollments Table */}
+            <section className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
               <div className="mb-4 flex items-center gap-2">
-                <GraduationCap className="h-5 w-5 text-green-600" />
+                <GraduationCap className="h-5 w-5 text-blue-600" />
                 <h3 className="text-lg font-semibold text-gray-800">Recent Enrollments</h3>
               </div>
               {dashboardData.recentEnrollments.length ? (
-                <div className="divide-y divide-gray-100">
-                  {dashboardData.recentEnrollments.map((enrollment) => (
+                <div className="overflow-hidden rounded-xl border border-gray-100">
+                  {dashboardData.recentEnrollments.map((enrollment, idx) => (
                     <div
                       key={enrollment._id || `${enrollment.email}-${enrollment.createdAt}`}
-                      className="flex items-center justify-between gap-4 py-3"
+                      className={`flex items-center justify-between gap-4 px-4 py-3 ${idx % 2 === 0 ? "bg-white" : "bg-gray-50"}`}
                     >
                       <div className="min-w-0">
                         <p className="truncate font-medium text-gray-800">
@@ -246,7 +251,7 @@ const Dashboard = () => {
                           {enrollment.course || "Course unavailable"}
                         </p>
                       </div>
-                      <time className="shrink-0 text-sm text-gray-500">
+                      <time className="shrink-0 text-sm font-medium text-blue-600">
                         {formatDate(enrollment.createdAt)}
                       </time>
                     </div>
