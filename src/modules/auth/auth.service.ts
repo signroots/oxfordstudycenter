@@ -11,6 +11,11 @@ export const registerAdmin =
     password: string
   ) => {
 
+    if (typeof email !== "string" || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) || typeof password !== "string" || password.length < 12) {
+      throw Object.assign(new Error("Provide a valid email and a password of at least 12 characters"), { status: 400 });
+    }
+    email = email.trim().toLowerCase();
+
     const existingAdmin =
       await AdminModel.findOne({
         email,
@@ -31,7 +36,7 @@ export const registerAdmin =
         password: hashedPassword,
       });
 
-    return admin;
+    return { _id: admin._id, email: admin.email };
   };
 
 export const loginAdmin =
@@ -40,15 +45,18 @@ export const loginAdmin =
     password: string
   ) => {
 
+    if (typeof email !== "string" || typeof password !== "string") {
+      throw Object.assign(new Error("Invalid credentials"), { status: 401 });
+    }
+    email = email.trim().toLowerCase();
+
     const admin =
       await AdminModel.findOne({
         email,
       });
 
     if (!admin) {
-      throw new Error(
-        "Invalid credentials"
-      );
+      throw Object.assign(new Error("Invalid credentials"), { status: 401 });
     }
 
     const isMatch =
@@ -58,9 +66,7 @@ export const loginAdmin =
       );
 
     if (!isMatch) {
-      throw new Error(
-        "Invalid credentials"
-      );
+      throw Object.assign(new Error("Invalid credentials"), { status: 401 });
     }
 
     const token =

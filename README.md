@@ -85,6 +85,10 @@ Base URL: `http://localhost:5000`
 | `POST` | `/api/admin/register` | JSON | Register admin (`email`, `password`) |
 | `POST` | `/api/admin/login`    | JSON | Login admin (`email`, `password`)    |
 
+Create the first admin once with `ADMIN_EMAIL` and `ADMIN_PASSWORD` (at least 12 characters) set in your shell, then run `npm run create-first-admin` against the intended `MONGO_URI`. Remove those temporary environment variables afterward. The command refuses to run if an admin already exists. Keep `JWT_SECRET` private and set it to a strong random value on Render.
+
+After logging in, send `Authorization: Bearer <token>` for admin registration, content creation and edits, deletes, and the private contact, demo and enrollment lists. Public content listings and form submissions remain open. Login is limited to 10 attempts per IP per 15 minutes per running instance; a distributed rate-limit store is needed if multiple instances are used.
+
 ### 🖼️ Hero Section (`/api/hero`)
 
 | Method   | Endpoint        | Type      | Description                                  |

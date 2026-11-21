@@ -11,14 +11,36 @@ import newsRoutes from "./modules/news/news.routes";
 import demoRoutes from "./modules/demo/demo.routes";
 import instructorRoutes from "./modules/instructor/instructor.routes";
 import enrollRoutes from "./modules/enroll/enroll.routes";
+import { protectAdmin } from "./middleware/auth.middleware";
+import { rateLimit } from "express-rate-limit";
 
 const app = express();
+if (process.env.RENDER) app.set("trust proxy", 1);
 
 app.use(cors());
 app.use(express.json());
 
 app.get("/health", (_req, res) => {
   res.status(200).json({ status: "ok" });
+});
+
+app.use("/api/admin/login", rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 10,
+  standardHeaders: "draft-7",
+  legacyHeaders: false,
+  message: { success: false, message: "Too many login attempts. Try again later." },
+}));
+
+// Protect management operations before routes process uploads or request data.
+app.use(["/api/hero", "/api/courses", "/api/gallery", "/api/events", "/api/news", "/api/instructors"],
+  (req, res, next) => ["GET", "HEAD", "OPTIONS"].includes(req.method) ? next() : protectAdmin(req, res, next));
+app.use("/api/admin/register", protectAdmin);
+app.use(["/api/demo", "/api/enroll"],
+  (req, res, next) => ["GET", "HEAD", "DELETE"].includes(req.method) ? protectAdmin(req, res, next) : next());
+app.use("/api/contact-management", (req, res, next) => {
+  const isContactList = ["GET", "HEAD"].includes(req.method) && /^\/?$/.test(req.path);
+  return isContactList || req.method === "DELETE" ? protectAdmin(req, res, next) : next();
 });
 
 app.use("/api/admin", adminRoutes);
