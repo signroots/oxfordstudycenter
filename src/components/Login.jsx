@@ -212,21 +212,14 @@ const Login = ({ onLogin }) => {
               )}
             </div>
 
-            {/* Remember me & Forgot password */}
-            <div className="flex items-center justify-between">
-              <label className="flex items-center cursor-pointer gap-2 text-sm text-gray-600">
-                <input
-                  type="checkbox"
-                  className="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-600"
-                />
-                Remember me
-              </label>
-              <button
-                type="button"
+            {/* Password reset request */}
+            <div className="flex justify-end">
+              <a
+                href={`mailto:sanurajk55@gmail.com?subject=${encodeURIComponent('Oxford Admin Password Reset Request')}&body=${encodeURIComponent('Hello,\n\nI am from Oxford and need help resetting my admin account password. Please assist me with the password reset process.\n\nThank you.')}`}
                 className="text-sm text-blue-600 hover:text-blue-700 font-medium transition-colors"
               >
                 Forgot password?
-              </button>
+              </a>
             </div>
 
             {/* Submit */}
