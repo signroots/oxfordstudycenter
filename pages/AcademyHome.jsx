@@ -8,6 +8,7 @@ import { DemoDialog, FashionSketch, Icon, LandingFooter, LandingHeader, Media, S
 import LandingStories from '../components/landing/LandingStories';
 import AcademyStats from '../components/landing/AcademyStats';
 import CourseTile from '../components/site/CourseTile';
+import fashionWorkspace from '../assets/fashion-workspace.png';
 import '../styles/academy-landing.css';
 
 const ApplyForDemoPopup = lazy(() => import('../components/ApplyForDemoPopup'));
@@ -81,7 +82,7 @@ export default function AcademyHome() {
           <div className="ow-hero-visual">
             <div className="ow-hero-orbit" aria-hidden="true" />
             <div className="ow-hero-photo">
-              <Media src={heroImage} alt={heroAlt} eager fallback={<><FashionSketch /><span className="ow-sketch-caption">IMAGINATION IS YOUR FIRST MATERIAL.</span></>} />
+              <Media src={heroImage} alt={heroAlt} eager fallback={<img src={fashionWorkspace} alt="Illustration of a fashion design workspace" />} />
               {heroImage && <div className="ow-photo-caption"><span>THE OWEOC EXPERIENCE</span><strong>Make room for<br />your imagination.</strong></div>}
             </div>
             <div className="ow-hero-sticker"><Icon name="sparkle" size={28} /><span>Made for<br /><strong>your next chapter.</strong></span></div>

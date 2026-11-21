@@ -426,6 +426,7 @@ body.oweoc-home-active .academy-back-to-top {
 }
 
 .oweoc-home .ow-hero-photo>.ow-media-fallback {
+  width: 100%;
   height: 100%;
   background: linear-gradient(140deg, #d9eeff, #eaf6ff 65%, #b2d8ff);
   color: var(--ow-blue);
@@ -433,6 +434,12 @@ body.oweoc-home-active .academy-back-to-top {
   flex-direction: column;
   align-items: center;
   justify-content: center;
+}
+
+.oweoc-home .ow-hero-photo>.ow-media-fallback img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .oweoc-home .ow-fashion-sketch {
@@ -857,7 +864,8 @@ body.oweoc-home-active .academy-back-to-top {
   transition: transform .25s, box-shadow .25s;
 }
 
-.oweoc-home .ow-course-card:hover {
+.oweoc-home .ow-course-card:hover,
+.oweoc-home .ow-course-card:focus-within {
   transform: translateY(-5px);
   box-shadow: 0 15px 30px #16375e0e;
 }
@@ -939,6 +947,7 @@ body.oweoc-home-active .academy-back-to-top {
   font-weight: 800;
   letter-spacing: -.5px;
   line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
 .oweoc-home .ow-course-body h3 a:hover {
@@ -968,7 +977,12 @@ body.oweoc-home-active .academy-back-to-top {
 
 .oweoc-home .ow-course-description+.ow-course-bottom,
 .oweoc-home h3+.ow-course-bottom {
-  margin-top: 22px;
+  margin-top: auto;
+}
+
+.oweoc-home .ow-course-body h3,
+.oweoc-home .ow-course-description {
+  margin-bottom: 22px;
 }
 
 .oweoc-home .ow-course-bottom span,
