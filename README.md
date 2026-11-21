@@ -76,6 +76,8 @@ oxford_backend/
 
 Base URL: `http://localhost:5000`
 
+`GET /health` returns `{ "status": "ok" }` while the application is responding. The GitHub Actions workflow in `.github/workflows/render-health.yml` requests the deployed endpoint every 10 minutes and can also be run manually. Scheduled workflows only run after this file is committed to the repository's default branch. GitHub may delay or skip scheduled runs, and keeping a Render free service active can consume its free instance hours.
+
 ### 🔐 Authentication (`/api/admin`)
 
 | Method | Endpoint              | Type | Description                          |
