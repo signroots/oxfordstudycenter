@@ -809,7 +809,10 @@ body.oweoc-home-active .academy-back-to-top {
 
 .oweoc-home .ow-school-flagship .ow-school-number {
   color: white;
-  z-index: 1;
+  background: #10243b;
+  border-radius: 6px;
+  padding: 3px 9px;
+  z-index: 2;
 }
 
 .oweoc-home .ow-courses {
@@ -1678,6 +1681,8 @@ body.oweoc-home-active .academy-back-to-top {
 
 .oweoc-home .ow-footer-grid>div:not(:first-child)>a {
   display: flex;
+  width: fit-content;
+  max-width: 100%;
   align-items: center;
   gap: 9px;
   font-size: 14px;
@@ -1687,6 +1692,11 @@ body.oweoc-home-active .academy-back-to-top {
 
 .oweoc-home .ow-footer a:hover {
   color: #8aceff;
+}
+
+.oweoc-home .ow-footer-grid .ow-footer-more {
+  color: #b7e1ff;
+  font-weight: 800;
 }
 
 .oweoc-home .ow-footer-location {
@@ -2914,6 +2924,14 @@ body.oweoc-home-active .academy-back-to-top {
   flex-direction: column;
   align-items: flex-start;
   gap: 9px;
+}
+
+.oweoc-home .ow-footer-name {
+  max-width: 280px;
+  color: white;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.5;
 }
 
 .oweoc-home .ow-brand-tagline {

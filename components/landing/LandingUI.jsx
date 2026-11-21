@@ -116,7 +116,10 @@ export function Brand({ footer = false }) {
         <img src={logo} width="2551" height="2560" alt="OWEOC" />
       </span>
       {footer && (
-        <span className="ow-brand-tagline">Learn. Create. Inspire.</span>
+        <>
+          <span className="ow-footer-name">Oxford Women Empowerment Online &amp; Offline Center</span>
+          <span className="ow-brand-tagline">Learn. Create. Inspire.</span>
+        </>
       )}
     </Link>
   );
@@ -360,6 +363,7 @@ export function LandingFooter({ allData, schools, phone, email }) {
                 {school.shortTitle}
               </Link>
             ))}
+            <Link className="ow-footer-more" to="/courses" aria-label="More courses">More <Icon name="diagonal" size={15} /></Link>
           </div>
           <div>
             <h3>Explore OWEOC</h3>
