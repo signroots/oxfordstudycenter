@@ -1,0 +1,3 @@
+[
+{"_id":{"$oid":"6a12f09e328815cbca0749a3"},"email":"admin@oxford.com","password":"$2b$10$p4P1Xj2Eq3FcHzjPbBhbU.IQgQ.P78N2uCFRExVfflSxPu/k6BoN2","createdAt":{"$date":{"$numberLong":"1779626142307"}},"updatedAt":{"$date":{"$numberLong":"1779626142307"}},"__v":{"$numberInt":"0"}}
+]

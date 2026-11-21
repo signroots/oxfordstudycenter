@@ -16,7 +16,6 @@ const app = express();
 
 app.use(cors());
 app.use(express.json());
-app.use(errorMiddleware);
 
 app.use("/api/admin", adminRoutes);
 app.use("/api/hero", heroRoutes);
@@ -28,4 +27,5 @@ app.use("/api/news", newsRoutes);
 app.use("/api/demo", demoRoutes);
 app.use("/api/instructors", instructorRoutes);
 app.use("/api/enroll", enrollRoutes);
+app.use(errorMiddleware);
 export default app;

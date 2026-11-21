@@ -20,10 +20,7 @@ export const createInstructor =
       const file =
         req.file as any;
 
-      const photo =
-        file
-          ? `https://${process.env.AWS_BUCKET}.s3.${process.env.AWS_REGION}.amazonaws.com/${file.key}`
-          : "";
+      const photo = file?.location || "";
 
       const instructor =
         await instructorService.createInstructor(
@@ -86,10 +83,7 @@ export const updateInstructor =
       const file =
         req.file as any;
 
-      const photo =
-        file
-          ? `https://${process.env.AWS_BUCKET}.s3.${process.env.AWS_REGION}.amazonaws.com/${file.key}`
-          : undefined;
+      const photo = file?.location;
 
       const updatedData = {
         ...req.body,

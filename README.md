@@ -1,6 +1,6 @@
 # Oxford Backend API
 
-Backend REST API for Oxford / Santomeridia platform built with Node.js, Express 5, TypeScript, MongoDB, and AWS S3.
+Backend REST API for Oxford / Santomeridia platform built with Node.js, Express 5, TypeScript, MongoDB, and Cloudinary.
 
 ---
 
@@ -9,7 +9,7 @@ Backend REST API for Oxford / Santomeridia platform built with Node.js, Express 
 - **Runtime & Language**: Node.js & TypeScript
 - **Framework**: Express.js (v5)
 - **Database**: MongoDB (Mongoose)
-- **Object Storage**: AWS S3 (`@aws-sdk/client-s3` + `multer-s3`)
+- **Asset Storage**: Cloudinary (`cloudinary` + `multer`)
 - **Authentication**: JWT & bcryptjs
 - **Dev Tools**: Nodemon, ts-node
 
@@ -32,11 +32,11 @@ PORT=5000
 MONGO_URI=mongodb+srv://<username>:<password>@cluster.mongodb.net/<dbname>
 JWT_SECRET=your_jwt_secret
 
-# AWS S3 Storage
-AWS_REGION=your_aws_region
-AWS_ACCESS_KEY=your_aws_access_key
-AWS_SECRET_KEY=your_aws_secret_key
-AWS_BUCKET=your_s3_bucket_name
+# Cloudinary asset storage
+CLOUDINARY_CLOUD_NAME=your_cloud_name
+CLOUDINARY_API_KEY=your_api_key
+CLOUDINARY_API_SECRET=your_api_secret
+CLOUDINARY_UPLOAD_FOLDER=oxford
 ```
 
 ### 3. Run Scripts
@@ -59,7 +59,7 @@ npm start
 ```text
 oxford_backend/
 ├── src/
-│   ├── config/         # Database & AWS S3 configuration
+│   ├── config/         # Database & Cloudinary configuration
 │   ├── middleware/     # Auth, upload, and error middlewares
 │   ├── modules/        # Feature modules (controller, model, routes, services)
 │   ├── utils/          # Shared utilities (e.g., asyncHandler)

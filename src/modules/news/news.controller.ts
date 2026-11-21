@@ -23,10 +23,7 @@ export const createNews =
       const file =
         req.file as any;
 
-      const image =
-        file
-          ? `https://${process.env.AWS_BUCKET}.s3.${process.env.AWS_REGION}.amazonaws.com/${file.key}`
-          : "";
+      const image = file?.location || "";
 
       const news =
         await newsService.createNews({
@@ -121,10 +118,7 @@ export const updateNews =
       const file =
         req.file as any;
 
-      const image =
-        file
-          ? `https://${process.env.AWS_BUCKET}.s3.${process.env.AWS_REGION}.amazonaws.com/${file.key}`
-          : undefined;
+      const image = file?.location;
 
       const updatedData = {
         ...req.body,
