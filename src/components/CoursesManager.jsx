@@ -471,20 +471,20 @@ const CoursesManager = ({ confirmDelete }) => {
               </label>
               <div className="relative">
                 <BookOpen className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4" />
-                <input
-                  type="text"
-                  placeholder="e.g., Web Development"
+                <select
                   value={formData.category}
                   onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                  className="border border-gray-300 rounded-xl pl-10 pr-4 py-2.5 w-full focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none"
-                  list="categories-list"
+                  className="border border-gray-300 rounded-xl pl-10 pr-4 py-2.5 w-full focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none bg-white"
                   required
-                />
-                <datalist id="categories-list">
-                  {categories.map((cat) => (
-                    <option key={cat} value={cat} />
-                  ))}
-                </datalist>
+                >
+                  <option value="">Select a category</option>
+                  {editingId && formData.category && !["Fashion Design", "Beauty", "IT"].includes(formData.category) && (
+                    <option value={formData.category}>{formData.category}</option>
+                  )}
+                  <option value="Fashion Design">Fashion Design</option>
+                  <option value="Beauty">Beauty</option>
+                  <option value="IT">IT</option>
+                </select>
               </div>
             </div>
             {/* Description */}
