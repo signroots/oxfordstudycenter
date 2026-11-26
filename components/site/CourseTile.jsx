@@ -1,11 +1,12 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Icon, Media } from '../landing/LandingUI';
+import { coursePlaceholder } from '../../utils/courseImages';
 
 export default function CourseTile({ course }) {
   return <article className="ow-course-card">
     <Link className="ow-course-image-link" to={'/course/' + encodeURIComponent(course.id)} tabIndex={-1} aria-hidden="true">
-      <Media src={course.image} alt="" className="ow-course-image" fallback={<><Icon name="book" size={44} /><span>{course.category || 'OWEOC programme'}</span></>} />
+      <Media src={course.image} alt="" className="ow-course-image" fallback={coursePlaceholder(course) ? <img className="ow-course-placeholder" src={coursePlaceholder(course)} alt="" /> : <><Icon name="book" size={44} /><span>{course.category || 'OWEOC programme'}</span></>} />
       {course.studyMode && <span className="ow-mode"><span />{course.studyMode}</span>}
     </Link>
     <div className="ow-course-body">

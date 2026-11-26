@@ -1,16 +1,35 @@
-import React, { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
+import React, {
+  lazy,
+  Suspense,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { Link, useLocation } from "react-router-dom";
 import logo from "../../assets/logo.png";
 import { socialLinks, categoryHref } from "../../utils/landingData.mjs";
+import { COURSE_CATEGORIES } from "../../utils/courseCategories.mjs";
 import { scrollToPageTop } from "../../utils/scroll";
 import { FOOTER_SOCIAL_LINKS } from "../../config/footerSocials.mjs";
 
-const EnquiryModal = lazy(() => import('../contact/EnquiryModal'));
+const EnquiryModal = lazy(() => import("../contact/EnquiryModal"));
 
 export function Icon({ name = "arrow", size = 24, ...props }) {
   const paths = {
-    instagram: <><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none" /></>,
-    youtube: <><rect x="2" y="5" width="20" height="14" rx="4" /><path d="m10 9 6 3-6 3Z" fill="currentColor" stroke="none" /></>,
+    instagram: (
+      <>
+        <rect x="3" y="3" width="18" height="18" rx="5" />
+        <circle cx="12" cy="12" r="4" />
+        <circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none" />
+      </>
+    ),
+    youtube: (
+      <>
+        <rect x="2" y="5" width="20" height="14" rx="4" />
+        <path d="m10 9 6 3-6 3Z" fill="currentColor" stroke="none" />
+      </>
+    ),
     arrow: (
       <>
         <path d="M5 12h14M13 6l6 6-6 6" />
@@ -106,18 +125,34 @@ export function Icon({ name = "arrow", size = 24, ...props }) {
 
 export function Brand({ footer = false }) {
   const { pathname } = useLocation();
-  const handleHomeClick = event => {
-    if (pathname !== '/' || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const handleHomeClick = (event) => {
+    if (
+      pathname !== "/" ||
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    )
+      return;
     scrollToPageTop();
   };
   return (
-    <Link to="/" className="ow-brand" aria-label="OWEOC home" onClick={handleHomeClick}>
+    <Link
+      to="/"
+      className="ow-brand"
+      aria-label="OWEOC home"
+      onClick={handleHomeClick}
+    >
       <span className="ow-brand-mark">
         <img src={logo} width="2551" height="2560" alt="OWEOC" />
       </span>
       {footer && (
         <>
-          <span className="ow-footer-name">Oxford Women Empowerment Online &amp; Offline Center</span>
+          <span className="ow-footer-name">
+            Oxford Women Empowerment Online &amp; Offline Center
+          </span>
           <span className="ow-brand-tagline">Learn. Create. Inspire.</span>
         </>
       )}
@@ -182,44 +217,78 @@ export function LandingHeader() {
   }, [open]);
   return (
     <>
-    <header className="ow-header">
-      <div className="ow-container ow-header-inner">
-        <Brand />
-        <nav
-          ref={navRef}
-          id="ow-navigation"
-          className={"ow-nav" + (open ? " is-open" : "")}
-          aria-label="Main navigation"
-        >
-          {links.map(([to, label]) => (
-            <Link
-              key={to}
-              to={to}
-              className={isCurrent(to) ? "is-active" : ""}
-              aria-current={isCurrent(to) ? "page" : undefined}
-              onClick={() => setOpen(false)}
+      <header className="ow-header">
+        <div className="ow-container ow-header-inner">
+          <Brand />
+          <nav
+            ref={navRef}
+            id="ow-navigation"
+            className={"ow-nav" + (open ? " is-open" : "")}
+            aria-label="Main navigation"
+          >
+            {links.map(([to, label]) => to === "/courses" ? (
+              <details className="ow-nav-courses" key={to}>
+                <summary className={isCurrent(to) ? "is-active" : ""}>Courses</summary>
+                <div className="ow-nav-course-menu">
+                  <Link to="/courses" onClick={event => { event.currentTarget.closest('details').open = false; setOpen(false); }}>All Courses</Link>
+                  {COURSE_CATEGORIES.map(category => (
+                    <Link key={category.key} to={categoryHref(category.name)} onClick={event => { event.currentTarget.closest('details').open = false; setOpen(false); }}>{category.title}</Link>
+                  ))}
+                </div>
+              </details>
+            ) : (
+              <Link
+                key={to}
+                to={to}
+                className={isCurrent(to) ? "is-active" : ""}
+                aria-current={isCurrent(to) ? "page" : undefined}
+                onClick={() => setOpen(false)}
+              >
+                {label}
+              </Link>
+            ))}
+            <button
+              type="button"
+              className="ow-button ow-nav-enquire"
+              aria-haspopup="dialog"
+              aria-expanded={enquiryOpen}
+              onClick={openEnquiry}
             >
-              {label}
-            </Link>
-          ))}
-          <button type="button" className="ow-button ow-nav-enquire" aria-haspopup="dialog" aria-expanded={enquiryOpen} onClick={openEnquiry}>Enquire Now <Icon name="diagonal" size={17} /></button>
-        </nav>
-        <button type="button" className="ow-button ow-header-cta" aria-haspopup="dialog" aria-expanded={enquiryOpen} onClick={openEnquiry}>
-          Enquire Now <Icon name="diagonal" size={17} />
-        </button>
-        <button
-          ref={toggleRef}
-          className="ow-menu-button"
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-          aria-controls="ow-navigation"
-          onClick={() => setOpen(!open)}
+              Enquire Now <Icon name="diagonal" size={17} />
+            </button>
+          </nav>
+          <button
+            type="button"
+            className="ow-button ow-header-cta"
+            aria-haspopup="dialog"
+            aria-expanded={enquiryOpen}
+            onClick={openEnquiry}
+          >
+            Enquire Now <Icon name="diagonal" size={17} />
+          </button>
+          <button
+            ref={toggleRef}
+            className="ow-menu-button"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            aria-controls="ow-navigation"
+            onClick={() => setOpen(!open)}
+          >
+            <Icon name={open ? "close" : "menu"} />
+          </button>
+        </div>
+      </header>
+      {enquiryOpen && (
+        <Suspense
+          fallback={
+            <div className="ow-enquiry-loading" role="status">
+              Opening enquiry form…
+            </div>
+          }
         >
-          <Icon name={open ? "close" : "menu"} />
-        </button>
-      </div>
-    </header>
-    {enquiryOpen && <Suspense fallback={<div className="ow-enquiry-loading" role="status">Opening enquiry form…</div>}><EnquiryModal onClose={closeEnquiry} /></Suspense>}
+          <EnquiryModal onClose={closeEnquiry} />
+        </Suspense>
+      )}
     </>
   );
 }
@@ -325,7 +394,8 @@ export function FashionSketch() {
 export function LandingFooter({ allData, schools, phone, email }) {
   const socials = socialLinks(allData?.social_media_links);
   for (const [name, href] of Object.entries(FOOTER_SOCIAL_LINKS)) {
-    if (!socials.some(([existing]) => existing.toLowerCase() === name)) socials.push([name, href]);
+    if (!socials.some(([existing]) => existing.toLowerCase() === name))
+      socials.push([name, href]);
   }
   return (
     <footer className="ow-footer">
@@ -345,11 +415,28 @@ export function LandingFooter({ allData, schools, phone, email }) {
                     href={href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={(name === 'youtube' ? 'YouTube' : name === 'instagram' ? 'Instagram' : name) + ' (opens in a new tab)'}
-                    title={href === 'https://www.instagram.com/' || href === 'https://www.youtube.com/' ? 'Temporary link — official account URL to be added' : undefined}
+                    aria-label={
+                      (name === "youtube"
+                        ? "YouTube"
+                        : name === "instagram"
+                          ? "Instagram"
+                          : name) + " (opens in a new tab)"
+                    }
+                    title={
+                      href === "https://www.instagram.com/" ||
+                      href === "https://www.youtube.com/"
+                        ? "Temporary link — official account URL to be added"
+                        : undefined
+                    }
                   >
-                    {['instagram', 'youtube'].includes(name.toLowerCase()) && <Icon name={name.toLowerCase()} size={20} />}
-                    {name === 'youtube' ? 'YouTube' : name === 'instagram' ? 'Instagram' : name}
+                    {["instagram", "youtube"].includes(name.toLowerCase()) && (
+                      <Icon name={name.toLowerCase()} size={20} />
+                    )}
+                    {name === "youtube"
+                      ? "YouTube"
+                      : name === "instagram"
+                        ? "Instagram"
+                        : name}
                     <Icon name="diagonal" size={14} />
                   </a>
                 ))}
@@ -363,7 +450,13 @@ export function LandingFooter({ allData, schools, phone, email }) {
                 {school.shortTitle}
               </Link>
             ))}
-            <Link className="ow-footer-more" to="/courses" aria-label="More courses">More <Icon name="diagonal" size={15} /></Link>
+            <Link
+              className="ow-footer-more"
+              to="/courses"
+              aria-label="More courses"
+            >
+              More <Icon name="diagonal" size={15} />
+            </Link>
           </div>
           <div>
             <h3>Explore OWEOC</h3>

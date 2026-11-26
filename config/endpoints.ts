@@ -4,8 +4,8 @@
 const API_BASE_URL = (
   import.meta.env.VITE_APP_API_BASE_URL_AWS ||
   import.meta.env.VITE_APP_API_BASE_URL ||
-  " http://localhost:5000/api"
-).replace(/\/+$/, "");
+  "http://localhost:5000/api"
+).trim().replace(/\/+$/, "");
 
 export const API_ENDPOINTS = {
   // =========================
@@ -52,6 +52,9 @@ export const API_ENDPOINTS = {
   EVENTS: {
     // Get all events
     GET_ALL: `${API_BASE_URL}/events`,
+
+    // Get upcoming events in India time
+    GET_UPCOMING: `${API_BASE_URL}/events/upcoming`,
 
     // Get event details
     GET_DETAILS: (eventId: string) =>

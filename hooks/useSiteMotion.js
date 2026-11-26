@@ -5,7 +5,7 @@ import { gsap } from 'gsap';
 const INTRO = '.ow-hero-copy, .ow-page-hero-content > div:first-child, .ow-course-detail-copy';
 const VISUAL = '.ow-hero-visual, .ow-page-emblem, .ow-course-detail-image';
 const CONTENT = [
-  '[data-reveal]', '.ow-catalogue-toolbar', '.ow-collection-toolbar',
+  '[data-reveal]', '.ow-section-heading', '.ow-certifications', '.ow-trust-strip', '.ow-catalogue-toolbar', '.ow-collection-toolbar',
   '.ow-reading-layout > article', '.ow-info-card', '.ow-about-intro > div',
   '.ow-form-card', '.ow-contact-note', '.ow-contact-details',
   '.ow-verification-card', '.ow-verification-guide', '.ow-document-card',
