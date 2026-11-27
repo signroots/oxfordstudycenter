@@ -149,9 +149,9 @@ export default function AcademyHome({ showEventAnnouncement = true }) {
                 </svg>
               </h1>
               <p className="ow-hero-description">
-                Empowering women through creative learning in Wandoor and Kalikavu, Kerala.
-                Explore Fashion Design, Beauty, and IT programmes that help you
-                take your next step.
+                Empowering women through creative learning in Wandoor and
+                Kalikavu, Kerala. Explore Fashion Design, Beauty, and IT
+                programmes that help you take your next step.
               </p>
               <div className="ow-actions">
                 <a className="ow-button" href="#courses">
@@ -172,7 +172,11 @@ export default function AcademyHome({ showEventAnnouncement = true }) {
               </div>
             </div>
             <div className="ow-hero-visual ow-hero-building">
-              <img src={oxfordFrontView} alt="Front view of Oxford" fetchPriority="high" />
+              <img
+                src={oxfordFrontView}
+                alt="Front view of Oxford"
+                fetchPriority="high"
+              />
             </div>
           </div>
           <div className="ow-container">
@@ -245,7 +249,11 @@ export default function AcademyHome({ showEventAnnouncement = true }) {
                     </span>
                     <h3>{school.title}</h3>
                     <p>{school.description}</p>
-                    <div className="ow-certification-badges ow-school-badges">{school.certificationBadges.map(badge => <span key={badge}>{badge}</span>)}</div>
+                    <div className="ow-certification-badges ow-school-badges">
+                      {school.certificationBadges.map((badge) => (
+                        <span key={badge}>{badge}</span>
+                      ))}
+                    </div>
                     <span className="ow-school-link">
                       Explore courses <Icon name="diagonal" size={21} />
                     </span>
@@ -277,7 +285,11 @@ export default function AcademyHome({ showEventAnnouncement = true }) {
                 View All Courses <Icon name="diagonal" size={20} />
               </Link>
             </SectionHeading>
-            <CertificationHighlights category={COURSE_CATEGORIES.find(category => category.name === selectedCategory)} />
+            <CertificationHighlights
+              category={COURSE_CATEGORIES.find(
+                (category) => category.name === selectedCategory,
+              )}
+            />
             {
               <div
                 className="ow-course-filters"
@@ -305,15 +317,48 @@ export default function AcademyHome({ showEventAnnouncement = true }) {
               <div className="ow-course-grid" aria-label="Main programmes">
                 {COURSE_CATEGORIES.map((programme) => (
                   <article className="ow-course-card" key={programme.key}>
-                    <Link className="ow-course-image-link" to={categoryHref(programme.name)} state={{ scrollToCourses: true }} tabIndex={-1} aria-hidden="true">
-                      <img className="ow-course-image" src={categoryPlaceholder(programme.key)} alt="" loading="lazy" />
+                    <Link
+                      className="ow-course-image-link"
+                      to={categoryHref(programme.name)}
+                      state={{ scrollToCourses: true }}
+                      tabIndex={-1}
+                      aria-hidden="true"
+                    >
+                      <img
+                        className="ow-course-image"
+                        src={categoryPlaceholder(programme.key)}
+                        alt=""
+                        loading="lazy"
+                      />
                     </Link>
                     <div className="ow-course-body">
                       <p className="ow-course-category">{programme.name}</p>
-                      <h3><Link to={categoryHref(programme.name)} state={{ scrollToCourses: true }}>{programme.title}</Link></h3>
-                      <p className="ow-course-description">{programme.description}</p>
-                      <div className="ow-certification-badges">{programme.certificationBadges.map(badge => <span key={badge}>{badge}</span>)}</div>
-                      <div className="ow-course-bottom"><span>Explore the programme</span><Link to={categoryHref(programme.name)} state={{ scrollToCourses: true }} aria-label={'Explore ' + programme.title}>Explore <Icon size={17} /></Link></div>
+                      <h3>
+                        <Link
+                          to={categoryHref(programme.name)}
+                          state={{ scrollToCourses: true }}
+                        >
+                          {programme.title}
+                        </Link>
+                      </h3>
+                      <p className="ow-course-description">
+                        {programme.description}
+                      </p>
+                      <div className="ow-certification-badges">
+                        {programme.certificationBadges.map((badge) => (
+                          <span key={badge}>{badge}</span>
+                        ))}
+                      </div>
+                      <div className="ow-course-bottom">
+                        <span>Explore the programme</span>
+                        <Link
+                          to={categoryHref(programme.name)}
+                          state={{ scrollToCourses: true }}
+                          aria-label={"Explore " + programme.title}
+                        >
+                          Explore <Icon size={17} />
+                        </Link>
+                      </div>
                     </div>
                   </article>
                 ))}

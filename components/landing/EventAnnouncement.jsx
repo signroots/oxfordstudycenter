@@ -4,31 +4,11 @@ import API_ENDPOINTS from '../../config/endpoints';
 import { DemoDialog, Icon } from './LandingUI';
 import eventImage from '../../assets/event-placeholder.svg';
 
-const SEEN_KEY = 'oweoc-upcoming-events-seen';
-let seenInMemory = false;
-
-// Browsers expose reloads but do not reliably distinguish a hard refresh from a normal refresh.
-try {
-  if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
-    sessionStorage.removeItem(SEEN_KEY);
-  }
-} catch { /* Storage may be unavailable. */ }
-
-function hasSeenAnnouncement() {
-  try { return seenInMemory || sessionStorage.getItem(SEEN_KEY) === '1'; }
-  catch { return seenInMemory; }
-}
-
-function markAnnouncementSeen() {
-  seenInMemory = true;
-  try { sessionStorage.setItem(SEEN_KEY, '1'); } catch { /* Use the in-memory value when storage is unavailable. */ }
-}
-
 export default function EventAnnouncement() {
   const [events, setEvents] = useState([]);
   const [total, setTotal] = useState(0);
   const [index, setIndex] = useState(0);
-  const [open, setOpen] = useState(() => !hasSeenAnnouncement());
+  const [open, setOpen] = useState(true);
   const touchStart = useRef(null);
   const close = useCallback(() => setOpen(false), []);
 
@@ -48,10 +28,6 @@ export default function EventAnnouncement() {
       .catch(() => {});
     return () => controller.abort();
   }, [open]);
-
-  useEffect(() => {
-    if (open && total > 0 && events.length) markAnnouncementSeen();
-  }, [open, total, events]);
 
   if (!open || total <= 0 || !events.length) return null;
   const event = events[index];

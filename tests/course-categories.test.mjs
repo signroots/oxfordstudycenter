@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { COURSE_CATEGORIES, courseInCategory, findCourseCategory } from '../utils/courseCategories.mjs';
 
 test('main categories match relevant course records', () => {
-  assert.deepEqual(COURSE_CATEGORIES.map(category => category.name), ['Fashion Design', 'Beauty', 'IT']);
+  assert.deepEqual(COURSE_CATEGORIES.map(category => category.name), ['Fashion Designing', 'Cosmetology', 'Information Technology']);
   assert.ok(courseInCategory({ category: 'Fashion Designing', title: 'Diploma' }, findCourseCategory('Fashion Design')));
   assert.ok(courseInCategory({ category: 'Cosmetology', title: 'Diploma' }, findCourseCategory('Beauty')));
   assert.ok(courseInCategory({ category: 'Computer Applications', title: 'Diploma' }, findCourseCategory('IT')));

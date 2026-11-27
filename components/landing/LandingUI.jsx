@@ -381,11 +381,10 @@ export function FashionSketch() {
 }
 
 export function LandingFooter({ allData, schools, phone, email }) {
-  const socials = socialLinks(allData?.social_media_links);
-  for (const [name, href] of Object.entries(FOOTER_SOCIAL_LINKS)) {
-    if (!socials.some(([existing]) => existing.toLowerCase() === name))
-      socials.push([name, href]);
-  }
+  const socials = [
+    ...socialLinks(allData?.social_media_links).filter(([name]) => !(name.toLowerCase() in FOOTER_SOCIAL_LINKS)),
+    ...Object.entries(FOOTER_SOCIAL_LINKS),
+  ];
   return (
     <footer className="ow-footer">
       <div className="ow-container">
@@ -394,7 +393,7 @@ export function LandingFooter({ allData, schools, phone, email }) {
             <Brand footer />
             <p>
               Empowering women through fashion designing and career-focused
-              learning in Wandoor, Kerala. Learn, create, and grow with OWEOC.
+              learning in Wandoor and Kalikavu, Kerala. Learn, create, and grow with OWEOC.
             </p>
             {socials.length > 0 && (
               <div className="ow-socials">
@@ -410,12 +409,6 @@ export function LandingFooter({ allData, schools, phone, email }) {
                         : name === "instagram"
                           ? "Instagram"
                           : name) + " (opens in a new tab)"
-                    }
-                    title={
-                      href === "https://www.instagram.com/" ||
-                      href === "https://www.youtube.com/"
-                        ? "Temporary link — official account URL to be added"
-                        : undefined
                     }
                   >
                     {["instagram", "youtube"].includes(name.toLowerCase()) && (
