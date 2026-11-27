@@ -39,6 +39,17 @@ export const getEvents = asyncHandler(
   }
 );
 
+export const getUpcomingEvents = asyncHandler(
+  async (_req: Request, res: Response) => {
+    const events = await eventService.getUpcomingEvents();
+    res.status(200).json({
+      success: true,
+      total: events.length,
+      data: events,
+    });
+  }
+);
+
 export const getSingleEvent = asyncHandler(
   async (
     req: Request<EventParams>,

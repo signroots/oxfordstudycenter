@@ -24,23 +24,47 @@ app.get("/health", (_req, res) => {
   res.status(200).json({ status: "ok" });
 });
 
-app.use("/api/admin/login", rateLimit({
-  windowMs: 15 * 60 * 1000,
-  limit: 10,
-  standardHeaders: "draft-7",
-  legacyHeaders: false,
-  message: { success: false, message: "Too many login attempts. Try again later." },
-}));
+app.use(
+  "/api/admin/login",
+  rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: 10,
+    standardHeaders: "draft-7",
+    legacyHeaders: false,
+    message: {
+      success: false,
+      message: "Too many login attempts. Try again later.",
+    },
+  }),
+);
 
 // Protect management operations before routes process uploads or request data.
-app.use(["/api/hero", "/api/courses", "/api/gallery", "/api/events", "/api/news", "/api/instructors"],
-  (req, res, next) => ["GET", "HEAD", "OPTIONS"].includes(req.method) ? next() : protectAdmin(req, res, next));
+app.use(
+  [
+    "/api/hero",
+    "/api/courses",
+    "/api/gallery",
+    "/api/events",
+    "/api/news",
+    "/api/instructors",
+  ],
+  (req, res, next) =>
+    ["GET", "HEAD", "OPTIONS"].includes(req.method)
+      ? next()
+      : protectAdmin(req, res, next),
+);
 app.use("/api/admin/register", protectAdmin);
-app.use(["/api/demo", "/api/enroll"],
-  (req, res, next) => ["GET", "HEAD", "DELETE"].includes(req.method) ? protectAdmin(req, res, next) : next());
+app.use(["/api/demo", "/api/enroll"], (req, res, next) =>
+  ["GET", "HEAD", "DELETE"].includes(req.method)
+    ? protectAdmin(req, res, next)
+    : next(),
+);
 app.use("/api/contact-management", (req, res, next) => {
-  const isContactList = ["GET", "HEAD"].includes(req.method) && /^\/?$/.test(req.path);
-  return isContactList || req.method === "DELETE" ? protectAdmin(req, res, next) : next();
+  const isContactList =
+    ["GET", "HEAD"].includes(req.method) && /^\/?$/.test(req.path);
+  return isContactList || req.method === "DELETE"
+    ? protectAdmin(req, res, next)
+    : next();
 });
 
 app.use("/api/admin", adminRoutes);

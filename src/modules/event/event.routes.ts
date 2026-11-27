@@ -18,6 +18,11 @@ router.get(
 );
 
 router.get(
+  "/upcoming",
+  eventController.getUpcomingEvents
+);
+
+router.get(
   "/:id",
   eventController.getSingleEvent
 );

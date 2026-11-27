@@ -102,7 +102,7 @@ After logging in, send `Authorization: Bearer <token>` for admin registration, c
 
 | Method   | Endpoint                          | Type      | Description                                                                                    |
 | :------- | :-------------------------------- | :-------- | :--------------------------------------------------------------------------------------------- |
-| `POST`   | `/api/courses`                    | Multipart | Create course (`image`, `courseName`, `category`, `description`, `duration`, `mode`, `amount`) |
+| `POST`   | `/api/courses`                    | Multipart | Create course (`courseName`, `category`, `description`, `duration`, `mode`, `amount`; `image` optional) |
 | `GET`    | `/api/courses`                    | —         | Get all courses                                                                                |
 | `GET`    | `/api/courses/categories/all`     | —         | List all course categories                                                                     |
 | `GET`    | `/api/courses/category/:category` | —         | Get courses by category                                                                        |
@@ -126,9 +126,17 @@ After logging in, send `Authorization: Bearer <token>` for admin registration, c
 | :------- | :---------------- | :-------- | :-------------------------------------------------------------- |
 | `POST`   | `/api/events`     | Multipart | Create event (`image`, `title`, `date`, `venue`, `description`) |
 | `GET`    | `/api/events`     | —         | Get all events                                                  |
+| `GET`    | `/api/events/upcoming` | —   | Get upcoming events for the homepage popup and their total count |
 | `GET`    | `/api/events/:id` | —         | Get event by ID                                                 |
 | `PUT`    | `/api/events/:id` | Multipart | Update event (`image` optional, fields)                         |
 | `DELETE` | `/api/events/:id` | —         | Delete event                                                    |
+
+The upcoming endpoint returns `{ "success": true, "total": 0, "data": [] }`
+when there are no upcoming events. `data` contains all matching events ordered by
+event date, so the frontend can use `total` to control swipe navigation. Events
+dated today or later in the `Asia/Kolkata` time zone are included. Supported
+date values are `YYYY-MM-DD` and ISO 8601 timestamps with a time zone, such as
+`2026-12-15T10:00:00+05:30`. Other or invalid date strings are excluded.
 
 ### 📩 Contact & Reviews (`/api/contact-management`)
 

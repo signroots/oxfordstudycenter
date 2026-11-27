@@ -7,5 +7,5 @@ export interface ICourse {
   duration: string;
   mode: "online" | "offline";
   amount: number;
-  image: string;
+  image?: string;
 }

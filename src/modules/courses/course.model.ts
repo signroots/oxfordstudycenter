@@ -43,7 +43,6 @@ const courseSchema = new Schema<CourseDocument>(
 
     image: {
       type: String,
-      required: true,
     },
   },
   {
