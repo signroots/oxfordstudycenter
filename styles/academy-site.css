@@ -46,8 +46,17 @@ body.oweoc-site-active { margin: 0; background: #fff; }
 .ow-site .ow-course-facts svg { color: var(--ow-blue); width: 22px; }
 .ow-site .ow-course-facts span { display: block; font-size: 13px; color: var(--ow-muted); }
 .ow-site .ow-course-facts strong { display: block; font-size: 16px; font-weight: 800; color: var(--ow-navy); text-transform: capitalize; }
+.ow-site .ow-fee-contact { display: block; margin-top: 3px; padding: 0; border: 0; background: none; cursor: pointer; color: #075a9e; font: inherit; font-size: 15px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.ow-site .ow-fee-contact:hover, .ow-site .ow-fee-contact:focus-visible { color: #073f72; }
+.ow-site .ow-fee-call { display: block; margin-top: 18px; color: #075a9e; font-weight: 700; text-align: center; text-decoration: underline; text-underline-offset: 3px; }
+.ow-site .ow-fee-call:hover, .ow-site .ow-fee-call:focus-visible { color: #073f72; }
+.ow-site .ow-fee-success { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 12px 0 4px; }
+.ow-site .ow-fee-success-icon { display: grid; place-items: center; width: 72px; height: 72px; margin-bottom: 22px; border-radius: 50%; background: #e0f3e9; color: #16834d; }
+.ow-site .ow-fee-success-icon svg { width: 36px; height: 36px; }
+.ow-site .ow-fee-success .academy-modal__btn { min-width: 150px; margin-top: 12px; }
 .ow-site .ow-course-detail-image { position: relative; aspect-ratio: .95; max-height: 490px; border-radius: 110px 20px 20px 20px; background: #d2e7fb; overflow: hidden; }
 .ow-site .ow-course-detail-image > img, .ow-site .ow-course-detail-image > .ow-media-fallback { height: 100%; width: 100%; object-fit: cover; display: grid; place-items: center; background: linear-gradient(130deg, #d2e9ff, #9fc9ee); }
+.ow-site .ow-course-detail-image .ow-course-placeholder { display: block; width: 100%; height: 100%; object-fit: cover; }
 .ow-site .ow-course-detail-image > div:last-child:not(.ow-media-fallback) { position: absolute; bottom: 0; left: 0; right: 0; padding: 65px 30px 28px; color: white; background: linear-gradient(transparent, #083467db); }
 .ow-site .ow-course-detail-image > div:last-child > span { font-size: 11px; letter-spacing: 1.7px; }
 .ow-site .ow-course-detail-image > div:last-child > strong { display: block; font-size: 24px; letter-spacing: -.5px; }

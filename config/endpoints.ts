@@ -32,6 +32,8 @@ export const API_ENDPOINTS = {
     // Get course details
     GET_DETAILS: (courseId: string) =>
       `${API_BASE_URL}/courses/${courseId}`,
+
+    FEE_ENQUIRY: `${API_BASE_URL}/course-fee-enquiries`,
   },
 
   // =========================

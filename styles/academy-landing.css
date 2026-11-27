@@ -908,10 +908,10 @@ body.oweoc-home-active .academy-back-to-top {
 }
 
 .oweoc-home .ow-course-card {
-  border: 1px solid var(--ow-border);
+  border: 1px solid #c7dff2;
   border-radius: 16px;
   overflow: hidden;
-  background: white;
+  background: linear-gradient(155deg, #f3f9ff 0%, #e3f1fc 100%);
   display: flex;
   flex-direction: column;
   transition: transform .25s, box-shadow .25s;
@@ -987,8 +987,12 @@ body.oweoc-home-active .academy-back-to-top {
 }
 
 .oweoc-home .ow-course-category {
+  align-self: flex-start;
   text-transform: uppercase;
-  color: var(--ow-blue);
+  color: #07518e;
+  background: #cfe7fa;
+  border-radius: 6px;
+  padding: 5px 9px;
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 1px;
@@ -1018,7 +1022,7 @@ body.oweoc-home-active .academy-back-to-top {
 }
 
 .oweoc-home .ow-course-bottom {
-  border-top: 1px solid #e7edf5;
+  border-top: 1px solid #bdd8ec;
   padding-top: 16px;
   margin-top: auto;
   display: flex;
@@ -1048,8 +1052,16 @@ body.oweoc-home-active .academy-back-to-top {
 }
 
 .oweoc-home .ow-course-bottom a {
-  color: var(--ow-blue);
+  color: #fff;
+  background: #075a9e;
+  border-radius: 8px;
+  padding: 9px 12px;
   font-weight: 800;
+}
+
+.oweoc-home .ow-course-bottom a:hover,
+.oweoc-home .ow-course-bottom a:focus-visible {
+  background: #073f72;
 }
 
 .oweoc-home .ow-course-help {

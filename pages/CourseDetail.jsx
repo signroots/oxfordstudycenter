@@ -19,15 +19,24 @@ import {
 } from "../components/landing/LandingUI";
 import { coursePlaceholder } from "../utils/courseImages";
 import EnrollmentPopup from "../components/EnrollmentPopup";
+import CourseFeeEnquiry from "../components/CourseFeeEnquiry";
 
 export default function CourseDetail() {
   const { courseId } = useParams();
   const { data, loading, error, missing, retry } = useAcademyResource(
     API_ENDPOINTS.COURSES.GET_DETAILS(encodeURIComponent(courseId)),
   );
-  const course = useMemo(() => normalizeCourses(data ? [data] : [])[0], [data]);
+  const course = useMemo(
+    () => normalizeCourses(data ? [{ ...data, _id: data._id || courseId }] : [])[0],
+    [data, courseId],
+  );
+  const unpricedModes = course?.modes.filter(mode =>
+    ['online', 'offline'].includes(mode) && !(course[mode + 'Amount'] > 0),
+  ) || [];
   const [open, setOpen] = useState(false);
   const close = useCallback(() => setOpen(false), []);
+  const [feeEnquiryOpen, setFeeEnquiryOpen] = useState(false);
+  const closeFeeEnquiry = useCallback(() => setFeeEnquiryOpen(false), []);
   return (
     <PageFrame
       title={course ? course.title + " in Kerala" : "Course details"}
@@ -80,6 +89,25 @@ export default function CourseDetail() {
                         <Icon name="laptop" />
                         <span>
                           Learning mode<strong>{course.studyMode}</strong>
+                        </span>
+                      </div>
+                    )}
+                    {['online', 'offline'].map((mode) => {
+                      const amount = course[mode + 'Amount'];
+                      return course.modes.includes(mode) && amount > 0 ? (
+                        <div key={mode}>
+                          <span>
+                            {mode === 'online' ? 'Online fee' : 'Offline fee'}
+                            <strong>₹{amount.toLocaleString('en-IN')}</strong>
+                          </span>
+                        </div>
+                      ) : null;
+                    })}
+                    {unpricedModes.length > 0 && (
+                      <div>
+                        <span>
+                          {unpricedModes.map(mode => mode === 'online' ? 'Online' : 'Offline').join(' / ')} fee
+                          <button type="button" className="ow-fee-contact" onClick={() => setFeeEnquiryOpen(true)}>Get fee details</button>
                         </span>
                       </div>
                     )}
@@ -181,6 +209,11 @@ export default function CourseDetail() {
         </>
       )}
       <AdmissionsBanner />
+      {feeEnquiryOpen && (
+        <DemoDialog onClose={closeFeeEnquiry} label={"Enquire about fees for " + course.title}>
+          <CourseFeeEnquiry courseId={course.id} courseTitle={course.title} onClose={closeFeeEnquiry} />
+        </DemoDialog>
+      )}
       {open && (
         <DemoDialog onClose={close} label={"Enroll in " + course.title}>
           <EnrollmentPopup

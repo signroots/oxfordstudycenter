@@ -16,6 +16,21 @@ test('courses preserve API identifiers and real metadata without inventing missi
   assert.equal(result[1].image, '');
   assert.deepEqual(normalizeCourses({ data: null }), []);
 });
+test('courses normalize multiple modes and retain optional mode-specific amounts', () => {
+  const [course, missing] = normalizeCourses([
+    { _id: 'one', courseName: 'Course', category: 'Design', mode: ['online', 'offline'], onlineAmount: 0, offlineAmount: 12500, createdAt: '2026-01-01', updatedAt: '2026-02-01' },
+    { _id: 'two', courseName: 'Other', mode: [], onlineAmount: null },
+  ]);
+  assert.equal(course.studyMode, 'online, offline');
+  assert.deepEqual(course.modes, ['online', 'offline']);
+  assert.equal(course.onlineAmount, 0);
+  assert.equal(course.offlineAmount, 12500);
+  assert.equal(course.createdAt, '2026-01-01');
+  assert.equal(course.updatedAt, '2026-02-01');
+  assert.equal(missing.studyMode, '');
+  assert.equal(missing.onlineAmount, null);
+  assert.equal(missing.offlineAmount, null);
+});
 test('category links retain exact names with safe route encoding', () => {
   assert.equal(categoryName({ name: 'Commerce & Finance' }), 'Commerce & Finance');
   assert.equal(categoryHref('Commerce & Finance'), '/courses/category/Commerce%20%26%20Finance');

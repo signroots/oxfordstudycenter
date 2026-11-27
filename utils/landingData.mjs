@@ -23,8 +23,13 @@ export function normalizeCourses(payload) {
     category: categoryName(course.category || course.category_name),
     description: textValue(course.description || course.summary || course.shortDescription),
     duration: textValue(course.duration || course.course_duration),
-    studyMode: textValue(course.mode || course.studyMode || course.study_mode),
+    studyMode: (Array.isArray(course.mode) ? course.mode.map(textValue).filter(Boolean).join(', ') : textValue(course.mode || course.studyMode || course.study_mode)),
+    modes: (Array.isArray(course.mode) ? course.mode : [course.mode || course.studyMode || course.study_mode]).map(textValue).filter(Boolean),
+    onlineAmount: typeof course.onlineAmount === 'number' && Number.isFinite(course.onlineAmount) ? course.onlineAmount : null,
+    offlineAmount: typeof course.offlineAmount === 'number' && Number.isFinite(course.offlineAmount) ? course.offlineAmount : null,
     image: imageSource(course.image || course.image_url || course.cover_image),
+    createdAt: textValue(course.createdAt),
+    updatedAt: textValue(course.updatedAt),
   })).filter(course => course.id && course.title);
 }
 export function normalizeGallery(payload) {
