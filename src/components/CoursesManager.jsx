@@ -25,6 +25,7 @@ const CoursesManager = ({ confirmDelete }) => {
   const [categories, setCategories] = useState([]);
   const [editingId, setEditingId] = useState(null);
   const [isCreating, setIsCreating] = useState(false);
+  const [manualDuration, setManualDuration] = useState(false);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState(null);
@@ -117,6 +118,7 @@ const CoursesManager = ({ confirmDelete }) => {
   };
 
   const handleEdit = (course) => {
+    setManualDuration(false);
     setEditingId(course._id);
     setIsCreating(false);
     let modeValue = course.mode;
@@ -140,6 +142,7 @@ const CoursesManager = ({ confirmDelete }) => {
   };
 
   const handleCreate = () => {
+    setManualDuration(false);
     setEditingId(null);
     setIsCreating(true);
     setFormData({
@@ -485,16 +488,16 @@ const CoursesManager = ({ confirmDelete }) => {
                 >
                   <option value="">Select a category</option>
                   {editingId && formData.category && ![
-                    "Information Technology (IT)",
-                    "Advanced Diploma in Cosmetology and Beauty Therapy",
-                    "Fashion Design and Garment Technology (FDGT)",
+                    "Fashion designing",
+                    "Cosmetology",
+                    "IT",
                     "Others",
                   ].includes(formData.category) && (
                     <option value={formData.category}>{formData.category}</option>
                   )}
-                  <option value="Information Technology (IT)">Information Technology (IT)</option>
-                  <option value="Advanced Diploma in Cosmetology and Beauty Therapy">Advanced Diploma in Cosmetology and Beauty Therapy</option>
-                  <option value="Fashion Design and Garment Technology (FDGT)">Fashion Design and Garment Technology (FDGT)</option>
+                  <option value="Fashion designing">Fashion designing</option>
+                  <option value="Cosmetology">Cosmetology</option>
+                  <option value="IT">IT</option>
                   <option value="Others">Others</option>
                 </select>
               </div>
@@ -520,15 +523,41 @@ const CoursesManager = ({ confirmDelete }) => {
               </label>
               <div className="relative">
                 <Clock className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4" />
-                <input
-                  type="text"
-                  placeholder="e.g., 12 weeks"
-                  value={formData.duration}
-                  onChange={(e) => setFormData({ ...formData, duration: e.target.value })}
+                <select
+                  value={manualDuration ? "__manual__" : formData.duration}
+                  onChange={(e) => {
+                    const isManual = e.target.value === "__manual__";
+                    setManualDuration(isManual);
+                    setFormData({ ...formData, duration: isManual ? "" : e.target.value });
+                  }}
                   className="border border-gray-300 rounded-xl pl-10 pr-4 py-2.5 w-full focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none"
                   required
-                />
+                >
+                  <option value="">Select duration</option>
+                  {formData.duration &&
+                    ![...Array.from({ length: 10 }, (_, index) => `${index + 2} months`), "1 year", "1.5 years", "2 years"].includes(formData.duration) && (
+                      <option value={formData.duration}>{formData.duration}</option>
+                    )}
+                  {Array.from({ length: 10 }, (_, index) => `${index + 2} months`).map((duration) => (
+                    <option key={duration} value={duration}>{duration}</option>
+                  ))}
+                  <option value="1 year">1 year</option>
+                  <option value="1.5 years">1.5 years</option>
+                  <option value="2 years">2 years</option>
+                  <option value="__manual__">Enter manually</option>
+                </select>
               </div>
+              {manualDuration && (
+                <input
+                  type="text"
+                  aria-label="Custom duration"
+                  placeholder="Enter duration"
+                  value={formData.duration}
+                  onChange={(e) => setFormData({ ...formData, duration: e.target.value })}
+                  className="mt-2 border border-gray-300 rounded-xl px-4 py-2.5 w-full focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none"
+                  required
+                />
+              )}
             </div>
             {/* Mode */}
             <div>
