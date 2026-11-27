@@ -1,11 +1,12 @@
 // components/Sidebar.jsx
-import React, { useState } from 'react';
+import { useState } from 'react';
 import {
   LayoutDashboard,
   BookOpen,
   GalleryHorizontal,
   CalendarDays,
   MessageSquare,
+  CircleHelp,
   Newspaper,
   Video,
   UserCheck,
@@ -22,6 +23,7 @@ import {
 const menuItems = [
   { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { id: 'courses', label: 'Courses', icon: BookOpen },
+  { id: 'course-fee-enquiries', label: 'Fee Enquiries', icon: CircleHelp },
   { id: 'gallery', label: 'Gallery', icon: GalleryHorizontal },
   { id: 'events', label: 'Events', icon: CalendarDays },
   { id: 'news', label: 'News & Blog', icon: Newspaper },

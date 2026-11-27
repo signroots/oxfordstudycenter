@@ -108,13 +108,14 @@
 
 
 // App.jsx
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import { BrowserRouter as Router, Routes, Route, Navigate, useNavigate, useLocation } from "react-router-dom";
 import Login from "./components/Login";
 import Sidebar from "./components/Sidebar";
 import Dashboard from "./components/Dashboard";
 import HeroManager from "./components/HeroManager";
 import CoursesManager from "./components/CoursesManager";
+import CourseFeeEnquiries from "./components/CourseFeeEnquiries";
 import GalleryManager from "./components/GalleryManager";
 import EventsManager from "./components/EventsManager";
 import ContactsManager from "./components/ContactsManager";
@@ -135,11 +136,11 @@ const ProtectedRoute = ({ children, isAuthenticated }) => {
 
 // Main Layout Component (with Sidebar)
 const MainLayout = ({ user, onLogout, darkTheme, onToggleTheme }) => {
-  const [activeSection, setActiveSection] = useState("dashboard");
   const [confirmMessage, setConfirmMessage] = useState(null);
   const confirmResolver = useRef(null);
   const navigate = useNavigate();
   const location = useLocation();
+  const activeSection = location.pathname.replace('/', '') || "dashboard";
 
   useEffect(() => () => {
     confirmResolver.current?.(false);
@@ -160,16 +161,7 @@ const MainLayout = ({ user, onLogout, darkTheme, onToggleTheme }) => {
     setConfirmMessage(null);
   };
 
-  // Update active section based on URL
-  useEffect(() => {
-    const path = location.pathname.replace('/', '');
-    if (path) {
-      setActiveSection(path);
-    }
-  }, [location]);
-
   const handleNavigation = (section) => {
-    setActiveSection(section);
     navigate(`/${section}`);
   };
 
@@ -181,6 +173,8 @@ const MainLayout = ({ user, onLogout, darkTheme, onToggleTheme }) => {
         return <HeroManager confirmDelete={confirmDelete} />;
       case "courses":
         return <CoursesManager confirmDelete={confirmDelete} />;
+      case "course-fee-enquiries":
+        return <CourseFeeEnquiries />;
       case "gallery":
         return <GalleryManager confirmDelete={confirmDelete} />;
       case "events":

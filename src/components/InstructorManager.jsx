@@ -1,5 +1,5 @@
 // src/components/InstructorManager.jsx
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { 
   Plus, Edit2, Trash2, Save, X, Upload, Loader, Search,
   Phone, User, BookOpen, ChevronLeft, ChevronRight, 
@@ -34,7 +34,7 @@ const InstructorManager = ({ confirmDelete }) => {
     fetchInstructors();
   }, []);
 
-  const fetchInstructors = async () => {
+  async function fetchInstructors() {
     try {
       setLoading(true);
       setError(null);
@@ -76,9 +76,6 @@ const InstructorManager = ({ confirmDelete }) => {
   const currentInstructors = filteredInstructors.slice(indexOfFirstItem, indexOfLastItem);
   const totalPages = Math.ceil(filteredInstructors.length / itemsPerPage);
 
-  useEffect(() => {
-    setCurrentPage(1);
-  }, [searchTerm, filterSection]);
 
   const handleEdit = (instructor) => {
     setEditingId(instructor._id);
@@ -312,7 +309,7 @@ const InstructorManager = ({ confirmDelete }) => {
             type="text"
             placeholder="Search by instructor name, department, bio..."
             value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
+            onChange={(e) => { setSearchTerm(e.target.value); setCurrentPage(1); }}
             className="w-full pl-11 pr-4 py-2.5 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 text-sm"
           />
         </div>
@@ -320,7 +317,7 @@ const InstructorManager = ({ confirmDelete }) => {
           <div className="min-w-[200px]">
             <select
               value={filterSection}
-              onChange={(e) => setFilterSection(e.target.value)}
+              onChange={(e) => { setFilterSection(e.target.value); setCurrentPage(1); }}
               className="w-full px-4 py-2.5 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 bg-white text-sm"
             >
               <option value="all">All Departments</option>

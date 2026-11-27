@@ -4,22 +4,14 @@ import api from '../config/api.config';
 export const authService = {
   // Login admin
   login: async (credentials) => {
-    try {
-      const response = await api.post('/admin/login', credentials);
-      return response.data;
-    } catch (error) {
-      throw error;
-    }
+    const response = await api.post('/admin/login', credentials);
+    return response.data;
   },
 
   // Register admin
   register: async (credentials) => {
-    try {
-      const response = await api.post('/admin/register', credentials);
-      return response.data;
-    } catch (error) {
-      throw error;
-    }
+    const response = await api.post('/admin/register', credentials);
+    return response.data;
   },
 
   // Logout (client-side only)

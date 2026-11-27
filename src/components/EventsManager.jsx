@@ -1,6 +1,6 @@
 // src/components/EventsManager.jsx
-import React, { useState, useEffect } from "react";
-import { Plus, Edit2, Trash2, Save, X, Upload, Loader, Calendar, MapPin, Clock, Search, Filter, ChevronLeft, ChevronRight } from "lucide-react";
+import { useState, useEffect } from "react";
+import { Plus, Edit2, Trash2, Save, X, Upload, Loader, Calendar, MapPin, Search, Filter, ChevronLeft, ChevronRight } from "lucide-react";
 import { eventsService } from "../services/events.service";
 
 const EventsManager = ({ confirmDelete }) => {
@@ -30,7 +30,7 @@ const EventsManager = ({ confirmDelete }) => {
     fetchEvents();
   }, []);
 
-  const fetchEvents = async () => {
+  async function fetchEvents() {
     try {
       setLoading(true);
       setError(null);
@@ -214,7 +214,6 @@ const EventsManager = ({ confirmDelete }) => {
   };
 
   const isUpcoming = (dateString) => new Date(dateString) >= new Date();
-  const isPast = (dateString) => new Date(dateString) < new Date();
 
   if (loading) {
     return (

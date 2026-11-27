@@ -1,9 +1,9 @@
 // src/components/NewsManager.jsx
-import React, { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { 
   Plus, Edit2, Trash2, Save, X, Upload, Loader, Search, 
   Calendar, Globe, Newspaper, BookOpen, ChevronLeft, ChevronRight, 
-  Eye, Tag, FileText, RefreshCw, LayoutGrid, List
+  Eye, FileText, RefreshCw, LayoutGrid, List
 } from "lucide-react";
 import { newsService } from "../services/news.service";
 
@@ -32,36 +32,29 @@ const NewsManager = ({ confirmDelete }) => {
     imagePreview: "",
   });
 
-  useEffect(() => {
-    fetchNews();
-  }, [filterCategory]);
-
-  const fetchNews = async () => {
-    try {
-      setLoading(true);
-      setError(null);
-
-      let response;
-      if (filterCategory === "all") {
-        response = await newsService.getAllNews();
-      } else {
-        response = await newsService.getNewsByCategory(filterCategory);
-      }
-
+  const fetchNews = useCallback(() => {
+    const request = filterCategory === "all"
+      ? newsService.getAllNews()
+      : newsService.getNewsByCategory(filterCategory);
+    return request.then((response) => {
       const responseData = response?.data;
       if (responseData) {
         setNews(Array.isArray(responseData) ? responseData : []);
       } else {
         setNews([]);
       }
-    } catch (err) {
+    }).catch((err) => {
       console.error("Error fetching news:", err);
       setError(err.response?.data?.message || "Failed to fetch news");
       setNews([]);
-    } finally {
+    }).finally(() => {
       setLoading(false);
-    }
-  };
+    });
+  }, [filterCategory]);
+
+  useEffect(() => {
+    fetchNews();
+  }, [fetchNews]);
 
   const filteredNews = news.filter((item) => {
     const searchLower = searchTerm.toLowerCase();
@@ -77,10 +70,6 @@ const NewsManager = ({ confirmDelete }) => {
   const indexOfFirstItem = indexOfLastItem - itemsPerPage;
   const currentItems = filteredNews.slice(indexOfFirstItem, indexOfLastItem);
   const totalPages = Math.ceil(filteredNews.length / itemsPerPage);
-
-  useEffect(() => {
-    setCurrentPage(1);
-  }, [searchTerm, filterCategory]);
 
   const handleEdit = (item) => {
     setEditingId(item._id);
@@ -349,7 +338,7 @@ const NewsManager = ({ confirmDelete }) => {
       <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-4 mb-6 flex flex-col md:flex-row gap-4 items-stretch md:items-center justify-between">
         <div className="flex items-center bg-gray-100 rounded-xl p-1 gap-1">
           <button
-            onClick={() => setFilterCategory("all")}
+            onClick={() => { if (filterCategory !== "all") { setFilterCategory("all"); setCurrentPage(1); setLoading(true); setError(null); } }}
             className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all ${
               filterCategory === "all"
                 ? "bg-white text-blue-600 shadow-sm"
@@ -359,7 +348,7 @@ const NewsManager = ({ confirmDelete }) => {
             All
           </button>
           <button
-            onClick={() => setFilterCategory("news")}
+            onClick={() => { if (filterCategory !== "news") { setFilterCategory("news"); setCurrentPage(1); setLoading(true); setError(null); } }}
             className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-1.5 ${
               filterCategory === "news"
                 ? "bg-white text-blue-600 shadow-sm"
@@ -370,7 +359,7 @@ const NewsManager = ({ confirmDelete }) => {
             <span>News</span>
           </button>
           <button
-            onClick={() => setFilterCategory("blog")}
+            onClick={() => { if (filterCategory !== "blog") { setFilterCategory("blog"); setCurrentPage(1); setLoading(true); setError(null); } }}
             className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-1.5 ${
               filterCategory === "blog"
                 ? "bg-white text-blue-600 shadow-sm"
@@ -389,7 +378,7 @@ const NewsManager = ({ confirmDelete }) => {
               type="text"
               placeholder="Search articles by title or keyword..."
               value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
+              onChange={(e) => { setSearchTerm(e.target.value); setCurrentPage(1); }}
               className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 text-sm"
             />
           </div>

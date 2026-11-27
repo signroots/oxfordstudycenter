@@ -1,5 +1,5 @@
 // components/Login.jsx
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Eye, EyeOff, Mail, Lock, AlertCircle, CheckCircle } from 'lucide-react';
 import { authService } from '../services/auth.service';
 

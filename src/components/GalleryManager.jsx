@@ -1,5 +1,5 @@
 // src/components/GalleryManager.jsx
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { Plus, Edit2, Trash2, Save, X, Upload, Loader, Image, ZoomIn, Search } from "lucide-react";
 import { galleryService } from "../services/gallery.service";
 
@@ -24,7 +24,7 @@ const GalleryManager = ({ confirmDelete }) => {
     fetchGallery();
   }, []);
 
-  const fetchGallery = async () => {
+  async function fetchGallery() {
     try {
       setLoading(true);
       setError(null);

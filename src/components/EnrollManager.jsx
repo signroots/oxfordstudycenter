@@ -26,7 +26,7 @@ const EnrollManager = () => {
     fetchEnrolls();
   }, []);
 
-  const fetchEnrolls = async () => {
+  async function fetchEnrolls() {
     try {
       setLoading(true);
       setError(null);
@@ -117,9 +117,6 @@ const EnrollManager = () => {
   const currentEnrolls = filteredEnrolls.slice(indexOfFirstItem, indexOfLastItem);
   const totalPages = Math.ceil(filteredEnrolls.length / itemsPerPage);
 
-  useEffect(() => {
-    setCurrentPage(1);
-  }, [searchTerm, filterCourse, sortBy]);
 
   const formatDate = (dateString) => {
     if (!dateString) return 'N/A';
@@ -322,7 +319,7 @@ const EnrollManager = () => {
               type="text"
               placeholder="Search by student name, email, phone, or course..."
               value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
+              onChange={(e) => { setSearchTerm(e.target.value); setCurrentPage(1); }}
               className="w-full pl-11 pr-4 py-2.5 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 text-sm"
             />
           </div>
@@ -332,7 +329,7 @@ const EnrollManager = () => {
               <Filter className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4 pointer-events-none" />
               <select
                 value={filterCourse}
-                onChange={(e) => setFilterCourse(e.target.value)}
+                onChange={(e) => { setFilterCourse(e.target.value); setCurrentPage(1); }}
                 className="w-full pl-10 pr-8 py-2.5 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 bg-white text-sm"
               >
                 <option value="all">All Courses</option>
@@ -348,7 +345,7 @@ const EnrollManager = () => {
           <div className="relative min-w-[150px]">
             <select
               value={sortBy}
-              onChange={(e) => setSortBy(e.target.value)}
+              onChange={(e) => { setSortBy(e.target.value); setCurrentPage(1); }}
               className="w-full px-4 py-2.5 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 bg-white text-sm"
             >
               <option value="newest">Newest First</option>

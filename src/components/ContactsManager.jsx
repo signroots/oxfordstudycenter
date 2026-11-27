@@ -1,8 +1,7 @@
 // src/components/ContactsManager.jsx
-import React, { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import {
   Search,
-  Filter,
   Star,
   Mail,
   Phone,
@@ -38,58 +37,43 @@ const ContactsManager = () => {
   const [contactToDelete, setContactToDelete] = useState(null);
   const itemsPerPage = 8;
 
-  useEffect(() => {
-    fetchContacts();
-  }, [filterType, activeTab]);
-
-  useEffect(() => {
-    if (activeTab === "summary") {
-      fetchReviewSummary();
-    }
-  }, [activeTab]);
-
-  const fetchContacts = async () => {
-    try {
-      setLoading(true);
-      setError(null);
-
-      let response;
-      if (activeTab === "reviews") {
-        response = await contactsService.getContacts("review");
-      } else if (filterType !== "all") {
-        response = await contactsService.getContacts(filterType);
-      } else {
-        response = await contactsService.getContacts();
-      }
-
+  const fetchContacts = useCallback(() => {
+    const type = activeTab === "reviews" ? "review" : filterType !== "all" ? filterType : undefined;
+    return contactsService.getContacts(type).then((response) => {
       const responseData = response?.data;
       if (responseData) {
         setContacts(Array.isArray(responseData) ? responseData : []);
       } else {
         setContacts([]);
       }
-    } catch (err) {
+    }).catch((err) => {
       console.error("Error fetching contacts:", err);
       setError(err.response?.data?.message || "Failed to fetch contacts");
       setContacts([]);
-    } finally {
+    }).finally(() => {
       setLoading(false);
-    }
-  };
+    });
+  }, [filterType, activeTab]);
 
-  const fetchReviewSummary = async () => {
-    try {
-      setSummaryLoading(true);
-      const response = await contactsService.getReviewSummary();
+  function fetchReviewSummary() {
+    return contactsService.getReviewSummary().then((response) => {
       const summaryData = response?.data || response;
       setReviewSummary(summaryData);
-    } catch (err) {
+    }).catch((err) => {
       console.error("Error fetching review summary:", err);
       setError("Failed to fetch review summary");
-    } finally {
+    }).finally(() => {
       setSummaryLoading(false);
-    }
-  };
+    });
+  }
+
+  useEffect(() => {
+    fetchContacts();
+  }, [fetchContacts]);
+
+  useEffect(() => {
+    if (activeTab === "summary") fetchReviewSummary();
+  }, [activeTab]);
 
   const handleDeleteSubmission = async () => {
     if (!contactToDelete) return;
@@ -132,10 +116,6 @@ const ContactsManager = () => {
   const indexOfFirstItem = indexOfLastItem - itemsPerPage;
   const currentContacts = filteredContacts.slice(indexOfFirstItem, indexOfLastItem);
   const totalPages = Math.ceil(filteredContacts.length / itemsPerPage);
-
-  useEffect(() => {
-    setCurrentPage(1);
-  }, [searchTerm, filterType, activeTab]);
 
   const formatDate = (dateString) => {
     if (!dateString) return "N/A";
@@ -293,6 +273,9 @@ const ContactsManager = () => {
           <button
             onClick={() => {
               setActiveTab("all");
+              if (activeTab !== "all" || filterType !== "all") setLoading(true);
+              setError(null);
+              setCurrentPage(1);
               setFilterType("all");
               setSearchTerm("");
             }}
@@ -308,6 +291,9 @@ const ContactsManager = () => {
           <button
             onClick={() => {
               setActiveTab("reviews");
+              if (activeTab !== "reviews" || filterType !== "review") setLoading(true);
+              setError(null);
+              setCurrentPage(1);
               setFilterType("review");
               setSearchTerm("");
             }}
@@ -323,6 +309,9 @@ const ContactsManager = () => {
           <button
             onClick={() => {
               setActiveTab("summary");
+              if (activeTab !== "summary") { setLoading(true); setSummaryLoading(true); }
+              setError(null);
+              setCurrentPage(1);
               setSearchTerm("");
             }}
             className={`flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-1.5 ${
@@ -428,7 +417,7 @@ const ContactsManager = () => {
               type="text"
               placeholder="Search by name, email, subject, keyword..."
               value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
+              onChange={(e) => { setSearchTerm(e.target.value); setCurrentPage(1); }}
               className="w-full pl-11 pr-4 py-2.5 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 text-sm"
             />
           </div>
@@ -436,7 +425,7 @@ const ContactsManager = () => {
             <div className="min-w-[180px]">
               <select
                 value={filterType}
-                onChange={(e) => setFilterType(e.target.value)}
+                onChange={(e) => { setFilterType(e.target.value); setCurrentPage(1); setLoading(true); setError(null); }}
                 className="w-full px-4 py-2.5 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 bg-white text-sm"
               >
                 <option value="all">All Categories</option>
