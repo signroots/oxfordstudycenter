@@ -18,6 +18,8 @@ import {
 } from "lucide-react";
 import { coursesService } from "../services/courses.service";
 
+const DEFAULT_COURSE_IMAGE = "/oweoc-logo.png";
+
 const CoursesManager = ({ confirmDelete }) => {
   const [courses, setCourses] = useState([]);
   const [categories, setCategories] = useState([]);
@@ -213,6 +215,10 @@ const CoursesManager = ({ confirmDelete }) => {
 
       if (formData.image) {
         formDataToSend.append("image", formData.image);
+      } else if (!formData.imagePreview) {
+        const response = await fetch(DEFAULT_COURSE_IMAGE);
+        if (!response.ok) throw new Error("Failed to load the default course image");
+        formDataToSend.append("image", await response.blob(), "oweoc-logo.png");
       }
 
       if (editingId) {
@@ -282,8 +288,8 @@ const CoursesManager = ({ confirmDelete }) => {
 
   const handleImageError = (e) => {
     e.target.onerror = null;
-    e.target.src =
-      "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjE1MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjE1MCIgZmlsbD0iI2VlZSIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LXNpemU9IjE0IiBmaWxsPSIjOTk5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkeT0iLjNlbSI+Tm8gSW1hZ2U8L3RleHQ+PC9zdmc+";
+    e.target.src = DEFAULT_COURSE_IMAGE;
+    e.target.classList.replace("object-cover", "object-contain");
   };
 
   const getModeColor = (mode) => {
@@ -478,12 +484,18 @@ const CoursesManager = ({ confirmDelete }) => {
                   required
                 >
                   <option value="">Select a category</option>
-                  {editingId && formData.category && !["Fashion Design", "Beauty", "IT"].includes(formData.category) && (
+                  {editingId && formData.category && ![
+                    "Information Technology (IT)",
+                    "Advanced Diploma in Cosmetology and Beauty Therapy",
+                    "Fashion Design and Garment Technology (FDGT)",
+                    "Others",
+                  ].includes(formData.category) && (
                     <option value={formData.category}>{formData.category}</option>
                   )}
-                  <option value="Fashion Design">Fashion Design</option>
-                  <option value="Beauty">Beauty</option>
-                  <option value="IT">IT</option>
+                  <option value="Information Technology (IT)">Information Technology (IT)</option>
+                  <option value="Advanced Diploma in Cosmetology and Beauty Therapy">Advanced Diploma in Cosmetology and Beauty Therapy</option>
+                  <option value="Fashion Design and Garment Technology (FDGT)">Fashion Design and Garment Technology (FDGT)</option>
+                  <option value="Others">Others</option>
                 </select>
               </div>
             </div>
@@ -579,14 +591,14 @@ const CoursesManager = ({ confirmDelete }) => {
             {/* Image Upload */}
             <div className="md:col-span-2">
               <label className="block text-sm font-medium text-gray-700 mb-1">
-                Course Image
+                Course Image (optional)
               </label>
               <div className="flex items-start gap-4">
                 <label className="flex-1 cursor-pointer">
                   <div className="flex items-center justify-center px-4 py-6 border-2 border-dashed border-gray-300 rounded-xl hover:border-blue-600 transition-colors bg-gray-50">
                     <Upload className="w-5 h-5 text-gray-400 mr-2" />
                     <span className="text-gray-500 text-sm">
-                      {formData.image ? formData.image.name : "Click to upload image (max 5MB)"}
+                      {formData.image ? formData.image.name : "Click to upload an image (max 5MB). The logo is used by default."}
                     </span>
                   </div>
                   <input
@@ -596,22 +608,22 @@ const CoursesManager = ({ confirmDelete }) => {
                     className="hidden"
                   />
                 </label>
-                {formData.imagePreview && (
                   <div className="relative flex-shrink-0">
                     <img
-                      src={formData.imagePreview}
+                      src={formData.imagePreview || DEFAULT_COURSE_IMAGE}
                       alt="Preview"
-                      className="w-32 h-20 object-cover rounded-xl border border-gray-200"
+                      className={`w-32 h-20 ${formData.imagePreview ? "object-cover" : "object-contain"} rounded-xl border border-gray-200 bg-white`}
                       onError={handleImageError}
                     />
+                    {formData.imagePreview && (
                     <button
                       onClick={() => setFormData({ ...formData, image: null, imagePreview: "" })}
                       className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full p-1 hover:bg-red-600 shadow"
                     >
                       <X className="w-3 h-3" />
                     </button>
+                    )}
                   </div>
-                )}
               </div>
             </div>
           </div>
@@ -676,9 +688,9 @@ const CoursesManager = ({ confirmDelete }) => {
               {/* Course Image */}
               <div className="relative h-44 bg-gray-100 overflow-hidden">
                 <img
-                  src={course.image}
+                  src={course.image || DEFAULT_COURSE_IMAGE}
                   alt={course.courseName}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  className={`w-full h-full ${course.image ? "object-cover" : "object-contain"} group-hover:scale-105 transition-transform duration-300`}
                   onError={handleImageError}
                 />
                 {/* Mode badge on image */}

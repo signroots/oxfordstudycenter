@@ -1,5 +1,15 @@
 @import "tailwindcss";
 
+@layer base {
+  :where(button, select, input[type="checkbox"], input[type="radio"], input[type="file"], a[href], summary):not(:disabled) {
+    cursor: pointer;
+  }
+
+  :where(button, select, input):disabled {
+    cursor: not-allowed;
+  }
+}
+
 @theme {
   /* OWEOC Brand Design Tokens */
   --color-brand-primary: #0752AC;
