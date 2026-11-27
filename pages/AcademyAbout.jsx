@@ -23,6 +23,7 @@ import {
 } from "../components/landing/LandingUI";
 import LandingStories from "../components/landing/LandingStories";
 import Shaiju from "../assets/courses/shaiju-sir.png";
+import Pravitha from "../assets/courses/pravitha-mam.png";
 import founderPlaceholder from "../assets/founder-placeholder.svg";
 
 const founders = [
@@ -37,6 +38,7 @@ At OWEOC, we believe that every woman deserves an opportunity to dream, learn, a
   },
   {
     name: "Pravitha",
+    image: Pravitha,
     bio: `Hello, I'm Pravitha.
 
 My passion is to see women become confident, skilled, and independent. I strongly believe that every woman has unique talents and the potential to achieve her dreams when given the right guidance and opportunities.
