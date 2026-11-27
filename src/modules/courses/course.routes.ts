@@ -3,6 +3,7 @@
 import { Router } from "express";
 import * as courseController from "./course.controller";
 import { upload } from "../../middleware/upload.middleware";
+import { protectAdmin } from "../../middleware/auth.middleware";
 
 const router = Router();
 
@@ -21,6 +22,9 @@ router.get(
   "/categories/all",
   courseController.getCategories
 );
+
+router.get("/admin/all", protectAdmin, courseController.getAdminCourses);
+router.get("/admin/:id", protectAdmin, courseController.getAdminCourse);
 
 router.get(
   "/category/:category",

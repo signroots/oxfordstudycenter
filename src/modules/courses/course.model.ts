@@ -38,8 +38,13 @@ const courseSchema = new Schema<CourseDocument>(
     ],
     amount: {
       type: Number,
-      required: true,
+      required: function (this: CourseDocument) {
+        return this.onlineAmount == null && this.offlineAmount == null;
+      },
     },
+    onlineAmount: { type: Number },
+    offlineAmount: { type: Number },
+    hidePriceFromPublic: { type: Boolean, default: false },
 
     image: {
       type: String,

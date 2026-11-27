@@ -11,6 +11,7 @@ import newsRoutes from "./modules/news/news.routes";
 import demoRoutes from "./modules/demo/demo.routes";
 import instructorRoutes from "./modules/instructor/instructor.routes";
 import enrollRoutes from "./modules/enroll/enroll.routes";
+import courseFeeEnquiryRoutes from "./modules/course-fee-enquiries/course-fee-enquiry.routes";
 import { protectAdmin } from "./middleware/auth.middleware";
 import { rateLimit } from "express-rate-limit";
 
@@ -77,5 +78,6 @@ app.use("/api/news", newsRoutes);
 app.use("/api/demo", demoRoutes);
 app.use("/api/instructors", instructorRoutes);
 app.use("/api/enroll", enrollRoutes);
+app.use("/api/course-fee-enquiries", courseFeeEnquiryRoutes);
 app.use(errorMiddleware);
 export default app;

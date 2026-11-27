@@ -3,6 +3,7 @@
 import { Request, Response } from "express";
 import * as courseService from "./course.service";
 import asyncHandler from "../../utils/asyncHandler";
+import { ICourse } from "./course.types";
 
 interface CourseParams {
   id: string;
@@ -12,16 +13,32 @@ interface CategoryParams {
   category: string;
 }
 
+// Some forms submit a legacy amount placeholder when mode-specific prices are used.
+const courseFields = (body: Record<string, unknown>) => {
+  const data = { ...body };
+  const amount = data.amount;
+  const hasModePrice = [data.onlineAmount, data.offlineAmount].some(
+    (value) => value != null && value !== ""
+  );
+  if (
+    hasModePrice &&
+    (amount == null || amount === "" || amount === "NaN" ||
+      (typeof amount === "number" && Number.isNaN(amount)))
+  ) {
+    delete data.amount;
+  }
+  return data;
+};
+
 export const createCourse = asyncHandler(
   async (req: Request, res: Response) => {
 
     const image = (req.file as any)?.location;
 
     const course = await courseService.createCourse({
-      ...req.body,
-      amount: Number(req.body.amount),
+      ...courseFields(req.body),
       image,
-    });
+    } as ICourse);
 
     res.status(201).json({
       success: true,
@@ -37,7 +54,7 @@ export const getCourses = asyncHandler(
 
     res.status(200).json({
       success: true,
-      data: courses,
+      data: courses.map(courseService.publicCourse),
     });
   }
 );
@@ -55,7 +72,7 @@ export const getSingleCourse = asyncHandler(
 
     res.status(200).json({
       success: true,
-      data: course,
+      data: course ? courseService.publicCourse(course) : null,
     });
   }
 );
@@ -73,10 +90,20 @@ export const getCoursesByCategory = asyncHandler(
 
     res.status(200).json({
       success: true,
-      data: courses,
+      data: courses.map(courseService.publicCourse),
     });
   }
 );
+
+export const getAdminCourses = asyncHandler(async (_req: Request, res: Response) => {
+  const courses = await courseService.getCourses();
+  res.status(200).json({ success: true, data: courses });
+});
+
+export const getAdminCourse = asyncHandler(async (req: Request<CourseParams>, res: Response) => {
+  const course = await courseService.getSingleCourse(req.params.id);
+  res.status(200).json({ success: true, data: course });
+});
 
 export const getCategories = asyncHandler(
   async (_req: Request, res: Response) => {
@@ -100,15 +127,12 @@ export const updateCourse = asyncHandler(
     const image = (req.file as any)?.location;
 
     const updatedData = {
-      ...req.body,
+      ...courseFields(req.body),
 
       ...(image && {
         image,
       }),
 
-      ...(req.body.amount && {
-        amount: Number(req.body.amount),
-      }),
     };
 
     const course =

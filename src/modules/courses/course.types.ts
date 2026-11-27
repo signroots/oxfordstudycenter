@@ -5,7 +5,10 @@ export interface ICourse {
   category: string;
   description: string;
   duration: string;
-  mode: "online" | "offline";
-  amount: number;
+  mode: ("online" | "offline")[];
+  amount?: number;
+  onlineAmount?: number;
+  offlineAmount?: number;
+  hidePriceFromPublic?: boolean;
   image?: string;
 }

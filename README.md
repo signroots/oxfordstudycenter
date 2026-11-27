@@ -110,6 +110,20 @@ After logging in, send `Authorization: Bearer <token>` for admin registration, c
 | `PUT`    | `/api/courses/:id`                | Multipart | Update course (`image` optional, fields)                                                       |
 | `DELETE` | `/api/courses/:id`                | —         | Delete course                                                                                  |
 
+Courses can also store mode-specific prices in `onlineAmount` and `offlineAmount`. For a hybrid course, send both `online` and `offline` as `mode` values and include both amounts. To edit either price, send the relevant field in `PUT /api/courses/:id`; omitted fields retain their existing values. The existing `amount` field remains supported for courses using a single price. These fields are accepted on both create and update, in JSON or multipart form data.
+
+Course GET responses include the stored `amount`, `onlineAmount`, and `offlineAmount` when present. For older courses, the saved `amount` is used as the fallback for each available mode. Explicit mode-specific prices take precedence. All price fields accept zero, including the multipart string `"0"`; the admin app uses zero for an undisclosed fee.
+
+Set `hidePriceFromPublic` to `true` when creating or updating a course to hide all its price fields from the public course list, category, and detail responses. The default is `false`, including for existing courses. Public responses never expose the setting itself. Admins can retrieve prices and the setting using `GET /api/courses/admin/all` or `GET /api/courses/admin/:id` with an admin bearer token. Multipart values `"true"` and `"false"` are supported.
+
+### Course fee enquiries (`/api/course-fee-enquiries`)
+
+- `POST /api/course-fee-enquiries` is public and accepts JSON with required `fullName`, `phoneNumber`, and `course` (the course's MongoDB ID), plus optional `email`. It returns the created enquiry with status 201. An invalid request returns 400, an unknown course returns 404, and a repeated enquiry with the same phone number and course returns 409. Phone numbers are trimmed and otherwise matched exactly. A unique MongoDB index on `course` and `phoneNumber` enforces this rule.
+- `GET /api/course-fee-enquiries` requires an admin bearer token and returns enquiries newest first, with `course` populated with the current course document and its price fields (including prices hidden from the public). Legacy `amount` values are used as mode-specific fallbacks. If a course was deleted, its populated value is `null`.
+- The list accepts `page` (default 1), `limit` (default 20, maximum 100), and optional `status` (`pending`, `called`, or `cancelled`). For example, `?page=2&limit=10&status=pending`. The response includes `pagination: { page, limit, total, totalPages }`, with totals reflecting the filter. Older records with missing or null status are included in the pending filter. Invalid parameters return 400.
+- Every enquiry has a callback `status`: `pending` (default), `called`, or `cancelled`. Existing records without a status are returned as `pending`.
+- `PATCH /api/course-fee-enquiries/:id/status` requires an admin bearer token and accepts JSON such as `{ "status": "called" }`. It returns the updated enquiry with its course populated; invalid input returns 400 and a missing enquiry returns 404.
+
 ### 📸 Gallery (`/api/gallery`)
 
 | Method   | Endpoint           | Type      | Description                                       |
