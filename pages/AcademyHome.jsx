@@ -12,11 +12,8 @@ import { useAcademyData } from "../context/AcademyContext";
 import { getPrimaryDisplayContact } from "../utils/academyUtils";
 import {
   categoryHref,
-  imageSource,
-  itemsFrom,
   normalizeCourses,
   normalizeGallery,
-  textValue,
 } from "../utils/landingData.mjs";
 import {
   DemoDialog,
@@ -31,7 +28,7 @@ import AcademyStats from "../components/landing/AcademyStats";
 import EventAnnouncement from "../components/landing/EventAnnouncement";
 import CourseTile from "../components/site/CourseTile";
 import CertificationHighlights from "../components/site/CertificationHighlights";
-import fashionWorkspace from "../assets/fashion-workspace.png";
+import oxfordFrontView from "../assets/oxford-front-view.png";
 import {
   COURSE_CATEGORIES,
   courseInCategory,
@@ -74,10 +71,9 @@ const STEPS = [
   ],
 ];
 
-export default function AcademyHome() {
+export default function AcademyHome({ showEventAnnouncement = true }) {
   const {
     courses: rawCourses,
-    heroData,
     gallery,
     allData,
     loading,
@@ -101,14 +97,6 @@ export default function AcademyHome() {
   const [demoOpen, setDemoOpen] = useState(false);
   const closeDemo = useCallback(() => setDemoOpen(false), []);
   const { phone, email } = getPrimaryDisplayContact(allData);
-  const heroes = itemsFrom(heroData);
-  const heroImage =
-    imageSource(heroes[0]?.image) || galleryItems[0]?.image || "";
-  const heroAlt =
-    textValue(heroes[0]?.title) ||
-    galleryItems[0]?.title ||
-    "A glimpse of OWEOC";
-  const detailPhoto = galleryItems.find((item) => item.image !== heroImage);
   const whyPhoto = galleryItems[1] || galleryItems[0];
   const filteredCourses =
     selectedCategory === "all"
@@ -137,7 +125,7 @@ export default function AcademyHome() {
   return (
     <div className="oweoc-home">
       <SiteSeo />
-      <EventAnnouncement />
+      {showEventAnnouncement && <EventAnnouncement />}
       <a className="ow-skip-link" href="#ow-main">
         Skip to content
       </a>
@@ -183,64 +171,8 @@ export default function AcademyHome() {
                 </p>
               </div>
             </div>
-            <div className="ow-hero-visual">
-              <div className="ow-hero-orbit" aria-hidden="true" />
-              <div className="ow-hero-photo">
-                <Media
-                  src={heroImage}
-                  alt={heroAlt}
-                  eager
-                  fallback={
-                    <img
-                      src={fashionWorkspace}
-                      alt="Illustration of a fashion design workspace"
-                    />
-                  }
-                />
-                {heroImage && (
-                  <div className="ow-photo-caption">
-                    <span>THE OWEOC EXPERIENCE</span>
-                    <strong>
-                      Make room for
-                      <br />
-                      your imagination.
-                    </strong>
-                  </div>
-                )}
-              </div>
-              <div className="ow-hero-sticker">
-                <Icon name="sparkle" size={28} />
-                <span>
-                  Made for
-                  <br />
-                  <strong>your next chapter.</strong>
-                </span>
-              </div>
-              <div className="ow-hero-detail">
-                {detailPhoto ? (
-                  <Media
-                    src={detailPhoto.image}
-                    alt={detailPhoto.title || "OWEOC gallery"}
-                  />
-                ) : (
-                  <div className="ow-detail-art">
-                    <Icon name="scissors" size={44} />
-                    <span>
-                      Ideas into
-                      <br />
-                      <strong>possibilities.</strong>
-                    </span>
-                  </div>
-                )}
-              </div>
-              <div className="ow-hero-label">
-                <span className="ow-label-dot" />
-                CREATIVITY STARTS HERE
-                <Icon name="diagonal" size={18} />
-              </div>
-              <span className="ow-hero-spark" aria-hidden="true">
-                ✳
-              </span>
+            <div className="ow-hero-visual ow-hero-building">
+              <img src={oxfordFrontView} alt="Front view of Oxford" fetchPriority="high" />
             </div>
           </div>
           <div className="ow-container">

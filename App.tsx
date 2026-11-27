@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { AcademyProvider } from "./context/AcademyContext";
@@ -25,6 +25,7 @@ import "./styles/academy-landing.css";
 import "./styles/academy-site.css";
 import GalleryDetail from "./pages/GalleryDetail";
 import NotFound from "./pages/NotFound";
+import logo from "./assets/logo.png";
 
 /** Keep existing bookmarks, query parameters and section links working. */
 function LegacyAcademyRedirect() {
@@ -37,8 +38,19 @@ function LegacyAcademyRedirect() {
 
 function App() {
   const siteRef = useRef<HTMLDivElement>(null);
+  const [showWelcome, setShowWelcome] = useState(true);
   useSmoothScrolling();
   useSiteMotion(siteRef);
+  useEffect(() => {
+    const timer = window.setTimeout(() => setShowWelcome(false), 3000);
+    return () => window.clearTimeout(timer);
+  }, []);
+  useEffect(() => {
+    const site = siteRef.current;
+    if (showWelcome) site?.setAttribute("inert", "");
+    else site?.removeAttribute("inert");
+    return () => site?.removeAttribute("inert");
+  }, [showWelcome]);
   useEffect(() => {
     document.body.classList.add("oweoc-site-active");
     return () => document.body.classList.remove("oweoc-site-active");
@@ -48,7 +60,8 @@ function App() {
 
   return (
     <AcademyProvider initialStoreId={defaultStoreId}>
-      <div ref={siteRef} className="oweoc-home ow-site">
+      {showWelcome && <div className="ow-welcome" role="status" aria-label="Welcome to OWEOC. Transform Dream Into Reality."><div className="ow-welcome-orbit ow-welcome-orbit-one" aria-hidden="true" /><div className="ow-welcome-orbit ow-welcome-orbit-two" aria-hidden="true" /><div className="ow-welcome-content"><div className="ow-welcome-logo"><img src={logo} alt="" /></div><span className="ow-welcome-eyebrow">OXFORD WOMEN EMPOWERMENT</span><p>Transform Dream<br /><span>Into Reality</span></p><div className="ow-welcome-progress" aria-hidden="true"><span /></div><span className="ow-welcome-caption">LEARN <b>·</b> CREATE <b>·</b> INSPIRE</span></div></div>}
+      <div ref={siteRef} className="oweoc-home ow-site" aria-hidden={showWelcome || undefined}>
         <Helmet>
           <link rel="preconnect" href="https://fonts.googleapis.com" />
           <link
@@ -64,7 +77,7 @@ function App() {
         <ScrollToTop />
         <Routes>
           <Route path="/">
-            <Route index element={<AcademyHome />} />
+            <Route index element={<AcademyHome showEventAnnouncement={!showWelcome} />} />
             <Route path="courses" element={<AcademyCourses />} />
             <Route
               path="courses/category/:categoryName"

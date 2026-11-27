@@ -253,16 +253,6 @@ body.oweoc-home-active .academy-back-to-top {
   color: var(--ow-muted);
 }
 
-.oweoc-home .ow-nav-courses { position: relative; }
-.oweoc-home .ow-nav-courses summary { cursor: pointer; list-style: none; font-weight: 600; }
-.oweoc-home .ow-nav-courses summary::-webkit-details-marker { display: none; }
-.oweoc-home .ow-nav-courses summary::after { content: ' ▾'; }
-.oweoc-home .ow-nav-course-menu { position: absolute; top: 100%; left: -18px; z-index: 20; width: min(340px, calc(100vw - 48px)); padding: 10px; background: white; border: 1px solid #dce7f0; border-radius: 10px; box-shadow: 0 12px 30px rgba(16, 36, 59, .14); }
-.oweoc-home .ow-nav-course-menu a { display: block; padding: 9px 12px; white-space: normal; line-height: 1.4; }
-@media (max-width: 1050px) {
-  .oweoc-home .ow-nav-course-menu { position: static; box-shadow: none; margin-top: 8px; }
-}
-
 .oweoc-home .ow-nav {
   display: flex;
   align-items: center;
@@ -664,7 +654,6 @@ body.oweoc-home-active .academy-back-to-top {
 @media (prefers-reduced-motion: no-preference) {
   .oweoc-home .ow-event-overlay { animation: ow-overlay-enter .3s ease-out both; }
   .oweoc-home .ow-event-modal { animation: ow-dialog-enter .4s cubic-bezier(.22, 1, .36, 1) both; }
-  .oweoc-home .ow-nav-course-menu { animation: ow-dropdown-enter .2s ease-out both; transform-origin: top center; }
   .oweoc-home .ow-school-placeholder { transition: transform .4s ease; }
   .oweoc-home .ow-school-card:hover .ow-school-placeholder { transform: scale(1.025); }
   .oweoc-home .ow-course-filters button { transition: color .2s, background-color .2s, border-color .2s, box-shadow .2s; }
@@ -674,7 +663,6 @@ body.oweoc-home-active .academy-back-to-top {
 }
 @keyframes ow-overlay-enter { from { opacity: 0; } to { opacity: 1; } }
 @keyframes ow-dialog-enter { from { opacity: 0; transform: translateY(16px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
-@keyframes ow-dropdown-enter { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
 
 .oweoc-home .ow-certification-badges { display: flex; flex-wrap: wrap; gap: 7px; }
 .oweoc-home .ow-certification-badges span { display: inline-flex; align-items: center; padding: 6px 10px; border: 1px solid #bddbd1; border-radius: 7px; color: #17674f; background: #edf9f4; font-size: 12px; font-weight: 800; line-height: 1.35; }
@@ -3001,6 +2989,32 @@ body.oweoc-home-active .academy-back-to-top {
   letter-spacing: .5px;
   color: #a4d7ff;
 }
+
+.oweoc-home .ow-hero-visual.ow-hero-building { isolation: isolate; height: auto; aspect-ratio: 4 / 3; padding: 14px; overflow: visible; border-radius: 36px 100px 36px 36px; background: linear-gradient(145deg, #d7edff, #b2d5f3 48%, #f5e4d4); box-shadow: 0 24px 55px #164e7e24; }
+.oweoc-home .ow-hero-building::before { content: ''; position: absolute; z-index: -1; inset: 7px; border: 1px solid #ffffffc9; border-radius: 30px 94px 30px 30px; pointer-events: none; }
+.oweoc-home .ow-hero-building > img { display: block; width: 100%; height: 100%; object-fit: cover; border: 5px solid #fff; border-radius: 24px 86px 24px 24px; box-shadow: 0 12px 30px #173f6133; }
+.ow-welcome { position: fixed; z-index: 10000; inset: 0; display: grid; place-items: center; overflow: hidden; isolation: isolate; padding: 24px; background: radial-gradient(ellipse at 50% 38%, #164b7b 0%, #0c2b4d 48%, #07172b 100%); color: #fff; text-align: center; }
+.ow-welcome::before { content: ''; position: absolute; z-index: -1; inset: 0; background: radial-gradient(circle at 20% 22%, #6fcaff24, transparent 30%), radial-gradient(circle at 80% 78%, #5a9dea1c, transparent 30%); }
+.ow-welcome-content { position: relative; z-index: 1; width: min(100%, 680px); }
+.ow-welcome-logo { display: grid; place-items: center; width: 100px; height: 100px; margin: 0 auto 27px; border: 1px solid #ffffff8a; border-radius: 28px; background: #fff; box-shadow: 0 14px 44px #06172d70, 0 0 0 9px #ffffff0a; }
+.ow-welcome-content img { display: block; width: 80px; height: 80px; object-fit: contain; }
+.ow-welcome-eyebrow { display: block; color: #b2ddf9; font-family: Manrope, sans-serif; font-size: 10px; font-weight: 800; letter-spacing: .25em; }
+.ow-welcome-content p { margin: 18px 0 0; font-family: Manrope, sans-serif; font-size: clamp(39px, 6.5vw, 72px); font-weight: 800; letter-spacing: -.055em; line-height: 1.12; text-shadow: 0 5px 28px #07172b66; }
+.ow-welcome-content p span { color: #89d4ff; }
+.ow-welcome-progress { width: 130px; height: 3px; overflow: hidden; margin: 32px auto 18px; border-radius: 4px; background: #ffffff30; }
+.ow-welcome-progress span { display: block; width: 100%; height: 100%; background: linear-gradient(90deg, #59b9f3, #d2f1ff); transform-origin: left; animation: ow-welcome-progress 3s linear both; }
+.ow-welcome-caption { color: #b6cfe2; font-family: Manrope, sans-serif; font-size: 10px; font-weight: 700; letter-spacing: .22em; }
+.ow-welcome-caption b { color: #70bdec; padding: 0 4px; }
+.ow-welcome-orbit { position: absolute; z-index: -1; width: min(75vw, 820px); aspect-ratio: 1; border: 1px solid #b1dfff1c; border-radius: 50%; pointer-events: none; }
+.ow-welcome-orbit-one { transform: translate(-34%, -9%); }
+.ow-welcome-orbit-two { transform: translate(34%, 9%); }
+@media (prefers-reduced-motion: no-preference) { .ow-welcome-content { animation: ow-welcome-enter .8s cubic-bezier(.22, 1, .36, 1) both; } .ow-welcome-orbit { animation: ow-welcome-glow 3s ease-in-out both; } }
+@keyframes ow-welcome-enter { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes ow-welcome-glow { from { opacity: .25; } to { opacity: 1; } }
+@keyframes ow-welcome-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .ow-welcome-progress span { animation: none; } }
+@media (prefers-reduced-motion: no-preference) { .oweoc-home .ow-hero-building > img { transition: transform .5s ease, box-shadow .5s ease; } .oweoc-home .ow-hero-building:hover > img { transform: scale(1.015); box-shadow: 0 18px 38px #173f6140; } }
+@media (max-width: 540px) { .oweoc-home .ow-hero-visual.ow-hero-building { padding: 10px; border-radius: 26px 65px 26px 26px; } .oweoc-home .ow-hero-building::before { border-radius: 20px 59px 20px 20px; } .oweoc-home .ow-hero-building > img { border-width: 4px; border-radius: 18px 55px 18px 18px; } }
 
 /* Keep the three category illustrations above their text at every width. */
 .oweoc-home .ow-school-card:not(.ow-school-flagship) { display: block; }

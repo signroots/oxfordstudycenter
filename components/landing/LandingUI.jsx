@@ -9,7 +9,6 @@ import React, {
 import { Link, useLocation } from "react-router-dom";
 import logo from "../../assets/logo.png";
 import { socialLinks, categoryHref } from "../../utils/landingData.mjs";
-import { COURSE_CATEGORIES } from "../../utils/courseCategories.mjs";
 import { scrollToPageTop } from "../../utils/scroll";
 import { FOOTER_SOCIAL_LINKS } from "../../config/footerSocials.mjs";
 
@@ -226,17 +225,7 @@ export function LandingHeader() {
             className={"ow-nav" + (open ? " is-open" : "")}
             aria-label="Main navigation"
           >
-            {links.map(([to, label]) => to === "/courses" ? (
-              <details className="ow-nav-courses" key={to}>
-                <summary className={isCurrent(to) ? "is-active" : ""}>Courses</summary>
-                <div className="ow-nav-course-menu">
-                  <Link to="/courses" onClick={event => { event.currentTarget.closest('details').open = false; setOpen(false); }}>All Courses</Link>
-                  {COURSE_CATEGORIES.map(category => (
-                    <Link key={category.key} to={categoryHref(category.name)} onClick={event => { event.currentTarget.closest('details').open = false; setOpen(false); }}>{category.title}</Link>
-                  ))}
-                </div>
-              </details>
-            ) : (
+            {links.map(([to, label]) => (
               <Link
                 key={to}
                 to={to}

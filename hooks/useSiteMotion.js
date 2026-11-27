@@ -13,7 +13,7 @@ const CONTENT = [
 ].join(', ');
 const CARDS = [
   '.ow-school-card', '.ow-course-card', '.ow-review', '.ow-editorial-card',
-  '.ow-gallery-card', '.ow-pathway-card', '.ow-instructor-card',
+  '.ow-gallery-card', '.ow-pathway-card', '.ow-instructor-card', '.ow-founder-card',
   '.ow-showcase-item', '.ow-steps > li', '.ow-benefit',
 ].join(', ');
 const TARGETS = [INTRO, VISUAL, CONTENT, CARDS].join(', ');
