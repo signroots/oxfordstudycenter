@@ -3,12 +3,14 @@ import { Link } from 'react-router-dom';
 import API_ENDPOINTS from '../../config/endpoints';
 import { DemoDialog, Icon } from './LandingUI';
 import eventImage from '../../assets/event-placeholder.svg';
+import EventRegistrationForm from '../site/EventRegistrationForm';
 
 export default function EventAnnouncement() {
   const [events, setEvents] = useState([]);
   const [total, setTotal] = useState(0);
   const [index, setIndex] = useState(0);
   const [open, setOpen] = useState(true);
+  const [registering, setRegistering] = useState(false);
   const touchStart = useRef(null);
   const close = useCallback(() => setOpen(false), []);
 
@@ -37,7 +39,7 @@ export default function EventAnnouncement() {
   const canNavigate = total > 1 && events.length > 1;
   const move = direction => setIndex(current => (current + direction + events.length) % events.length);
   const onTouchEnd = touch => {
-    if (touchStart.current !== null && canNavigate) {
+    if (touchStart.current !== null && canNavigate && !registering) {
       const distance = touch.changedTouches[0].clientX - touchStart.current;
       if (Math.abs(distance) > 50) move(distance < 0 ? 1 : -1);
     }
@@ -54,12 +56,15 @@ export default function EventAnnouncement() {
           <span className="ow-event-art-caption">Good things happen<br /><strong>when we come together.</strong></span>
         </div>
         <div className="ow-event-modal-content" aria-live="polite">
+          {registering ? <EventRegistrationForm eventId={event._id} eventTitle={event.title} onCancel={() => setRegistering(false)} /> : <>
           <p className="ow-event-kicker"><span /> YOU'RE INVITED</p>
           <h2>{event.title}</h2>
           {event.description && <p className="ow-event-description">{event.description}</p>}
           <div className="ow-event-meta">{date && <span><span className="ow-event-meta-icon"><Icon name="book" size={18} /></span><span><small>DATE</small><time dateTime={dateValue}>{date}</time></span></span>}{event.venue && <span><span className="ow-event-meta-icon"><Icon name="pin" size={18} /></span><span><small>VENUE</small>{event.venue}</span></span>}</div>
           <Link className="ow-button ow-event-action" to={'/event/' + encodeURIComponent(event._id)} onClick={close}>Discover this event <Icon name="diagonal" size={19} /></Link>
+          <button type="button" className="ow-button ow-button-outline ow-event-action ow-event-register" onClick={() => setRegistering(true)}>Register for this event <Icon name="diagonal" size={19} /></button>
           {canNavigate && <div className="ow-event-navigation" aria-label="Event navigation"><button type="button" onClick={() => move(-1)} aria-label="Previous event">←</button><span>{index + 1} / {events.length}</span><button type="button" onClick={() => move(1)} aria-label="Next event">→</button></div>}
+          </>}
         </div>
       </div>
     </div>

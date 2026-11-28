@@ -168,8 +168,8 @@ Institution phone, email, branding information, and social-link data are current
 | `/blog` | Redirect to blog listing |
 | `/news/:id` | News detail |
 | `/blog/:id` | Blog detail |
-| `/events-gallery` | Events listing |
-| `/events-gallery?tab=gallery` | Gallery |
+| `/events` | Events listing |
+| `/gallery` | Gallery |
 | `/event/:id` | Event detail |
 | `/gallery/:id` | Gallery detail |
 | `/privacy-and-policy` | Privacy document |

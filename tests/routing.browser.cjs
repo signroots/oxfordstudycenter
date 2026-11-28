@@ -21,8 +21,8 @@ const base = process.env.LANDING_URL || 'http://127.0.0.1:5173';
       await page.getByRole('heading', { name: /Turn your/ }).waitFor();
       assert.equal(new URL(page.url()).pathname, '/');
       const nav = page.getByRole('navigation', { name: 'Main navigation', includeHidden: true });
-      assert.deepEqual(await nav.locator('a').allTextContents(), ['Home', 'Contact', 'About', 'Courses', 'Gallery']);
-      for (const [label, target] of [['Contact', '/contact'], ['About', '/about'], ['Courses', '/courses'], ['Gallery', '/events-gallery?tab=gallery'], ['Home', '/']]) {
+      assert.deepEqual(await nav.locator('a').allTextContents(), ['Home', 'About', 'Courses', 'Events', 'Gallery', 'Contact']);
+      for (const [label, target] of [['Contact', '/contact'], ['About', '/about'], ['Courses', '/courses'], ['Events', '/events'], ['Gallery', '/gallery'], ['Home', '/']]) {
         if (width === 390) await page.getByRole('button', { name: 'Open menu' }).click();
         await nav.getByRole('link', { name: label, exact: true }).click();
         await page.waitForURL(base + target);
@@ -31,7 +31,7 @@ const base = process.env.LANDING_URL || 'http://127.0.0.1:5173';
         if (width === 390) assert.equal(await page.getByRole('button', { name: 'Open menu' }).getAttribute('aria-expanded'), 'false');
       }
     }
-    for (const [old, target] of [['/academy', '/'], ['/academy/contact?type=review', '/contact?type=review'], ['/academy/courses/category/Fashion%20Design?q=diploma', '/courses/category/Fashion%20Design?q=diploma'], ['/academy#courses', '/#courses'], ['/academy/news?tab=blog', '/news?tab=blog']]) {
+    for (const [old, target] of [['/academy', '/'], ['/academy/contact?type=review', '/contact?type=review'], ['/academy/courses/category/Fashion%20Design?q=diploma', '/courses/category/Fashion%20Design?q=diploma'], ['/academy#courses', '/#courses'], ['/academy/news?tab=blog', '/news?tab=blog'], ['/events-gallery', '/events'], ['/events-gallery?tab=gallery', '/gallery']]) {
       await page.goto(base + old);
       await page.waitForURL(base + target);
       await page.locator('h1').waitFor();

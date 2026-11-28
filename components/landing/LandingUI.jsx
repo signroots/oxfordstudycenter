@@ -168,7 +168,7 @@ export function LandingHeader() {
       pathname === target ||
       pathname.startsWith(target + "/") ||
       (target === "/courses" && pathname.startsWith("/course/")) ||
-      (target === "/events-gallery" && /^\/(event|gallery)\//.test(pathname))
+      (target === "/events" && pathname.startsWith("/event/"))
     );
   };
   const [open, setOpen] = useState(false);
@@ -185,7 +185,8 @@ export function LandingHeader() {
     ["/", "Home"],
     ["/about", "About"],
     ["/courses", "Courses"],
-    ["/events-gallery?tab=gallery", "Gallery"],
+    ["/events", "Events"],
+    ["/gallery", "Gallery"],
     ["/contact", "Contact"],
   ];
   useEffect(() => {
@@ -444,7 +445,8 @@ export function LandingFooter({ allData, schools, phone, email }) {
             <h3>Explore OWEOC</h3>
             <Link to="/about">About us</Link>
             <Link to="/courses">All courses</Link>
-            <Link to="/events-gallery">Gallery & events</Link>
+            <Link to="/events">Events</Link>
+            <Link to="/gallery">Gallery</Link>
             <Link to="/news">News & stories</Link>
             <Link to="/verification">Verification</Link>
           </div>

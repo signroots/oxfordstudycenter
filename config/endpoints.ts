@@ -58,6 +58,8 @@ export const API_ENDPOINTS = {
     // Get upcoming events in India time
     GET_UPCOMING: `${API_BASE_URL}/events/upcoming`,
 
+    REGISTER: `${API_BASE_URL}/event-registrations`,
+
     // Get event details
     GET_DETAILS: (eventId: string) =>
       `${API_BASE_URL}/events/${eventId}`,

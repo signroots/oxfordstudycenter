@@ -36,6 +36,11 @@ function LegacyAcademyRedirect() {
   );
 }
 
+function LegacyEventsGalleryRedirect() {
+  const { search, hash } = useLocation();
+  return <Navigate to={{ pathname: new URLSearchParams(search).get('tab') === 'gallery' ? '/gallery' : '/events', hash }} replace />;
+}
+
 function App() {
   const siteRef = useRef<HTMLDivElement>(null);
   const { pathname } = useLocation();
@@ -143,7 +148,9 @@ function App() {
 
             <Route path="news" element={<AcademyNews />} />
             <Route path="news/:id" element={<NewsDetail />} />
-            <Route path="events-gallery" element={<AcademyEvents />} />
+            <Route path="events" element={<AcademyEvents />} />
+            <Route path="gallery" element={<AcademyEvents gallery />} />
+            <Route path="events-gallery" element={<LegacyEventsGalleryRedirect />} />
             <Route path="event/:id" element={<EventDetail />} />
             <Route path="gallery/:id" element={<GalleryDetail />} />
             <Route path="trust-safety" element={<AcademyTrustSafety />} />

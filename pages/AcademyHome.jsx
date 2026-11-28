@@ -219,7 +219,7 @@ export default function AcademyHome({ showEventAnnouncement = true }) {
         >
           <div className="ow-container">
             <SectionHeading
-              eyebrow="THREE CATEGORIES. YOUR OWN DIRECTION."
+              eyebrow="EXPLORE YOUR OWN DIRECTION."
               title={
                 <span id="ow-schools-title">
                   Find what
@@ -509,7 +509,7 @@ export default function AcademyHome({ showEventAnnouncement = true }) {
               }
               description="A closer look at the moments, people, and creative work that make up life at OWEOC."
             >
-              <Link className="ow-text-link" to="/events-gallery?tab=gallery">
+              <Link className="ow-text-link" to="/gallery">
                 Step into our gallery <Icon name="diagonal" size={20} />
               </Link>
             </SectionHeading>
@@ -521,7 +521,7 @@ export default function AcademyHome({ showEventAnnouncement = true }) {
                     to={
                       item.id
                         ? "/gallery/" + encodeURIComponent(item.id)
-                        : "/events-gallery?tab=gallery"
+                        : "/gallery"
                     }
                     className={"ow-showcase-item ow-showcase-item-" + index}
                   >
@@ -556,8 +556,8 @@ export default function AcademyHome({ showEventAnnouncement = true }) {
                       ? "Loading moments from our community…"
                       : "Explore our gallery and events to discover more of the OWEOC experience."}
                   </p>
-                  <Link className="ow-text-link" to="/events-gallery">
-                    Explore gallery & events <Icon name="diagonal" />
+                  <Link className="ow-text-link" to="/gallery">
+                    Explore gallery <Icon name="diagonal" />
                   </Link>
                 </div>
               </div>
