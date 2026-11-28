@@ -14,10 +14,12 @@ import {
   Search,
 } from "lucide-react";
 import { coursesService } from "../services/courses.service";
+import { motion, useReducedMotion } from "framer-motion";
 
 const DEFAULT_COURSE_IMAGE = "/oweoc-logo.png";
 
 const CoursesManager = ({ confirmDelete }) => {
+  const reducedMotion = useReducedMotion();
   const [courses, setCourses] = useState([]);
   const [categories, setCategories] = useState([]);
   const [editingId, setEditingId] = useState(null);
@@ -524,8 +526,11 @@ const CoursesManager = ({ confirmDelete }) => {
 
       {/* Form / Edit Panel */}
       {(editingId !== null || isCreating) && (
-        <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/50 p-4">
-          <div
+        <motion.div initial={reducedMotion ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.18 }} className="fixed inset-0 z-40 flex items-center justify-center bg-black/50 p-4">
+          <motion.div
+            initial={reducedMotion ? false : { opacity: 0, y: 12, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.2, ease: "easeOut" }}
             ref={editDialogRef}
             role="dialog"
             aria-modal="true"
@@ -858,8 +863,8 @@ const CoursesManager = ({ confirmDelete }) => {
                 <span>Cancel</span>
               </button>
             </div>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       )}
 
       {/* Courses Grid */}
@@ -905,24 +910,6 @@ const CoursesManager = ({ confirmDelete }) => {
                   >
                     {getModeLabel(course.mode)}
                   </span>
-                </div>
-                {/* Action buttons floating top-right */}
-                <div className="absolute top-2 right-2 flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                  <button
-                    onClick={() => handleEdit(course)}
-                    disabled={fetchingEdit}
-                    className="p-2 bg-white rounded-lg shadow text-blue-600 hover:bg-blue-50 transition-colors"
-                    title="Edit course"
-                  >
-                    <Edit2 className="w-4 h-4" />
-                  </button>
-                  <button
-                    onClick={() => handleDelete(course._id)}
-                    className="p-2 bg-white rounded-lg shadow text-red-500 hover:bg-red-50 transition-colors"
-                    title="Delete course"
-                  >
-                    <Trash2 className="w-4 h-4" />
-                  </button>
                 </div>
               </div>
 

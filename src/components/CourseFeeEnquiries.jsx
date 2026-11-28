@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
-import { BookOpen, CalendarDays, Loader, RefreshCw, Search } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import { BookOpen, CalendarDays, Download, Loader, RefreshCw, Search, Trash2 } from "lucide-react";
 import { courseFeeEnquiriesService } from "../services/course-fee-enquiries.service";
+import { coursesService } from "../services/courses.service";
 
 const labelFor = (key) => key.replace(/([a-z])([A-Z])/g, "$1 $2").replace(/[_-]/g, " ").replace(/^./, (letter) => letter.toUpperCase());
 
@@ -31,20 +33,42 @@ function formatPrice(amount) {
   return `₹${Number(amount).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
 
-export default function CourseFeeEnquiries() {
+export default function CourseFeeEnquiries({ confirmDelete }) {
+  const reducedMotion = useReducedMotion();
   const [enquiries, setEnquiries] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [search, setSearch] = useState("");
   const [updating, setUpdating] = useState({});
   const [page, setPage] = useState(1);
-  const [statusFilter, setStatusFilter] = useState("all");
+  const [statusFilter, setStatusFilter] = useState("newest");
+  const [courseFilter, setCourseFilter] = useState("all");
+  const [courses, setCourses] = useState([]);
+  const [coursesLoading, setCoursesLoading] = useState(true);
+  const [coursesError, setCoursesError] = useState("");
+  const [coursesReload, setCoursesReload] = useState(0);
+  const [exporting, setExporting] = useState(false);
+  const [exportError, setExportError] = useState("");
   const [pagination, setPagination] = useState({ page: 1, limit: 20, total: 0, totalPages: 0 });
   const [reload, setReload] = useState(0);
 
   useEffect(() => {
+    let active = true;
+    coursesService.getAdminCourses().then((response) => {
+      const records = Array.isArray(response) ? response : response?.data;
+      if (!Array.isArray(records)) throw new Error("Unexpected response from the courses API");
+      if (active) { setCourses(records); setCoursesError(""); setCoursesLoading(false); }
+    }).catch((err) => {
+      if (!active) return;
+      setCoursesError(err.response?.data?.message || err.message || "Failed to load courses");
+      setCoursesLoading(false);
+    });
+    return () => { active = false; };
+  }, [coursesReload]);
+
+  useEffect(() => {
     const controller = new AbortController();
-    const params = { page, limit: 20, ...(statusFilter === "all" ? {} : { status: statusFilter }) };
+    const params = { page, limit: 20, ...(["all", "newest"].includes(statusFilter) ? {} : { status: statusFilter }), ...(courseFilter === "all" ? {} : { course: courseFilter }) };
     courseFeeEnquiriesService.getAll(params, controller.signal).then((response) => {
       if (!Array.isArray(response?.data) || !response.pagination || !Number.isInteger(response.pagination.totalPages)) {
         throw new Error("Unexpected response from the enquiries API");
@@ -62,7 +86,27 @@ export default function CourseFeeEnquiries() {
       setLoading(false);
     });
     return () => controller.abort();
-  }, [page, statusFilter, reload]);
+  }, [page, statusFilter, courseFilter, reload]);
+
+  async function exportEnquiries() {
+    setExporting(true);
+    setExportError("");
+    try {
+      const csv = await courseFeeEnquiriesService.exportCsv({ ...(["all", "newest"].includes(statusFilter) ? {} : { status: statusFilter }), ...(courseFilter === "all" ? {} : { course: courseFilter }) });
+      const url = URL.createObjectURL(csv);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "course-fee-enquiries.csv";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+    } catch {
+      setExportError("Failed to export fee enquiries. Please try again.");
+    } finally {
+      setExporting(false);
+    }
+  }
 
   async function updateStatus(enquiry, status) {
     setUpdating((current) => ({ ...current, [enquiry._id]: true }));
@@ -87,6 +131,26 @@ export default function CourseFeeEnquiries() {
     }
   }
 
+  async function deleteEnquiry(enquiry) {
+    if (!(await confirmDelete("Are you sure you want to delete this fee enquiry?"))) return;
+    setUpdating((current) => ({ ...current, [enquiry._id]: true }));
+    setError("");
+    try {
+      await courseFeeEnquiriesService.deleteEnquiry(enquiry._id);
+      setEnquiries((current) => current.filter((item) => item._id !== enquiry._id));
+      setLoading(true);
+      setReload((current) => current + 1);
+    } catch (err) {
+      setError(err.response?.data?.message || (err.response?.status === 404 ? "This enquiry no longer exists. Refresh to update the list." : err.response?.status === 400 ? "This enquiry has an invalid ID." : "Failed to delete fee enquiry"));
+    } finally {
+      setUpdating((current) => {
+        const next = { ...current };
+        delete next[enquiry._id];
+        return next;
+      });
+    }
+  }
+
   const query = search.trim().toLowerCase();
   const filtered = enquiries.filter((enquiry) => displayValue(enquiry).toLowerCase().includes(query));
 
@@ -102,17 +166,27 @@ export default function CourseFeeEnquiries() {
         </button>
       </div>
       {error && <div role="alert" className="mb-4 p-4 bg-red-50 border border-red-200 rounded-xl text-red-700 text-sm">{error}</div>}
+      {exportError && <div role="alert" className="mb-4 p-4 bg-red-50 border border-red-200 rounded-xl text-red-700 text-sm">{exportError}</div>}
+      {coursesError && <div role="alert" className="mb-4 p-4 bg-red-50 border border-red-200 rounded-xl text-red-700 text-sm">{coursesError} <button type="button" onClick={() => { setCoursesLoading(true); setCoursesError(""); setCoursesReload((current) => current + 1); }} className="font-medium underline">Retry loading courses</button></div>}
       <div className="flex flex-col sm:flex-row gap-3 mb-5">
       <div className="relative flex-1">
         <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
         <input type="search" value={search} onChange={(event) => setSearch(event.target.value)} aria-label="Search enquiries on this page" placeholder="Search this page..." className="w-full bg-white border border-gray-200 rounded-xl pl-10 pr-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
       </div>
-      <select aria-label="Filter by callback status" value={statusFilter} disabled={loading || Object.keys(updating).length > 0} onChange={(event) => { setLoading(true); setError(""); setPage(1); setStatusFilter(event.target.value); }} className="bg-white border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-600 disabled:opacity-50">
+      <select aria-label="Filter by course" value={courseFilter} disabled={loading || coursesLoading || !!coursesError || Object.keys(updating).length > 0} onChange={(event) => { setLoading(true); setError(""); setPage(1); setCourseFilter(event.target.value); }} className="bg-white border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-600 disabled:opacity-50">
+        <option value="all">{coursesLoading ? "Loading courses..." : "All courses"}</option>
+        {courses.filter((course) => course._id).map((course) => <option key={course._id} value={course._id}>{course.courseName || "Untitled course"}</option>)}
+      </select>
+      <select aria-label="Filter enquiries" value={statusFilter} disabled={loading || Object.keys(updating).length > 0} onChange={(event) => { setLoading(true); setError(""); setPage(1); setStatusFilter(event.target.value); }} className="bg-white border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-600 disabled:opacity-50">
+        <option value="newest">Newest</option>
         <option value="all">All statuses</option>
         <option value="pending">Pending</option>
         <option value="called">Called</option>
         <option value="cancelled">Cancelled</option>
       </select>
+      <motion.button type="button" whileTap={reducedMotion || exporting ? undefined : { scale: 0.97 }} onClick={exportEnquiries} disabled={exporting} className="flex items-center justify-center gap-2 rounded-xl bg-blue-700 px-4 py-3 text-sm font-medium text-white hover:bg-blue-800 disabled:opacity-50">
+        <Download className="w-4 h-4" /> {exporting ? "Exporting..." : "Export to Excel"}
+      </motion.button>
       </div>
       {loading ? (
         <div role="status" className="flex justify-center items-center gap-2 py-16 text-gray-500"><Loader className="w-5 h-5 animate-spin" /> Loading enquiries...</div>
@@ -166,7 +240,10 @@ export default function CourseFeeEnquiries() {
                     <option value="called">Called</option>
                     <option value="cancelled">Cancelled</option>
                   </select>
-                  {updating[enquiry._id] && <span role="status" className="text-sm text-gray-500">Saving...</span>}
+                  {updating[enquiry._id] && <span role="status" className="text-sm text-gray-500">Working...</span>}
+                  <button type="button" onClick={() => deleteEnquiry(enquiry)} disabled={!enquiry._id || !!updating[enquiry._id]} aria-label="Delete enquiry" title="Delete enquiry" className="p-2 text-red-500 hover:bg-red-50 rounded-lg disabled:opacity-50">
+                    <Trash2 className="w-4 h-4" />
+                  </button>
                 </div>
               </article>
             );

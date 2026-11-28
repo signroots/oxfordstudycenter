@@ -61,6 +61,7 @@
 /* Keep the dashboard's existing utility classes readable in dark mode. */
 :root[data-theme="dark"] .theme-content {
   color-scheme: dark;
+  color: #e5edf6;
   --color-gray-50: #101827;
   --color-gray-100: #1e293b;
   --color-gray-200: #334155;
@@ -74,6 +75,23 @@
   --color-gray-950: #f8fafc;
 }
 
+/* Some screens use slate utilities instead of the gray palette above. */
+:root[data-theme="dark"] .theme-content :is(.bg-slate-50, .bg-slate-100) {
+  background-color: #172334;
+}
+
+:root[data-theme="dark"] .theme-content :is(.text-slate-500, .text-slate-600) {
+  color: #bdcce0;
+}
+
+:root[data-theme="dark"] .theme-content :is(.text-slate-700, .text-slate-800, .text-slate-900) {
+  color: #e5edf6;
+}
+
+:root[data-theme="dark"] .theme-content :is(.border-slate-100, .border-slate-200, .border-slate-300) {
+  border-color: #40516a;
+}
+
 :root[data-theme="dark"] .theme-content.bg-white,
 :root[data-theme="dark"] .theme-content .bg-white {
   background-color: #1e293b;
@@ -82,6 +100,11 @@
 :root[data-theme="dark"] .theme-content :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea) {
   background-color: #172334;
   color: #e5edf6;
+}
+
+:root[data-theme="dark"] .theme-content :is(input, textarea)::placeholder {
+  color: #a9bad0;
+  opacity: 1;
 }
 
 :root[data-theme="dark"] .theme-content :is(.bg-blue-50, .bg-blue-100) {
@@ -100,6 +123,10 @@
   color: #fca5a5;
 }
 
+:root[data-theme="dark"] .theme-content .text-red-500 {
+  color: #fda4af;
+}
+
 :root[data-theme="dark"] .theme-content :is(.bg-green-50, .bg-green-100) {
   background-color: #173b32;
 }
@@ -114,6 +141,31 @@
 
 :root[data-theme="dark"] .theme-content :is(.text-yellow-600, .text-yellow-700, .text-yellow-800) {
   color: #fde68a;
+}
+
+/* Status badges and callouts need matching dark surfaces and light text. */
+:root[data-theme="dark"] .theme-content :is(.bg-amber-50, .bg-amber-100, .bg-orange-50, .bg-orange-100) {
+  background-color: #49351c;
+}
+
+:root[data-theme="dark"] .theme-content :is(.text-amber-600, .text-amber-700, .text-amber-800, .text-orange-600, .text-orange-700, .text-orange-800) {
+  color: #fcd899;
+}
+
+:root[data-theme="dark"] .theme-content :is(.bg-emerald-50, .bg-emerald-100) {
+  background-color: #173b32;
+}
+
+:root[data-theme="dark"] .theme-content :is(.text-emerald-600, .text-emerald-700, .text-emerald-800) {
+  color: #a7f3d0;
+}
+
+:root[data-theme="dark"] .theme-content :is(.bg-rose-50, .bg-rose-100) {
+  background-color: #48232c;
+}
+
+:root[data-theme="dark"] .theme-content :is(.text-rose-600, .text-rose-700, .text-rose-800) {
+  color: #fda4af;
 }
 
 :root[data-theme="dark"] .theme-content .bg-gray-900 {

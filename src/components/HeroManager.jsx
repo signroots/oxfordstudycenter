@@ -1,5 +1,6 @@
 // src/components/HeroManager.jsx
 import { useState, useEffect } from "react";
+import FormModal from "./FormModal";
 import { Plus, Edit2, Trash2, Save, X, Upload, Loader, Image } from "lucide-react";
 import { heroService } from "../services/hero.service";
 
@@ -53,6 +54,7 @@ const HeroManager = ({ confirmDelete }) => {
   };
 
   const handleEdit = (hero) => {
+    setError(null);
     setEditingId(hero._id);
     setIsCreating(false);
     setFormData({
@@ -64,6 +66,7 @@ const HeroManager = ({ confirmDelete }) => {
   };
 
   const handleCreate = () => {
+    setError(null);
     setEditingId(null);
     setIsCreating(true);
     setFormData({
@@ -226,7 +229,7 @@ const HeroManager = ({ confirmDelete }) => {
 
       {/* Form / Edit Panel */}
       {(editingId !== null || isCreating) && (
-        <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 mb-6">
+        <FormModal title={editingId ? "Edit hero" : "New hero"} onClose={handleCancel} submitting={submitting}>
           <h3 className="text-lg font-semibold text-gray-800 mb-5 flex items-center gap-2">
             {editingId ? (
               <>
@@ -324,13 +327,14 @@ const HeroManager = ({ confirmDelete }) => {
             </button>
             <button
               onClick={handleCancel}
+              disabled={submitting}
               className="bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-xl px-5 py-2.5 flex items-center gap-2 transition-colors font-medium"
             >
               <X className="w-4 h-4" />
               <span>Cancel</span>
             </button>
           </div>
-        </div>
+        </FormModal>
       )}
 
       {/* Heroes Grid */}

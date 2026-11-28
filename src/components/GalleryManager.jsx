@@ -1,5 +1,6 @@
 // src/components/GalleryManager.jsx
 import { useState, useEffect } from "react";
+import FormModal from "./FormModal";
 import { Plus, Edit2, Trash2, Save, X, Upload, Loader, Image, ZoomIn, Search } from "lucide-react";
 import { galleryService } from "../services/gallery.service";
 
@@ -50,6 +51,7 @@ const GalleryManager = ({ confirmDelete }) => {
   };
 
   const handleEdit = (item) => {
+    setError(null);
     setEditingId(item._id);
     setIsCreating(false);
     setFormData({
@@ -57,14 +59,13 @@ const GalleryManager = ({ confirmDelete }) => {
       image: null,
       imagePreview: item.image || "",
     });
-    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const handleCreate = () => {
+    setError(null);
     setEditingId(null);
     setIsCreating(true);
     setFormData({ caption: "", image: null, imagePreview: "" });
-    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const handleImageChange = (e) => {
@@ -231,7 +232,7 @@ const GalleryManager = ({ confirmDelete }) => {
 
       {/* Form */}
       {(editingId !== null || isCreating) && (
-        <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 mb-6">
+        <FormModal title={editingId ? "Edit gallery item" : "New gallery item"} onClose={handleCancel} submitting={submitting}>
           <h3 className="text-base font-semibold text-gray-800 mb-5 flex items-center gap-2">
             {editingId ? (
               <><Edit2 className="w-4 h-4 text-blue-600" /> Edit Gallery Item</>
@@ -295,13 +296,14 @@ const GalleryManager = ({ confirmDelete }) => {
             </button>
             <button
               onClick={handleCancel}
+              disabled={submitting}
               className="bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-xl px-5 py-2.5 flex items-center gap-2 transition-colors text-sm font-medium"
             >
               <X className="w-4 h-4" />
               Cancel
             </button>
           </div>
-        </div>
+        </FormModal>
       )}
 
       {/* Gallery Content */}

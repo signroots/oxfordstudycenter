@@ -110,6 +110,7 @@
 // App.jsx
 import { useState, useEffect, useRef } from "react";
 import { BrowserRouter as Router, Routes, Route, Navigate, useNavigate, useLocation } from "react-router-dom";
+import { motion, useReducedMotion } from "framer-motion";
 import Login from "./components/Login";
 import Sidebar from "./components/Sidebar";
 import Dashboard from "./components/Dashboard";
@@ -118,6 +119,7 @@ import CoursesManager from "./components/CoursesManager";
 import CourseFeeEnquiries from "./components/CourseFeeEnquiries";
 import GalleryManager from "./components/GalleryManager";
 import EventsManager from "./components/EventsManager";
+import EventRegistrations from "./components/EventRegistrations";
 import ContactsManager from "./components/ContactsManager";
 import NewsManager from "./components/NewsManager";
 import DemoManager from './components/DemoManager';
@@ -140,6 +142,7 @@ const MainLayout = ({ user, onLogout, darkTheme, onToggleTheme }) => {
   const confirmResolver = useRef(null);
   const navigate = useNavigate();
   const location = useLocation();
+  const reducedMotion = useReducedMotion();
   const activeSection = location.pathname.replace('/', '') || "dashboard";
 
   useEffect(() => () => {
@@ -168,17 +171,19 @@ const MainLayout = ({ user, onLogout, darkTheme, onToggleTheme }) => {
   const renderSection = () => {
     switch (activeSection) {
       case "dashboard":
-        return <Dashboard />;
+        return <Dashboard user={user} />;
       case "hero":
         return <HeroManager confirmDelete={confirmDelete} />;
       case "courses":
         return <CoursesManager confirmDelete={confirmDelete} />;
       case "course-fee-enquiries":
-        return <CourseFeeEnquiries />;
+        return <CourseFeeEnquiries confirmDelete={confirmDelete} />;
       case "gallery":
         return <GalleryManager confirmDelete={confirmDelete} />;
       case "events":
         return <EventsManager confirmDelete={confirmDelete} />;
+      case "event-registrations":
+        return <EventRegistrations confirmDelete={confirmDelete} />;
       case "contacts":
         return <ContactsManager />;
       case "news":
@@ -190,7 +195,7 @@ const MainLayout = ({ user, onLogout, darkTheme, onToggleTheme }) => {
       case "instructors":
         return <InstructorManager confirmDelete={confirmDelete} />;
       default:
-        return <Dashboard />;
+        return <Dashboard user={user} />;
     }
   };
 
@@ -205,7 +210,9 @@ const MainLayout = ({ user, onLogout, darkTheme, onToggleTheme }) => {
         onToggleTheme={onToggleTheme}
       />
       <main className="theme-content flex-1 overflow-y-auto bg-gray-50 p-6 md:p-8">
-        {renderSection()}
+        <motion.div key={activeSection} initial={reducedMotion ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.2 }}>
+          {renderSection()}
+        </motion.div>
       </main>
       {confirmMessage && <ConfirmDialog message={confirmMessage} onDecision={handleConfirmDecision} />}
     </div>

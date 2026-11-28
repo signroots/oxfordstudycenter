@@ -1,5 +1,6 @@
 // src/components/InstructorManager.jsx
 import { useState, useEffect } from "react";
+import FormModal from "./FormModal";
 import { 
   Plus, Edit2, Trash2, Save, X, Upload, Loader, Search,
   Phone, User, BookOpen, ChevronLeft, ChevronRight, 
@@ -78,6 +79,7 @@ const InstructorManager = ({ confirmDelete }) => {
 
 
   const handleEdit = (instructor) => {
+    setError(null);
     setEditingId(instructor._id);
     setIsCreating(false);
     setFormData({
@@ -88,10 +90,10 @@ const InstructorManager = ({ confirmDelete }) => {
       photo: null,
       photoPreview: instructor.photo || "",
     });
-    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const handleCreate = () => {
+    setError(null);
     setEditingId(null);
     setIsCreating(true);
     setFormData({
@@ -102,7 +104,6 @@ const InstructorManager = ({ confirmDelete }) => {
       photo: null,
       photoPreview: "",
     });
-    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const handlePhotoChange = (e) => {
@@ -331,7 +332,7 @@ const InstructorManager = ({ confirmDelete }) => {
 
       {/* Create / Edit Form */}
       {(editingId !== null || isCreating) && (
-        <div className="bg-white rounded-2xl shadow-sm p-6 mb-6 border border-gray-200">
+        <FormModal title={editingId ? "Edit faculty profile" : "Add faculty member"} onClose={handleCancel} submitting={submitting}>
           <div className="flex items-center justify-between pb-4 mb-6 border-b border-gray-100">
             <h3 className="text-lg font-bold text-gray-900 flex items-center gap-2">
               {editingId ? (
@@ -346,10 +347,8 @@ const InstructorManager = ({ confirmDelete }) => {
                 </>
               )}
             </h3>
-            <button onClick={handleCancel} className="text-gray-400 hover:text-gray-600">
-              <X className="w-5 h-5" />
-            </button>
           </div>
+          {error && <div role="alert" className="mb-4 p-3 rounded-xl bg-red-50 text-red-700 text-sm">{error}</div>}
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             <div>
@@ -435,6 +434,7 @@ const InstructorManager = ({ confirmDelete }) => {
           <div className="flex justify-end gap-3 mt-6 pt-5 border-t border-gray-100">
             <button
               onClick={handleCancel}
+              disabled={submitting}
               className="px-5 py-2.5 rounded-xl text-sm font-semibold text-gray-600 hover:bg-gray-100 transition-colors"
             >
               Cancel
@@ -448,7 +448,7 @@ const InstructorManager = ({ confirmDelete }) => {
               <span>{submitting ? "Saving..." : "Save Instructor"}</span>
             </button>
           </div>
-        </div>
+        </FormModal>
       )}
 
       {/* Grid of Instructors */}

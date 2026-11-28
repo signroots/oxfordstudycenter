@@ -1,5 +1,6 @@
 // components/Login.jsx
 import { useState } from 'react';
+import FormEntrance from './FormEntrance';
 import { Eye, EyeOff, Mail, Lock, AlertCircle, CheckCircle } from 'lucide-react';
 import { authService } from '../services/auth.service';
 
@@ -152,7 +153,7 @@ const Login = ({ onLogin }) => {
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="space-y-5">
+          <FormEntrance><form onSubmit={handleSubmit} className="space-y-5">
             {/* Email */}
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
@@ -237,7 +238,7 @@ const Login = ({ onLogin }) => {
                 'Sign In'
               )}
             </button>
-          </form>
+          </form></FormEntrance>
 
           {/* Footer note */}
           <p className="mt-8 text-center text-xs text-gray-400">
