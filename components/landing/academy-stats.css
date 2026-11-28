@@ -25,3 +25,30 @@
   .oweoc-home .ow-stat dt { font-size: 14px; }
   .oweoc-home .ow-stat-icon { width: 42px; height: 42px; margin-bottom: 20px; }
 }
+
+/* Individual cards give each milestone its own space. */
+.oweoc-home .ow-stats-section { padding-bottom: 52px; }
+.oweoc-home .ow-stats-grid { gap: 16px; padding: 0; overflow: visible; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.oweoc-home .ow-stat { align-items: flex-start; text-align: left; overflow: hidden; padding: 28px 26px 30px; border: 1px solid #dceaf8; border-radius: 22px; background: linear-gradient(150deg, #fff 55%, #eef7ff); box-shadow: 0 14px 34px #123d6b0d; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.oweoc-home .ow-stat::before { content: ''; position: absolute; top: -34px; right: -30px; width: 110px; height: 110px; border: 1px solid #cce2f7; border-radius: 50%; box-shadow: 0 0 0 18px #e9f4ff80, 0 0 0 38px #f3f9ff80; pointer-events: none; }
+.oweoc-home .ow-stat::after { content: ''; order: 3; width: 32px; height: 3px; margin-top: 22px; border-radius: 3px; background: #61b9e4; }
+.oweoc-home .ow-stat:nth-child(2n) { background: linear-gradient(150deg, #fff 55%, #edf9f8); }
+.oweoc-home .ow-stat:nth-child(2n)::after { background: #4cbca9; }
+.oweoc-home .ow-stat:hover { transform: translateY(-4px); border-color: #bbd9f3; box-shadow: 0 20px 38px #123d6b18; }
+.oweoc-home .ow-stat-icon { position: relative; margin: 0 0 28px; border: 0; border-radius: 15px; background: #e5f2ff; }
+.oweoc-home .ow-stat:nth-child(2n) .ow-stat-icon { color: #117e76; background: #e3f6f2; }
+.oweoc-home .ow-stat dt { color: #52677b; }
+.oweoc-home .ow-stat dd { color: #102e50; }
+@media (max-width: 800px) {
+  .oweoc-home .ow-stats-grid { gap: 12px; }
+  .oweoc-home .ow-stat { padding: 24px; }
+}
+@media (max-width: 540px) {
+  .oweoc-home .ow-stat { padding: 20px 16px; border-radius: 18px; }
+  .oweoc-home .ow-stat-icon { margin-bottom: 22px; }
+  .oweoc-home .ow-stat::after { margin-top: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .oweoc-home .ow-stat { transition: none; }
+  .oweoc-home .ow-stat:hover { transform: none; }
+}
