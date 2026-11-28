@@ -6,6 +6,7 @@ export interface ICourseFeeEnquiry {
   email?: string;
   course: mongoose.Types.ObjectId;
   status: "pending" | "called" | "cancelled";
+  createdAt?: Date;
 }
 
 const courseFeeEnquirySchema = new Schema<ICourseFeeEnquiry>(

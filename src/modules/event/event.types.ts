@@ -6,4 +6,5 @@ export interface IEvent {
   venue: string;
   title: string;
   description: string;
+  status?: "upcoming" | "completed";
 }

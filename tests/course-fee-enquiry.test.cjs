@@ -96,7 +96,11 @@ test('public fee enquiry creation and protected populated admin list', async () 
     const called = await fetch(`${base}?status=called`, { headers: { Authorization: `Bearer ${token}` } });
     assert.equal(called.status, 200);
     assert.deepEqual(receivedFilter, { status: 'called' });
-    for (const query of ['page=0', 'page=1.2', 'limit=101', 'status=other']) {
+    assert.equal((await fetch(`${base}?course=${courseId}`, { headers: { Authorization: `Bearer ${token}` } })).status, 200);
+    assert.deepEqual(receivedFilter, { course: courseId });
+    assert.equal((await fetch(`${base}?course=${courseId}&status=pending`, { headers: { Authorization: `Bearer ${token}` } })).status, 200);
+    assert.deepEqual(receivedFilter, { course: courseId, $or: [{ status: 'pending' }, { status: { $exists: false } }, { status: { $type: 'null' } }] });
+    for (const query of ['page=0', 'page=1.2', 'limit=101', 'status=other', 'course=invalid', 'course=']) {
       assert.equal((await fetch(`${base}?${query}`, { headers: { Authorization: `Bearer ${token}` } })).status, 400);
     }
   } finally {
@@ -150,4 +154,74 @@ test('only admins can update enquiry status and invalid requests are rejected', 
 test('fee enquiries have a unique course and phone index', () => {
   assert.ok(CourseFeeEnquiryModel.schema.indexes().some(([keys, options]) =>
     keys.course === 1 && keys.phoneNumber === 1 && options.unique === true));
+});
+
+test('only admins can delete an existing fee enquiry', async () => {
+  const previousSecret = process.env.JWT_SECRET;
+  const oldAdminExists = AdminModel.exists;
+  const oldDelete = CourseFeeEnquiryModel.findByIdAndDelete;
+  const id = '507f1f77bcf86cd799439011';
+  let deleteCalls = 0;
+  process.env.JWT_SECRET = 'test-secret';
+  AdminModel.exists = async () => ({ _id: id });
+  CourseFeeEnquiryModel.findByIdAndDelete = async enquiryId => {
+    deleteCalls++;
+    return enquiryId === id ? { _id: id } : null;
+  };
+  const server = await new Promise(resolve => { const listener = app.listen(0, '127.0.0.1', () => resolve(listener)); });
+  const base = `http://127.0.0.1:${server.address().port}/api/course-fee-enquiries`;
+  const headers = { Authorization: `Bearer ${jwt.sign({ adminId: id }, process.env.JWT_SECRET)}` };
+  try {
+    assert.equal((await fetch(`${base}/${id}`, { method: 'DELETE' })).status, 401);
+    assert.equal((await fetch(`${base}/invalid`, { method: 'DELETE', headers })).status, 400);
+    assert.equal(deleteCalls, 0);
+    assert.equal((await fetch(`${base}/507f1f77bcf86cd799439012`, { method: 'DELETE', headers })).status, 404);
+    const response = await fetch(`${base}/${id}`, { method: 'DELETE', headers });
+    assert.equal(response.status, 200);
+    assert.deepEqual(await response.json(), { success: true, message: 'Enquiry deleted successfully' });
+    assert.equal(deleteCalls, 2);
+  } finally {
+    AdminModel.exists = oldAdminExists;
+    CourseFeeEnquiryModel.findByIdAndDelete = oldDelete;
+    if (previousSecret === undefined) delete process.env.JWT_SECRET; else process.env.JWT_SECRET = previousSecret;
+    await new Promise(resolve => server.close(resolve));
+  }
+});
+
+test('admin export includes all matching enquiries and escapes spreadsheet formulas', async () => {
+  const previousSecret = process.env.JWT_SECRET;
+  const oldAdminExists = AdminModel.exists;
+  const oldFind = CourseFeeEnquiryModel.find;
+  const id = '507f1f77bcf86cd799439011';
+  process.env.JWT_SECRET = 'test-secret';
+  AdminModel.exists = async () => ({ _id: id });
+  CourseFeeEnquiryModel.find = filter => {
+    assert.deepEqual(filter, { status: 'called', course: id });
+    return { sort: sort => {
+      assert.deepEqual(sort, { createdAt: -1, _id: -1 });
+      return { populate: () => ({ lean: async () => [
+        { fullName: '=1+1', phoneNumber: '123', email: 'a@example.com', course: { courseName: 'A, "Course"' }, status: 'called', createdAt: new Date('2026-01-01T00:00:00Z') },
+        { fullName: 'Other', phoneNumber: '456', course: null },
+      ] }) };
+    } };
+  };
+  const server = await new Promise(resolve => { const listener = app.listen(0, '127.0.0.1', () => resolve(listener)); });
+  const base = `http://127.0.0.1:${server.address().port}/api/course-fee-enquiries/export`;
+  const headers = { Authorization: `Bearer ${jwt.sign({ adminId: id }, process.env.JWT_SECRET)}` };
+  try {
+    assert.equal((await fetch(base)).status, 401);
+    assert.equal((await fetch(`${base}?status=invalid`, { headers })).status, 400);
+    assert.equal((await fetch(`${base}?course=invalid`, { headers })).status, 400);
+    const response = await fetch(`${base}?status=called&course=${id}`, { headers });
+    assert.equal(response.status, 200);
+    assert.match(response.headers.get('content-disposition'), /course-enquiries\.csv/);
+    const csv = await response.text();
+    assert.match(csv, /"'=1\+1","123","a@example.com","A, ""Course""","called","2026-01-01T00:00:00.000Z"/);
+    assert.match(csv, /"Other","456","","","pending",""/);
+  } finally {
+    AdminModel.exists = oldAdminExists;
+    CourseFeeEnquiryModel.find = oldFind;
+    if (previousSecret === undefined) delete process.env.JWT_SECRET; else process.env.JWT_SECRET = previousSecret;
+    await new Promise(resolve => server.close(resolve));
+  }
 });

@@ -14,6 +14,7 @@ test('upcoming events include today in India, exclude invalid and past dates, an
     { _id: '4', date: '2026-11-25' },
     { _id: '5', date: '2026-02-30' },
     { _id: '6', date: '27/11/2026' },
+    { _id: '7', date: '2026-12-03', status: 'completed' },
   ];
   try {
     const events = await service.getUpcomingEvents(new Date('2026-11-25T20:00:00Z'));

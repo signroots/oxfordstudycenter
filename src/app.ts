@@ -7,11 +7,13 @@ import galleryRoutes from "./modules/gallery/gallery.routes";
 import eventRoutes from "./modules/event/event.routes";
 import contactRoutes from "./modules/contact/contact.routes";
 import adminRoutes from "./modules/auth/auth.routes";
+import dashboardRoutes from "./modules/auth/dashboard.routes";
 import newsRoutes from "./modules/news/news.routes";
 import demoRoutes from "./modules/demo/demo.routes";
 import instructorRoutes from "./modules/instructor/instructor.routes";
 import enrollRoutes from "./modules/enroll/enroll.routes";
 import courseFeeEnquiryRoutes from "./modules/course-fee-enquiries/course-fee-enquiry.routes";
+import eventRegistrationRoutes from "./modules/event-registrations/event-registration.routes";
 import { protectAdmin } from "./middleware/auth.middleware";
 import { rateLimit } from "express-rate-limit";
 
@@ -69,6 +71,7 @@ app.use("/api/contact-management", (req, res, next) => {
 });
 
 app.use("/api/admin", adminRoutes);
+app.use("/api/admin/dashboard", dashboardRoutes);
 app.use("/api/hero", heroRoutes);
 app.use("/api/courses", courseRoutes);
 app.use("/api/gallery", galleryRoutes);
@@ -79,5 +82,6 @@ app.use("/api/demo", demoRoutes);
 app.use("/api/instructors", instructorRoutes);
 app.use("/api/enroll", enrollRoutes);
 app.use("/api/course-fee-enquiries", courseFeeEnquiryRoutes);
+app.use("/api/event-registrations", eventRegistrationRoutes);
 app.use(errorMiddleware);
 export default app;

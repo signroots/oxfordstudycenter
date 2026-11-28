@@ -16,7 +16,7 @@ export const getEvents = async () => {
 };
 
 // Date-only values are calendar dates; timestamps are interpreted in India time.
-const indiaDate = (date: Date): string =>
+export const indiaDate = (date: Date): string =>
   new Intl.DateTimeFormat("en-CA", {
     timeZone: "Asia/Kolkata",
     year: "numeric",
@@ -24,7 +24,7 @@ const indiaDate = (date: Date): string =>
     day: "2-digit",
   }).format(date);
 
-const eventDate = (value: string): string | null => {
+export const eventDate = (value: string): string | null => {
   const match = /^(\d{4}-\d{2}-\d{2})(?:T\d{2}:\d{2}(?::\d{2}(?:\.\d{1,3})?)?(?:Z|[+-]\d{2}:\d{2}))?$/.exec(value);
   if (!match) return null;
   const calendarDate = new Date(`${match[1]}T00:00:00Z`);
@@ -40,7 +40,7 @@ export const getUpcomingEvents = async (now = new Date()) => {
   return events
     .map((event) => ({ event, date: eventDate(event.date) }))
     .filter((item): item is { event: typeof events[number]; date: string } =>
-      item.date !== null && item.date >= today
+      item.event.status !== "completed" && item.date !== null && item.date >= today
     )
     .sort((a, b) => a.date.localeCompare(b.date) || String(a.event._id).localeCompare(String(b.event._id)))
     .map((item) => item.event);

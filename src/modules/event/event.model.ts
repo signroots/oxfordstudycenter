@@ -36,6 +36,12 @@ const eventSchema = new Schema<EventDocument>(
       required: true,
       trim: true,
     },
+
+    status: {
+      type: String,
+      enum: ["upcoming", "completed"],
+      default: "upcoming",
+    },
   },
   {
     timestamps: true,

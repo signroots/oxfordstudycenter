@@ -120,9 +120,25 @@ Set `hidePriceFromPublic` to `true` when creating or updating a course to hide a
 
 - `POST /api/course-fee-enquiries` is public and accepts JSON with required `fullName`, `phoneNumber`, and `course` (the course's MongoDB ID), plus optional `email`. It returns the created enquiry with status 201. An invalid request returns 400, an unknown course returns 404, and a repeated enquiry with the same phone number and course returns 409. Phone numbers are trimmed and otherwise matched exactly. A unique MongoDB index on `course` and `phoneNumber` enforces this rule.
 - `GET /api/course-fee-enquiries` requires an admin bearer token and returns enquiries newest first, with `course` populated with the current course document and its price fields (including prices hidden from the public). Legacy `amount` values are used as mode-specific fallbacks. If a course was deleted, its populated value is `null`.
-- The list accepts `page` (default 1), `limit` (default 20, maximum 100), and optional `status` (`pending`, `called`, or `cancelled`). For example, `?page=2&limit=10&status=pending`. The response includes `pagination: { page, limit, total, totalPages }`, with totals reflecting the filter. Older records with missing or null status are included in the pending filter. Invalid parameters return 400.
+- `GET /api/course-fee-enquiries/export` requires an admin bearer token and downloads all matching enquiries as an Excel-compatible UTF-8 CSV, newest first. It accepts the same optional `status` and `course` filters as the list and ignores pagination. The export includes name, phone, email, course, status, and creation time in UTC.
+- The list accepts `page` (default 1), `limit` (default 20, maximum 100), optional `status` (`pending`, `called`, or `cancelled`), and optional `course` (a course MongoDB ID). For example, `?page=2&limit=10&status=pending&course=507f1f77bcf86cd799439011`. The response includes `pagination: { page, limit, total, totalPages }`, with totals reflecting the filters. Older records with missing or null status are included in the pending filter. Invalid parameters return 400; a valid course ID with no matching enquiries returns an empty list.
 - Every enquiry has a callback `status`: `pending` (default), `called`, or `cancelled`. Existing records without a status are returned as `pending`.
 - `PATCH /api/course-fee-enquiries/:id/status` requires an admin bearer token and accepts JSON such as `{ "status": "called" }`. It returns the updated enquiry with its course populated; invalid input returns 400 and a missing enquiry returns 404.
+- `DELETE /api/course-fee-enquiries/:id` requires an admin bearer token and deletes the enquiry. It returns 200 on success, 400 for an invalid ID, and 404 if the enquiry does not exist.
+
+### Event registrations (`/api/event-registrations`)
+
+- `POST /api/event-registrations` is public. Send `fullName`, `phoneNumber`, and `event` (a MongoDB event ID), with optional `email`. Returns 201 on success, 400 for invalid input, 404 for an unknown event, and 409 for a duplicate event and trimmed phone number. A unique index enforces the duplicate rule.
+- `GET /api/event-registrations` requires an admin bearer token. It returns the populated event (or `null` if deleted), newest first, with `pagination: { page, limit, total, totalPages }`. Optional `page` and `limit` default to 1 and 20; the maximum limit is 100. Optional filters are `status` (`pending`, `called`, or `cancelled`) and `event` (a MongoDB event ID). For example, `?event=507f1f77bcf86cd799439011&status=pending`. Invalid filters return 400; a valid event ID with no matches returns an empty list.
+- `GET /api/event-registrations/export` requires an admin bearer token and downloads all registrations matching the optional `status` and `event` filters as an Excel-compatible CSV, newest first.
+- `PATCH /api/event-registrations/:id/status` requires an admin bearer token and accepts `{ "status": "called" }` (also `pending` or `cancelled`).
+- `DELETE /api/event-registrations/:id` requires an admin bearer token. Status updates and deletion return 400 for an invalid ID and 404 for a missing registration.
+
+### Admin dashboard
+
+`GET /api/admin/dashboard/stats` requires an admin bearer token. It returns `data` containing total document counts for `courses`, `events`, `gallery`, `hero`, `news`, `instructors`, `contacts`, `demoRequests`, `enrollments`, `courseFeeEnquiries`, and `eventRegistrations`. Counts include all statuses.
+
+Events have a `status` of `upcoming` (default) or `completed`. After the server connects to MongoDB, an in-process scheduler marks events completed at 6:00 AM Asia/Kolkata on their event date. It also catches up on startup for any dates whose cutoff was missed while the server was offline. Completed events are excluded from `/api/events/upcoming` but remain in the general events list. Date-only values are treated as India calendar dates; timestamps are converted to India time. Invalid or unsupported dates are skipped. The scheduler runs only while the server is running; after an outage, completion happens on restart.
 
 ### 📸 Gallery (`/api/gallery`)
 
