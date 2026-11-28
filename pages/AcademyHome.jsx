@@ -229,7 +229,9 @@ export default function AcademyHome({ showEventAnnouncement = true }) {
                 </span>
               }
               description="Different interests. New possibilities. A place to begin."
-            />
+            >
+              <Link className="ow-button ow-button-outline ow-categories-button" to="/courses/category/">View all categories <Icon name="diagonal" size={20} /></Link>
+            </SectionHeading>
             <div className="ow-school-grid">
               {schools.map((school, index) => (
                 <Link

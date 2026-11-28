@@ -4,6 +4,7 @@ import { academyResourcePlan } from '../utils/academyResourcePlan.mjs';
 
 test('pages request only the collections they use', () => {
   assert.deepEqual(academyResourcePlan('/'), ['courses', 'gallery']);
+  assert.deepEqual(academyResourcePlan('/courses/category/'), ['categories']);
   assert.deepEqual(academyResourcePlan('/courses/category/Fashion'), ['categories', 'courses']);
   assert.deepEqual(academyResourcePlan('/about'), ['categories', 'gallery', 'instructors']);
   assert.deepEqual(academyResourcePlan('/events'), ['categories', 'events']);

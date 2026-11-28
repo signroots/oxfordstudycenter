@@ -4,6 +4,7 @@ import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { AcademyProvider } from "./context/AcademyContext";
 import AcademyHome from "./pages/AcademyHome";
 import AcademyCourses from "./pages/AcademyCourses";
+import AcademyCategories from "./pages/AcademyCategories";
 import CourseDetail from "./pages/CourseDetail";
 import AcademyAbout from "./pages/AcademyAbout";
 import AcademyContact from "./pages/AcademyContact";
@@ -152,6 +153,7 @@ function App() {
               }
             />
             <Route path="courses" element={<AcademyCourses />} />
+            <Route path="courses/category" element={<AcademyCategories />} />
             <Route
               path="courses/category/:categoryName"
               element={<AcademyCourses />}
