@@ -25,7 +25,7 @@ import "./styles/academy-landing.css";
 import "./styles/academy-site.css";
 import GalleryDetail from "./pages/GalleryDetail";
 import NotFound from "./pages/NotFound";
-import logo from "./assets/logo.png";
+import logo from "./assets/logo.webp";
 
 /** Keep existing bookmarks, query parameters and section links working. */
 function LegacyAcademyRedirect() {
@@ -38,7 +38,18 @@ function LegacyAcademyRedirect() {
 
 function LegacyEventsGalleryRedirect() {
   const { search, hash } = useLocation();
-  return <Navigate to={{ pathname: new URLSearchParams(search).get('tab') === 'gallery' ? '/gallery' : '/events', hash }} replace />;
+  return (
+    <Navigate
+      to={{
+        pathname:
+          new URLSearchParams(search).get("tab") === "gallery"
+            ? "/gallery"
+            : "/events",
+        hash,
+      }}
+      replace
+    />
+  );
 }
 
 function App() {
@@ -46,7 +57,8 @@ function App() {
   const { pathname } = useLocation();
   const [showWelcome, setShowWelcome] = useState(true);
   const [showEntryAnnouncement, setShowEntryAnnouncement] = useState(
-    () => pathname === "/" || pathname === "/academy" || pathname === "/academy/",
+    () =>
+      pathname === "/" || pathname === "/academy" || pathname === "/academy/",
   );
   useSmoothScrolling();
   useSiteMotion(siteRef);
@@ -55,7 +67,11 @@ function App() {
     return () => window.clearTimeout(timer);
   }, []);
   useEffect(() => {
-    if (pathname !== "/" && pathname !== "/academy" && pathname !== "/academy/") {
+    if (
+      pathname !== "/" &&
+      pathname !== "/academy" &&
+      pathname !== "/academy/"
+    ) {
       setShowEntryAnnouncement(false);
     }
   }, [pathname]);
@@ -129,7 +145,11 @@ function App() {
           <Route path="/">
             <Route
               index
-              element={<AcademyHome showEventAnnouncement={!showWelcome && showEntryAnnouncement} />}
+              element={
+                <AcademyHome
+                  showEventAnnouncement={!showWelcome && showEntryAnnouncement}
+                />
+              }
             />
             <Route path="courses" element={<AcademyCourses />} />
             <Route
@@ -150,7 +170,10 @@ function App() {
             <Route path="news/:id" element={<NewsDetail />} />
             <Route path="events" element={<AcademyEvents />} />
             <Route path="gallery" element={<AcademyEvents gallery />} />
-            <Route path="events-gallery" element={<LegacyEventsGalleryRedirect />} />
+            <Route
+              path="events-gallery"
+              element={<LegacyEventsGalleryRedirect />}
+            />
             <Route path="event/:id" element={<EventDetail />} />
             <Route path="gallery/:id" element={<GalleryDetail />} />
             <Route path="trust-safety" element={<AcademyTrustSafety />} />

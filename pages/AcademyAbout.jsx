@@ -22,8 +22,8 @@ import {
   SectionHeading,
 } from "../components/landing/LandingUI";
 import LandingStories from "../components/landing/LandingStories";
-import Shaiju from "../assets/courses/shaiju-sir.png";
-import Pravitha from "../assets/courses/pravitha-mam.png";
+import Shaiju from "../assets/courses/shaiju-sir.webp";
+import Pravitha from "../assets/courses/pravitha-mam.webp";
 import founderPlaceholder from "../assets/founder-placeholder.svg";
 
 const founders = [

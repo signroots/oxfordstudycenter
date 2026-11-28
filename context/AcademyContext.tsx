@@ -8,9 +8,12 @@ import React, {
   ReactNode,
   useCallback,
   useMemo,
+  useRef,
 } from "react";
+import { useLocation } from "react-router-dom";
 
 import API_ENDPOINTS from "../config/endpoints";
+import { academyResourcePlan } from "../utils/academyResourcePlan.mjs";
 
 // =========================
 // TYPES
@@ -31,6 +34,7 @@ interface AcademyContextType {
   loading: boolean;
   error: string | null;
   resourceErrors: Record<string, string>;
+  resourceLoading: Record<string, boolean>;
 
   theme: "light" | "dark";
   toggleTheme: () => void;
@@ -91,8 +95,14 @@ export function AcademyProvider({
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
   const [resourceErrors, setResourceErrors] = useState<Record<string, string>>({});
+  const [resourceLoading, setResourceLoading] = useState<Record<string, boolean>>({});
 
   const [refreshKey, setRefreshKey] = useState(0);
+  const { pathname, search } = useLocation();
+  const planKey = academyResourcePlan(pathname, search).join(',');
+  const [loadedPlan, setLoadedPlan] = useState('');
+  const loadedResources = useRef(new Set<string>());
+  const previousRefreshKey = useRef(refreshKey);
 
   const [theme, setTheme] = useState<"light" | "dark">(() => {
     const savedTheme = localStorage.getItem("academy-theme");
@@ -126,7 +136,7 @@ export function AcademyProvider({
   }, []);
 
   // =========================
-  // FETCH ALL HOME DATA
+  // FETCH ONLY THE COLLECTIONS NEEDED BY THE CURRENT PAGE
   // =========================
 
   useEffect(() => {
@@ -136,8 +146,7 @@ export function AcademyProvider({
     setLoading(true);
     setError(null);
     setResourceErrors({});
-    const resources: [string, string, React.Dispatch<React.SetStateAction<any>>][] = [
-      ['hero', API_ENDPOINTS.HERO.GET_ALL, setHeroData],
+    const allResources: [string, string, React.Dispatch<React.SetStateAction<any>>][] = [
       ['categories', API_ENDPOINTS.COURSES.GET_ALL_CATEGORIES, setCategories],
       ['courses', API_ENDPOINTS.COURSES.GET_ALL, setCourses],
       ['gallery', API_ENDPOINTS.GALLERY.GET_ALL, setGallery],
@@ -146,26 +155,43 @@ export function AcademyProvider({
       ['news', API_ENDPOINTS.NEWS.GET_ALL, setNews],
       ['blog', API_ENDPOINTS.BLOG.GET_ALL, setBlog],
     ];
-    Promise.allSettled(resources.map(async ([, url]) => {
-      const response = await fetch(url, { signal: controller.signal });
-      if (!response.ok) throw new Error('Unable to load content');
-      const payload = await response.json();
-      if (!Array.isArray(payload) && !Array.isArray(payload?.data)) throw new Error('Unexpected response');
-      return Array.isArray(payload) ? { data: payload } : payload;
+    const required = planKey ? planKey.split(',') : [];
+    if (previousRefreshKey.current !== refreshKey) {
+      required.forEach(key => loadedResources.current.delete(key));
+      previousRefreshKey.current = refreshKey;
+    }
+    const resources = allResources.filter(([key]) => required.includes(key) && !loadedResources.current.has(key));
+    setResourceLoading(previous => ({ ...previous, ...Object.fromEntries(resources.map(([key]) => [key, true])) }));
+    Promise.allSettled(resources.map(async ([key, url, save]) => {
+      try {
+        const response = await fetch(url, { signal: controller.signal });
+        if (!response.ok) throw new Error('Unable to load content');
+        const payload = await response.json();
+        if (!Array.isArray(payload) && !Array.isArray(payload?.data)) throw new Error('Unexpected response');
+        if (active) {
+          save(Array.isArray(payload) ? { data: payload } : payload);
+          loadedResources.current.add(key);
+        }
+      } catch (failure) {
+        if (active) setResourceErrors(previous => ({ ...previous, [key]: 'This content couldn’t be loaded. Please try again.' }));
+        throw failure;
+      } finally {
+        if (active) setResourceLoading(previous => ({ ...previous, [key]: false }));
+      }
     })).then(results => {
       if (!active) return;
       const failures: Record<string, string> = {};
       results.forEach((result, index) => {
-        const [key, , save] = resources[index];
-        if (result.status === 'fulfilled') save(result.value);
-        else failures[key] = 'This content couldn’t be loaded. Please try again.';
+        const [key] = resources[index];
+        if (result.status === 'rejected') failures[key] = 'This content couldn’t be loaded. Please try again.';
       });
       setResourceErrors(failures);
-      setError(Object.keys(failures).length === resources.length ? 'Academy content couldn’t be loaded. Please try again.' : null);
+      setError(resources.length > 0 && Object.keys(failures).length === required.length ? 'Academy content couldn’t be loaded. Please try again.' : null);
       setLoading(false);
+      setLoadedPlan(planKey);
     }).finally(() => clearTimeout(timeout));
     return () => { active = false; controller.abort(); clearTimeout(timeout); };
-  }, [refreshKey]);
+  }, [planKey, refreshKey]);
 
   // =========================
   // ALLDATA MEMOIZED
@@ -406,9 +432,10 @@ export function AcademyProvider({
         allData,
         storeId,
 
-        loading,
+        loading: loading || loadedPlan !== planKey,
         error,
         resourceErrors,
+        resourceLoading,
 
         theme,
         toggleTheme,

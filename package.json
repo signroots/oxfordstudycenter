@@ -7,7 +7,7 @@
         "dev": "vite",
         "build": "tsc && vite build",
         "preview": "vite preview",
-        "test": "node --test tests/landing-data.test.mjs tests/seo.test.mjs tests/course-categories.test.mjs",
+        "test": "node --test tests/landing-data.test.mjs tests/seo.test.mjs tests/course-categories.test.mjs tests/academy-resource-plan.test.mjs",
         "test:browser": "node tests/academy.browser.cjs",
         "test:motion": "node tests/motion.browser.cjs",
         "test:seo": "node tests/seo.browser.cjs",

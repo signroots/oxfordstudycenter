@@ -11,7 +11,8 @@ export default function CollectionPage({ kind = 'news' }) {
   const community = kind === 'gallery' || kind === 'events';
   const [params, setParams] = useSearchParams();
   const active = community ? kind : (params.get('tab') === 'blog' ? 'blog' : 'news');
-  const { allData, loading, resourceErrors, error, refetch } = useAcademyData();
+  const { allData, resourceLoading, resourceErrors, error, refetch } = useAcademyData();
+  const loading = resourceLoading[active] ?? true;
   const [page, setPage] = useState(1);
   const contentRef = useRef(null);
   useEffect(() => setPage(1), [active]);

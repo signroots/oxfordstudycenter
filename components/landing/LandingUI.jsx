@@ -7,7 +7,7 @@ import React, {
   useState,
 } from "react";
 import { Link, useLocation } from "react-router-dom";
-import logo from "../../assets/logo.png";
+import logo from "../../assets/logo.webp";
 import { socialLinks, categoryHref } from "../../utils/landingData.mjs";
 import { scrollToPageTop } from "../../utils/scroll";
 import { FOOTER_SOCIAL_LINKS } from "../../config/footerSocials.mjs";
@@ -145,7 +145,7 @@ export function Brand({ footer = false }) {
       onClick={handleHomeClick}
     >
       <span className="ow-brand-mark">
-        <img src={logo} width="2551" height="2560" alt="OWEOC" />
+        <img src={logo} width="1275" height="1280" alt="OWEOC" />
       </span>
       {footer && (
         <>

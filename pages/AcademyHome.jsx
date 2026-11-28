@@ -28,7 +28,7 @@ import AcademyStats from "../components/landing/AcademyStats";
 import EventAnnouncement from "../components/landing/EventAnnouncement";
 import CourseTile from "../components/site/CourseTile";
 import CertificationHighlights from "../components/site/CertificationHighlights";
-import oxfordFrontView from "../assets/oxford-front-view.png";
+import oxfordFrontView from "../assets/oxford-front-view.webp";
 import {
   COURSE_CATEGORIES,
   courseInCategory,
@@ -76,12 +76,13 @@ export default function AcademyHome({ showEventAnnouncement = true }) {
     courses: rawCourses,
     gallery,
     allData,
-    loading,
+    resourceLoading,
     error: generalError,
     resourceErrors,
     refetch,
   } = useAcademyData();
   const error = resourceErrors?.courses || generalError;
+  const loading = resourceLoading.courses ?? true;
   const courses = useMemo(() => normalizeCourses(rawCourses), [rawCourses]);
   const galleryItems = useMemo(() => normalizeGallery(gallery), [gallery]);
   const schools = useMemo(
@@ -176,6 +177,7 @@ export default function AcademyHome({ showEventAnnouncement = true }) {
                 src={oxfordFrontView}
                 alt="Front view of Oxford"
                 fetchPriority="high"
+                decoding="async"
               />
             </div>
           </div>
@@ -552,7 +554,7 @@ export default function AcademyHome({ showEventAnnouncement = true }) {
                     every creation.
                   </h3>
                   <p>
-                    {loading
+                    {(resourceLoading.gallery ?? true)
                       ? "Loading moments from our community…"
                       : "Explore our gallery and events to discover more of the OWEOC experience."}
                   </p>
