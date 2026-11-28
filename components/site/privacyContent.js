@@ -10,6 +10,7 @@ export const PRIVACY_CONTENT = `
 <h2>Website services and third parties</h2>
 <p>The website sends form submissions to OWEOC's service providers that support its operation. When certain forms are opened, the site requests an approximate country calling code from ipapi.co; that service receives your browser's IP address as part of the request. You can change the suggested code in the form.</p>
 <p>The site also loads fonts from Google. Links to services such as WhatsApp and Google may take you to websites or apps operated by others, whose privacy practices apply when you use them.</p>
+<p>We use Vercel Web Analytics to understand website traffic, including page views, referring sites, and general device and location information. Vercel describes its analytics as cookie-free; see <a href="https://vercel.com/docs/analytics/privacy-policy">Vercel's Web Analytics privacy information</a> for details.</p>
 <h2>Browser storage</h2>
 <p>The site can use your browser's local storage to remember a display theme. You can manage or clear this information through your browser settings.</p>
 <h2>Your information and questions</h2>
