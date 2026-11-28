@@ -15,8 +15,6 @@ import {
   LogOut,
   ChevronLeft,
   ChevronRight,
-  ShieldCheck,
-  ExternalLink,
   Moon,
   Sun,
 } from "lucide-react";
@@ -48,14 +46,6 @@ const Sidebar = ({
   onToggleTheme,
 }) => {
   const [isCollapsed, setIsCollapsed] = useState(false);
-
-  const handleVerificationClick = () => {
-    window.open(
-      "https://verify.oxfordstudycenter.com/admin/login",
-      "_blank",
-      "noopener,noreferrer",
-    );
-  };
 
   const initials =
     user?.name?.charAt(0)?.toUpperCase() ||
@@ -135,27 +125,6 @@ const Sidebar = ({
           );
         })}
 
-        {/* Divider */}
-        <div className="my-2 mx-1 border-t border-white/10" />
-
-        {/* Verification external link */}
-        <button
-          onClick={handleVerificationClick}
-          title={isCollapsed ? "Certificate Verification" : ""}
-          className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all duration-200 group text-blue-200 hover:bg-white/10 border-l-2 border-transparent ${
-            isCollapsed ? "justify-center" : ""
-          }`}
-        >
-          <ShieldCheck className="w-5 h-5 flex-shrink-0 text-blue-300 group-hover:text-white" />
-          {!isCollapsed && (
-            <>
-              <span className="font-medium text-sm flex-1 text-left">
-                Verification
-              </span>
-              <ExternalLink className="w-4 h-4 text-blue-400 group-hover:text-white" />
-            </>
-          )}
-        </button>
       </nav>
 
       {/* User + Logout */}
