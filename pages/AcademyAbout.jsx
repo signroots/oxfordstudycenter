@@ -28,7 +28,8 @@ import founderPlaceholder from "../assets/founder-placeholder.svg";
 
 const founders = [
   {
-    name: "Shaiju",
+    name: "Shaiju P ",
+    position: "Managing Director",
     image: Shaiju,
     bio: `I believe that empowering women is one of the most powerful ways to build a better society. My vision behind OWEOC is to create opportunities for women through quality education, skill development, and career-oriented training.
 
@@ -37,7 +38,8 @@ I want every woman to discover her potential, gain confidence, become financiall
 At OWEOC, we believe that every woman deserves an opportunity to dream, learn, and achieve.`,
   },
   {
-    name: "Pravitha",
+    name: "Pravitha Anand",
+    position: "CEO",
     image: Pravitha,
     bio: `Hello, I'm Pravitha.
 
@@ -139,7 +141,7 @@ export default function AcademyAbout() {
                 </div>
                 <div className="ow-founder-content">
                   <h3>{founder.name}</h3>
-                  <p className="ow-eyebrow">CO-FOUNDER</p>
+                  <p className="ow-eyebrow">CO-FOUNDER & {founder.position}</p>
                   <p>{founder.bio}</p>
                 </div>
               </article>
