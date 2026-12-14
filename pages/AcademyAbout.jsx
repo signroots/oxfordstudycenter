@@ -68,12 +68,12 @@ export default function AcademyAbout() {
         eyebrow="GET TO KNOW OWEOC"
         title={
           <>
-            A place for your ideas.
+            Empowering Women.
             <br />
-            <span className="ow-blue">A space for your future.</span>
+            <span className="ow-blue">Transforming Lives.</span>
           </>
         }
-        description="Learning starts with curiosity. At Oxford Women Empowerment Online & Offline Center, there’s room to explore where yours can take you."
+        description="Helping women across Kerala build skills, achieve financial independence and create meaningful careers."
         breadcrumbs={[{ label: "About OWEOC" }]}
         icon="people"
       />
@@ -85,33 +85,41 @@ export default function AcademyAbout() {
               alt={images[0]?.title || "A glimpse of OWEOC"}
               fallback={<FashionSketch />}
             />
-            <span>LEARN. CREATE. INSPIRE.</span>
+            <div className="ow-about-impact">
+              <span>Approximately</span>
+              <strong>250,000</strong>
+              <span>Women reached by 2026</span>
+            </div>
           </div>
           <div>
             <p className="ow-eyebrow">
-              CREATIVE LEARNING. PERSONAL POSSIBILITIES.
+              OUR STORY. OUR PURPOSE.
             </p>
             <h2 className="ow-page-section-title">
-              Your passion deserves
-              <br />a place to grow.
+              Empowering women
+              <br />across Kerala.
             </h2>
             <p>
-              OWEOC (Oxford Women Empowerment Online & Offline Center) is a
-              women empowerment institution in Wandoor, Kerala. We bring
-              together creative and career-focused programmes to help women
-              develop skills, confidence, and opportunities for personal growth.
-              Our schools span Fashion Design, Beauty & Cosmetology, Computer
-              Applications, and Commerce & Financial Management.
+              Oxford Women Empowerment Online &amp; Offline Center (OWEOC) is
+              dedicated to empowering women across Kerala through skill
+              development, vocational education and self-employment opportunities.
             </p>
             <p>
-              Fashion is a central part of our creative identity. From exploring
-              an idea to developing a practical skill, every new beginning is an
-              opportunity to discover what you enjoy making and learning.
+              Launched in 2021, our initiative, <strong>“Vanitha Oru Kaithangu,”</strong>{" "}
+              was established with a vision to help women achieve financial
+              independence, discover their potential and build meaningful careers
+              within their own communities.
             </p>
             <p>
-              Explore the programme details, ask questions, and find a learning
-              path that fits your interests. Our team can help you understand
-              the available online and offline options.
+              By 2026, our initiative had reached approximately{" "}
+              <strong>250,000 women</strong> through diverse training programmes.
+              Our commitment to women's empowerment earned recognition from the
+              Chattampi Swami Kala Sahitya Academy in 2022–2023.
+            </p>
+            <p>
+              We continue to evolve our training programmes to meet changing
+              industry demands, equipping women with the knowledge, practical
+              skills and confidence needed to build a brighter, independent future.
             </p>
             <Link className="ow-text-link" to="/contact">
               Start a conversation <Icon name="diagonal" size={19} />

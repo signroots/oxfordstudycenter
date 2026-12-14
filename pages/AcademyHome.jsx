@@ -28,6 +28,7 @@ import AcademyStats from "../components/landing/AcademyStats";
 import EventAnnouncement from "../components/landing/EventAnnouncement";
 import CourseTile from "../components/site/CourseTile";
 import CertificationHighlights from "../components/site/CertificationHighlights";
+import CourseCredentials from "../components/site/CourseCredentials";
 import oxfordFrontView from "../assets/oxford-front-view.webp";
 import {
   COURSE_CATEGORIES,
@@ -37,6 +38,7 @@ import { categoryPlaceholder } from "../utils/courseImages";
 import "../styles/academy-landing.css";
 
 const ApplyForDemoPopup = lazy(() => import("../components/ApplyForDemoPopup"));
+const SHOW_LANDING_CATEGORIES = false;
 
 const BENEFITS = [
   [
@@ -214,6 +216,7 @@ export default function AcademyHome({ showEventAnnouncement = true }) {
 
         <AcademyStats />
 
+        {SHOW_LANDING_CATEGORIES && (
         <section
           className="ow-section ow-schools"
           id="schools"
@@ -253,11 +256,7 @@ export default function AcademyHome({ showEventAnnouncement = true }) {
                     </span>
                     <h3>{school.title}</h3>
                     <p>{school.description}</p>
-                    <div className="ow-certification-badges ow-school-badges">
-                      {school.certificationBadges.map((badge) => (
-                        <span key={badge}>{badge}</span>
-                      ))}
-                    </div>
+                    <CourseCredentials category={school} />
                     <span className="ow-school-link">
                       Explore courses <Icon name="diagonal" size={21} />
                     </span>
@@ -267,6 +266,7 @@ export default function AcademyHome({ showEventAnnouncement = true }) {
             </div>
           </div>
         </section>
+        )}
 
         <section
           className="ow-section ow-courses"
@@ -348,11 +348,7 @@ export default function AcademyHome({ showEventAnnouncement = true }) {
                       <p className="ow-course-description">
                         {programme.description}
                       </p>
-                      <div className="ow-certification-badges">
-                        {programme.certificationBadges.map((badge) => (
-                          <span key={badge}>{badge}</span>
-                        ))}
-                      </div>
+                      <CourseCredentials category={programme} />
                       <div className="ow-course-bottom">
                         <span>Explore the programme</span>
                         <Link
