@@ -38,7 +38,7 @@ I want every woman to discover her potential, gain confidence, become financiall
 At OWEOC, we believe that every woman deserves an opportunity to dream, learn, and achieve.`,
   },
   {
-    name: "Pravitha Anand",
+    name: "Pravitha Joy",
     position: "CEO",
     image: Pravitha,
     bio: `Hello, I'm Pravitha.
