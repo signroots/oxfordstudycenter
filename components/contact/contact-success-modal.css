@@ -1,8 +1,0 @@
-.ow-contact-success-portal { min-height: 0; background: transparent; }
-.ow-contact-success-overlay { position: fixed; inset: 0; z-index: 1100; display: grid; place-items: center; padding: 20px; background: #10243ba6; backdrop-filter: blur(4px); }
-.ow-contact-success-modal { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; width: min(480px, 100%); max-height: calc(100dvh - 40px); overflow-y: auto; padding: 42px; border-radius: 24px; background: #fff; box-shadow: 0 28px 90px #071b3b40; }
-.ow-contact-success-modal .ow-square-icon { margin-bottom: 24px; }
-.ow-contact-success-modal h2 { margin: 10px 0 14px; font-size: 38px; line-height: 1.2; }
-.ow-contact-success-modal h2 + p { margin-bottom: 24px; color: #526174; line-height: 1.7; }
-.ow-contact-success-close { position: absolute; top: 18px; right: 18px; width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid #cddff0; border-radius: 50%; background: white; color: #0752ac; cursor: pointer; }
-@media (max-width: 540px) { .ow-contact-success-modal { padding: 32px 24px; } .ow-contact-success-modal h2 { font-size: 32px; } }
