@@ -1,0 +1,3 @@
+[
+{"_id":{"$oid":"6a156fd9328815cbca0749a8"},"image":"https://oxfordbkt-india.s3.ap-south-2.amazonaws.com/hero/1781009469359-arawark-chen-HIrP05jnXNs-unsplash.webp","caption":"FD","createdAt":{"$date":{"$numberLong":"1779789785715"}},"updatedAt":{"$date":{"$numberLong":"1781009469430"}},"__v":{"$numberInt":"0"}}
+]

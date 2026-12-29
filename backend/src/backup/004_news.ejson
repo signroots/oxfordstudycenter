@@ -1,0 +1,3 @@
+[
+{"_id":{"$oid":"6a0f3559aa914dad90430342"},"title":"New Fashion Workshop","category":"news","date":"2026-05-20","image":"https://oxfordbkt-india.s3.ap-south-2.amazonaws.com/hero/1779381592481-black buety.png","content":"Fashion workshop conducted successfully","source":"Fashion Academy","createdAt":{"$date":{"$numberLong":"1779381593401"}},"updatedAt":{"$date":{"$numberLong":"1779381593401"}},"__v":{"$numberInt":"0"}}
+]

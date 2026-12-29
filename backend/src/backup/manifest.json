@@ -1,0 +1,58 @@
+{
+  "status": "complete",
+  "database": "santomeridia",
+  "createdAt": "2026-11-21T08:46:52.396Z",
+  "format": "MongoDB Canonical Extended JSON",
+  "collections": [
+    {
+      "name": "galleries",
+      "file": "001_galleries.ejson",
+      "documents": 1
+    },
+    {
+      "name": "demos",
+      "file": "002_demos.ejson",
+      "documents": 76
+    },
+    {
+      "name": "courses",
+      "file": "003_courses.ejson",
+      "documents": 21
+    },
+    {
+      "name": "news",
+      "file": "004_news.ejson",
+      "documents": 1
+    },
+    {
+      "name": "enrolls",
+      "file": "005_enrolls.ejson",
+      "documents": 24
+    },
+    {
+      "name": "instructors",
+      "file": "006_instructors.ejson",
+      "documents": 6
+    },
+    {
+      "name": "admins",
+      "file": "007_admins.ejson",
+      "documents": 1
+    },
+    {
+      "name": "events",
+      "file": "008_events.ejson",
+      "documents": 0
+    },
+    {
+      "name": "contacts",
+      "file": "009_contacts.ejson",
+      "documents": 8
+    },
+    {
+      "name": "heros",
+      "file": "010_heros.ejson",
+      "documents": 6
+    }
+  ]
+}
