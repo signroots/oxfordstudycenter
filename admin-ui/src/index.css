@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+@layer base {
+  :where(button, select, input[type="checkbox"], input[type="radio"], input[type="file"], a[href], summary):not(:disabled) {
+    cursor: pointer;
+  }
+
+  :where(button, select, input):disabled {
+    cursor: not-allowed;
+  }
+}
+
+@theme {
+  /* OWEOC Brand Design Tokens */
+  --color-brand-primary: #0752AC;
+  --color-brand-primary-hover: #05418A;
+  --color-brand-secondary: #52B7F7;
+  --color-brand-navy: #10243B;
+  --color-brand-bg: #F2F8FF;
+  --color-brand-neutral: #526174;
+
+  /* Blue Palette mapped to OWEOC Brand Colors */
+  --color-blue-50: #EBF3FC;
+  --color-blue-100: #DCEDFD;
+  --color-blue-200: #B9DCFB;
+  --color-blue-300: #85C2F9;
+  --color-blue-400: #52B7F7;
+  --color-blue-500: #0752AC;
+  --color-blue-600: #0752AC;
+  --color-blue-700: #05418A;
+  --color-blue-800: #04346E;
+  --color-blue-900: #10243B;
+  --color-blue-950: #0A1726;
+
+  /* Sky Palette mapped to OWEOC Secondary Sky Blue */
+  --color-sky-50: #F2F8FF;
+  --color-sky-100: #E3F2FD;
+  --color-sky-200: #C2E3FC;
+  --color-sky-300: #8ECEFA;
+  --color-sky-400: #52B7F7;
+  --color-sky-500: #2DA4F4;
+  --color-sky-600: #0752AC;
+  --color-sky-700: #05418A;
+  --color-sky-800: #04346E;
+  --color-sky-900: #10243B;
+
+  /* Neutral/Gray Palette mapped to OWEOC Deep Navy, Neutral Text & Light Background */
+  --color-gray-50: #F2F8FF;
+  --color-gray-100: #EDF3FA;
+  --color-gray-200: #DFE7F1;
+  --color-gray-300: #CBD7E5;
+  --color-gray-400: #8A99AC;
+  --color-gray-500: #526174;
+  --color-gray-600: #424F60;
+  --color-gray-700: #2C3949;
+  --color-gray-800: #10243B;
+  --color-gray-900: #10243B;
+  --color-gray-950: #0A1726;
+}
+
+/* Keep the dashboard's existing utility classes readable in dark mode. */
+:root[data-theme="dark"] .theme-content {
+  color-scheme: dark;
+  color: #e5edf6;
+  --color-gray-50: #101827;
+  --color-gray-100: #1e293b;
+  --color-gray-200: #334155;
+  --color-gray-300: #475569;
+  --color-gray-400: #94a3b8;
+  --color-gray-500: #aebcd0;
+  --color-gray-600: #c1cddd;
+  --color-gray-700: #d2dce8;
+  --color-gray-800: #e5edf6;
+  --color-gray-900: #f1f5f9;
+  --color-gray-950: #f8fafc;
+}
+
+/* Some screens use slate utilities instead of the gray palette above. */
+:root[data-theme="dark"] .theme-content :is(.bg-slate-50, .bg-slate-100) {
+  background-color: #172334;
+}
+
+:root[data-theme="dark"] .theme-content :is(.text-slate-500, .text-slate-600) {
+  color: #bdcce0;
+}
+
+:root[data-theme="dark"] .theme-content :is(.text-slate-700, .text-slate-800, .text-slate-900) {
+  color: #e5edf6;
+}
+
+:root[data-theme="dark"] .theme-content :is(.border-slate-100, .border-slate-200, .border-slate-300) {
+  border-color: #40516a;
+}
+
+:root[data-theme="dark"] .theme-content.bg-white,
+:root[data-theme="dark"] .theme-content .bg-white {
+  background-color: #1e293b;
+}
+
+:root[data-theme="dark"] .theme-content :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea) {
+  background-color: #172334;
+  color: #e5edf6;
+}
+
+:root[data-theme="dark"] .theme-content :is(input, textarea)::placeholder {
+  color: #a9bad0;
+  opacity: 1;
+}
+
+:root[data-theme="dark"] .theme-content :is(.bg-blue-50, .bg-blue-100) {
+  background-color: #17324e;
+}
+
+:root[data-theme="dark"] .theme-content :is(.text-blue-600, .text-blue-700, .text-blue-800, .text-blue-900) {
+  color: #85c2f9;
+}
+
+:root[data-theme="dark"] .theme-content :is(.bg-red-50, .bg-red-100) {
+  background-color: #48232c;
+}
+
+:root[data-theme="dark"] .theme-content :is(.text-red-600, .text-red-700, .text-red-800) {
+  color: #fca5a5;
+}
+
+:root[data-theme="dark"] .theme-content .text-red-500 {
+  color: #fda4af;
+}
+
+:root[data-theme="dark"] .theme-content :is(.bg-green-50, .bg-green-100) {
+  background-color: #173b32;
+}
+
+:root[data-theme="dark"] .theme-content :is(.text-green-600, .text-green-700, .text-green-800) {
+  color: #86efac;
+}
+
+:root[data-theme="dark"] .theme-content :is(.bg-yellow-50, .bg-yellow-100) {
+  background-color: #493b1c;
+}
+
+:root[data-theme="dark"] .theme-content :is(.text-yellow-600, .text-yellow-700, .text-yellow-800) {
+  color: #fde68a;
+}
+
+/* Status badges and callouts need matching dark surfaces and light text. */
+:root[data-theme="dark"] .theme-content :is(.bg-amber-50, .bg-amber-100, .bg-orange-50, .bg-orange-100) {
+  background-color: #49351c;
+}
+
+:root[data-theme="dark"] .theme-content :is(.text-amber-600, .text-amber-700, .text-amber-800, .text-orange-600, .text-orange-700, .text-orange-800) {
+  color: #fcd899;
+}
+
+:root[data-theme="dark"] .theme-content :is(.bg-emerald-50, .bg-emerald-100) {
+  background-color: #173b32;
+}
+
+:root[data-theme="dark"] .theme-content :is(.text-emerald-600, .text-emerald-700, .text-emerald-800) {
+  color: #a7f3d0;
+}
+
+:root[data-theme="dark"] .theme-content :is(.bg-rose-50, .bg-rose-100) {
+  background-color: #48232c;
+}
+
+:root[data-theme="dark"] .theme-content :is(.text-rose-600, .text-rose-700, .text-rose-800) {
+  color: #fda4af;
+}
+
+:root[data-theme="dark"] .theme-content .bg-gray-900 {
+  background-color: #0a1726;
+}
