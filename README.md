@@ -91,6 +91,8 @@ After logging in, send `Authorization: Bearer <token>` for admin registration, c
 
 ### 🖼️ Hero Section (`/api/hero`)
 
+Image uploads are processed with Sharp before Cloudinary storage: images are auto-oriented, resized to fit within 2560 × 2560 pixels without enlarging, and encoded as WebP at quality 82. This applies to all image upload endpoints. Invalid or unsupported images return 400. Existing uploaded images are unchanged.
+
 | Method   | Endpoint        | Type      | Description                                  |
 | :------- | :-------------- | :-------- | :------------------------------------------- |
 | `POST`   | `/api/hero`     | Multipart | Create banner (`image`, `title`, `subTitle`) |
